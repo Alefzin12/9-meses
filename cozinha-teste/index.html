@@ -507,6 +507,94 @@ body.t-noite .subt{color:#fff}
 .tabua.golpe{animation:golpe3 .16s}
 @keyframes golpe3{50%{transform:perspective(620px) rotateX(24deg) translateY(5px) rotate(-1.5deg)}}
 .tigela{transform:perspective(620px) rotateX(24deg);transform-origin:50% 100%}
+/* ====== Fogão v4: panela em close, termômetro, etapas e mão na massa (entra depois de profundidade.css) ====== */
+.tampo3d{position:relative}
+#perto{position:absolute;left:0;right:0;top:0;bottom:29px;z-index:4;border-radius:18px;background:radial-gradient(circle at 50% 58%,#6a627d,#463f57 72%);box-shadow:inset 0 0 0 3px #766e88,0 6px 0 #3a3447;display:flex;flex-direction:column;padding:6px;gap:4px}
+.pTopo{display:flex;gap:5px;flex:none;flex-wrap:wrap}
+.chipB{height:26px;padding:0 9px;border-radius:13px;background:rgba(255,255,255,.92);color:#5a2d3f;font-weight:800;font-size:11px;line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.chipB[data-s="pronta"],.chipB[data-s="acao"]{background:var(--ouro);animation:piscaB .5s ease-in-out infinite}
+.bocaG{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none}
+.bocaG .grade{max-height:none}
+.bocaG .queim{inset:9%}
+.bocaG.k-forma .queim,.bocaG.k-forma .chama{display:none}
+.bocaG.k-forma[data-fogo="1"]{background:radial-gradient(circle at 50% 100%,rgba(255,179,71,.35),transparent 70%)}
+.bocaG.k-forma[data-fogo="2"]{background:radial-gradient(circle at 50% 100%,rgba(255,152,56,.5),transparent 75%)}
+.bocaG.k-forma[data-fogo="3"]{background:radial-gradient(circle at 50% 100%,rgba(255,106,42,.65),transparent 80%)}
+.panela.u-forma{inset:17% 0;border-radius:16px;background:#8d86a0;box-shadow:0 8px 0 #6b647d,0 13px 10px rgba(0,0,0,.4)}
+.u-forma .conteudo{inset:9% 5%;border-radius:10px}
+.u-forma .anel,.u-forma .ticks,.u-forma .marc,.u-forma .viraIc{display:none}
+.progF{position:absolute;left:8%;right:8%;bottom:5%;height:9px;border-radius:5px;background:#8d86a0;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.progF u{display:block;height:100%;width:calc(var(--p)*100%);background:#35c98a}
+[data-t="fria"] .progF u{background:#6fb1ff}
+[data-t="quente"] .progF u{background:#ff6b4a}
+
+/* anel de progresso: enche conforme as etapas; a cor mostra a temperatura */
+.anel{background:conic-gradient(var(--corP,#35c98a) calc(var(--p)*360deg),#8d86a0 0)}
+[data-t="fria"] .anel{--corP:#6fb1ff}
+[data-t="quente"] .anel{--corP:#ff6b4a}
+[data-s="pronta"] .anel{--corP:#35c98a;animation:piscaB .45s ease-in-out infinite}
+.ticks{position:absolute;inset:0;pointer-events:none}
+.ticks i{position:absolute;inset:0}
+.ticks i:after{content:"";position:absolute;left:50%;top:0;width:3px;height:11%;margin-left:-1.5px;background:#fff;border-radius:2px}
+.viraIc:after{background:#ffc94d;width:5px;margin-left:-2.5px;top:-3%;height:15%}
+.t-virar .conteudo{background:var(--cc,#3a3447)}
+.t-virar.cheia .disco{display:none}
+.t-disco.cheia .disco{display:block}
+.conteudo.vira{animation:virar .5s}
+
+/* comida dentro da panela */
+.v-ovo{position:absolute;width:30%;height:26%;margin:-13% 0 0 -15%;border-radius:50% 46% 52% 48%;background:#fffdf7;box-shadow:0 1px 3px rgba(0,0,0,.25);opacity:calc(1 - var(--mx,0)*.92)}
+.v-ovo b{position:absolute;left:32%;top:26%;width:38%;height:46%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd66b,#f5a623)}
+.v-cubo{position:absolute;width:17%;height:17%;margin:-8.5% 0 0 -8.5%;border-radius:18%;box-shadow:inset -2px -2px 0 rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.2);opacity:calc(1 - var(--mx,0)*1.7)}
+.v-pc{position:absolute;font-size:calc(var(--tamPan,120px)*.16);line-height:1;margin:-.5em 0 0 -.5em;-webkit-filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.v-po{position:absolute;width:52%;height:52%;border-radius:50%;background:radial-gradient(circle,var(--c) 0 36%,transparent 70%);opacity:calc(.9 - var(--mx,0)*.9)}
+.v-po.grao{background:radial-gradient(circle,var(--c) 2px,transparent 2.6px) 0 0/8px 8px;opacity:calc(1 - var(--mx,0)*.8)}
+
+/* ingrediente na mão: despejar, quebrar, soltar */
+.mao{position:absolute;inset:0;pointer-events:none}
+.maoIt{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:1;transition:transform .18s;-webkit-filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));animation:maoSobe .9s ease-in-out infinite}
+.maoIt .emo{font-size:44px}
+.maoIt .pac{width:46px;height:48px}
+@keyframes maoSobe{50%{margin-top:5px}}
+.m-d .maoIt{left:44%}
+.mao.caindo .maoIt{transform:translateX(-50%) rotate(58deg);animation:none}
+.jorro{position:absolute;left:calc(50% + 4px);top:38px;width:7px;height:0;border-radius:4px;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.12);opacity:.95;transition:height .12s}
+.mao.caindo .jorro{height:36%}
+.rachado .maoIt{transform:translateX(-50%) rotate(-14deg) scale(1.1)}
+.medida{position:absolute;right:6px;top:36px;bottom:30px;width:18px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.medida s{position:absolute;left:0;right:0;bottom:55.5%;height:27.5%;background:rgba(53,201,138,.85)}
+.medida u{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fff,#fff) 0 0/100% 3px no-repeat,rgba(255,255,255,.4)}
+.maoTx{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;line-height:1;padding:5px 9px;border-radius:10px}
+.maoX{position:absolute;left:4px;top:36px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);font-size:12px;line-height:1;pointer-events:auto;color:#5a2d3f;box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.slot.naMao{box-shadow:inset 0 0 0 3px var(--ouro);transform:translateY(-5px)}
+
+/* termômetro do painel */
+.termo{position:relative;height:18px;border-radius:9px;background:#efe6ea;margin:2px 3px 1px}
+.termo .zz{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;opacity:.6}
+.termo .zz em{font-style:normal;font-size:8.5px;font-weight:800;color:#5a2d3f;line-height:1}
+.termo .zb{left:28%;width:20%;background:#9fd0ff;border-radius:9px 0 0 9px}
+.termo .zm{left:52%;width:20%;background:#ffe08a}
+.termo .zf{left:76%;width:21%;background:#ffa68f;border-radius:0 9px 9px 0}
+.termo .zalvo{position:absolute;top:-2px;bottom:-2px;left:calc(var(--lo)*1%);width:calc((var(--hi) - var(--lo))*1%);border-radius:7px;box-shadow:0 0 0 2.5px #35c98a;background:rgba(53,201,138,.28)}
+.termo .ag{position:absolute;top:-5px;left:calc(var(--t,6)*1%);width:6px;height:28px;margin-left:-3px;border-radius:3px;background:#5a2d16;box-shadow:0 0 0 2px #fff}
+.pTit .st.bom{color:#1f9e63;opacity:1}
+.pTit .st.frio{color:#2f7fd0;opacity:1}
+.pTit .st.ruim{color:#e0352b;opacity:1;animation:piscaB .4s ease-in-out infinite}
+.pTit .st.acao{color:#a87400;opacity:1;animation:piscaB .5s ease-in-out infinite}
+
+/* receita em etapas (janela) */
+.etapas{text-align:left;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.etp-t{font-weight:800;font-size:12.5px;color:var(--rosa2);margin-top:3px}
+.etp{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:5px 8px;box-shadow:0 2px 0 rgba(90,45,63,.1)}
+.etp b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--rosa);color:#fff;font-size:11px;line-height:20px;text-align:center}
+.etp .ig{flex:none;display:flex;gap:2px;align-items:center;min-width:22px}
+.etp .ig .emo{font-size:19px;line-height:1}
+.etp .ig .pac{width:20px;height:21px}
+.etp .zn{flex:none;font-size:10px;font-weight:800;line-height:1;padding:4px 6px;border-radius:8px}
+.zn.zb{background:#cfe7ff;color:#22629e}
+.zn.zm{background:#ffe9a8;color:#8a6500}
+.zn.zf{background:#ffc9b8;color:#a8321c}
+.etp .tx{font-size:12px;font-weight:700;line-height:1.15}
 /* ============================================================
    Sala 3D v2: a cozinha como um panorama em primeira pessoa (CSS 3D). Par do sala3d.js.
    Tudo fica dentro de #c-cozinha para ganhar das regras antigas da cozinha plana.
@@ -735,104 +823,159 @@ const FOTOS={"ana": "data:image/webp;base64,UklGRu4kAABXRUJQVlA4WAoAAAAQAAAAxwAA
 </script>
 <script>
 'use strict';
-// ====== Dados do jogo (v3, versão simples). Textos, receitas, preços e clientes ficam todos aqui. ======
+// ====== Dados do jogo (v4: fogão com temperatura, etapas e mão na massa). Textos, receitas e preços ficam aqui. ======
 
 // l: onde fica ('g' geladeira, 'a' armário) · p: preço · e: emoji, ou k/c/t: embalagem desenhada
+// m: como entra na panela ('d' despejar segurando, 'q' quebrar com 2 toques, 's' soltar com 1 toque, 'p' 3 pedaços)
+// v: como aparece na panela ('liq' líquido, 'po' pó, 'grao', 'ovo', 'cubo', 'pc' pedaços) · cv: cor na panela
 const ING = {
-  leite:    {n:'Leite', e:'🥛', l:'g', p:3},
-  manteiga: {n:'Manteiga', e:'🧈', l:'g', p:3},
-  ovo:      {n:'Ovo', e:'🥚', l:'g', p:2},
-  creme:    {n:'Creme de leite', k:'caixa', c:'#6fb1ff', t:'CREME', l:'g', p:5},
-  queijo:   {n:'Queijo', e:'🧀', l:'g', p:5},
-  morango:  {n:'Morango', e:'🍓', l:'g', p:4},
-  chocolate:{n:'Barra de chocolate', e:'🍫', l:'g', p:6},
-  tomate:   {n:'Tomate', e:'🍅', l:'g', p:3},
-  lcond:    {n:'Leite condensado', k:'lata', c:'#ff7fa8', t:'LEITE\nCOND.', l:'a', p:6},
-  chocopo:  {n:'Chocolate em pó', k:'lata', c:'#8a5a3c', t:'CHOCO\nEM PÓ', l:'a', p:4},
-  acucar:   {n:'Açúcar', k:'saco', c:'#ff9dbd', t:'AÇÚCAR', l:'a', p:2},
-  farinha:  {n:'Farinha', k:'saco', c:'#f3dfb8', t:'FARINHA', f:'#7a4326', l:'a', p:2},
-  granulado:{n:'Granulado', k:'pote', c:'#6b3a1e', t:'GRANU\nLADO', l:'a', p:3},
-  ddl:      {n:'Doce de leite', e:'🍯', l:'a', p:6},
-  canela:   {n:'Canela', k:'pote', c:'#b5651d', t:'CANELA', l:'a', p:3},
-  fermento: {n:'Fermento', k:'pote', c:'#ff6b6b', t:'FER\nMENTO', l:'a', p:3},
-  oleo:     {n:'Óleo', k:'garrafa', c:'#ffd24d', t:'ÓLEO', f:'#7a4326', l:'a', p:3},
-  sal:      {n:'Sal', e:'🧂', l:'a', p:1},
-  coco:     {n:'Coco ralado', e:'🥥', l:'a', p:4},
-  milho:    {n:'Milho de pipoca', e:'🌽', l:'a', p:3},
-  macarrao: {n:'Macarrão', e:'🍝', l:'a', p:4},
-  aveia:    {n:'Aveia', k:'saco', c:'#e8d2a6', t:'AVEIA', f:'#7a4326', l:'a', p:3},
-  arroz:    {n:'Arroz', e:'🍚', l:'a', p:3},
-  pao:      {n:'Pão', e:'🍞', l:'a', p:3},
-  cafe:     {n:'Café', k:'saco', c:'#5a3a22', t:'CAFÉ', l:'a', p:4},
-  banana:   {n:'Banana', e:'🍌', l:'a', p:2},
-  batata:   {n:'Batata', e:'🥔', l:'a', p:2},
-  cebola:   {n:'Cebola', e:'🧅', l:'a', p:2},
+  leite:    {n:'Leite', e:'🥛', l:'g', p:3, m:'d', v:'liq', cv:'#fffdf5'},
+  manteiga: {n:'Manteiga', e:'🧈', l:'g', p:3, m:'s', v:'cubo', cv:'#ffe27a'},
+  ovo:      {n:'Ovo', e:'🥚', l:'g', p:2, m:'q', v:'ovo'},
+  creme:    {n:'Creme de leite', k:'caixa', c:'#6fb1ff', t:'CREME', l:'g', p:5, m:'d', v:'liq', cv:'#fff6e0'},
+  queijo:   {n:'Queijo', e:'🧀', l:'g', p:5, m:'p', v:'pc'},
+  morango:  {n:'Morango', e:'🍓', l:'g', p:4, m:'p', v:'pc'},
+  chocolate:{n:'Barra de chocolate', e:'🍫', l:'g', p:6, m:'p', v:'pc'},
+  tomate:   {n:'Tomate', e:'🍅', l:'g', p:3, m:'p', v:'pc'},
+  lcond:    {n:'Leite condensado', k:'lata', c:'#ff7fa8', t:'LEITE\nCOND.', l:'a', p:6, m:'d', v:'liq', cv:'#ffeebb'},
+  chocopo:  {n:'Chocolate em pó', k:'lata', c:'#8a5a3c', t:'CHOCO\nEM PÓ', l:'a', p:4, m:'d', v:'po', cv:'#6b3a1e'},
+  acucar:   {n:'Açúcar', k:'saco', c:'#ff9dbd', t:'AÇÚCAR', l:'a', p:2, m:'d', v:'po', cv:'#ffffff'},
+  farinha:  {n:'Farinha', k:'saco', c:'#f3dfb8', t:'FARINHA', f:'#7a4326', l:'a', p:2, m:'d', v:'po', cv:'#fff4dc'},
+  granulado:{n:'Granulado', k:'pote', c:'#6b3a1e', t:'GRANU\nLADO', l:'a', p:3, m:'d', v:'po', cv:'#4a2414'},
+  ddl:      {n:'Doce de leite', e:'🍯', l:'a', p:6, m:'d', v:'liq', cv:'#c98a3a'},
+  canela:   {n:'Canela', k:'pote', c:'#b5651d', t:'CANELA', l:'a', p:3, m:'d', v:'po', cv:'#a5642a'},
+  fermento: {n:'Fermento', k:'pote', c:'#ff6b6b', t:'FER\nMENTO', l:'a', p:3, m:'d', v:'po', cv:'#f5f0e6'},
+  oleo:     {n:'Óleo', k:'garrafa', c:'#ffd24d', t:'ÓLEO', f:'#7a4326', l:'a', p:3, m:'d', v:'liq', cv:'#ffe27a'},
+  sal:      {n:'Sal', e:'🧂', l:'a', p:1, m:'d', v:'po', cv:'#ffffff'},
+  coco:     {n:'Coco ralado', e:'🥥', l:'a', p:4, m:'d', v:'po', cv:'#ffffff'},
+  milho:    {n:'Milho de pipoca', e:'🌽', l:'a', p:3, m:'d', v:'grao', cv:'#ffd24d'},
+  macarrao: {n:'Macarrão', e:'🍝', l:'a', p:4, m:'s', v:'pc'},
+  aveia:    {n:'Aveia', k:'saco', c:'#e8d2a6', t:'AVEIA', f:'#7a4326', l:'a', p:3, m:'d', v:'po', cv:'#e3cfa3'},
+  arroz:    {n:'Arroz', e:'🍚', l:'a', p:3, m:'d', v:'grao', cv:'#fafafa'},
+  pao:      {n:'Pão', e:'🍞', l:'a', p:3, m:'s', v:'pc'},
+  cafe:     {n:'Café', k:'saco', c:'#5a3a22', t:'CAFÉ', l:'a', p:4, m:'d', v:'po', cv:'#4a2c17'},
+  banana:   {n:'Banana', e:'🍌', l:'a', p:2, m:'p', v:'pc'},
+  batata:   {n:'Batata', e:'🥔', l:'a', p:2, m:'p', v:'pc'},
+  cebola:   {n:'Cebola', e:'🧅', l:'a', p:2, m:'p', v:'pc'},
 };
-const INTER = {}; // sem preparos intermediários nesta versão
+const INTER = {};
 
 const UTE = {panela: {n:'Panela'}, frigideira: {n:'Frigideira'}, leiteira: {n:'Leiteira'}, forma: {n:'Forma (forno)'}};
 const FOGO = ['Apagado', 'Baixo', 'Médio', 'Alto'];
 const NIVEIS = [0, 12, 32, 60, 95, 140]; // estrelas somadas para chegar em cada nível
-const TAGS = {doce: '🍬 Doce', salgado: '🧂 Salgado', bebida: '☕ Bebida'};
+// faixas do termômetro (0 a 100)
+const ZONAS = {b: {n:'brando', lo:28, hi:48}, m: {n:'médio', lo:52, hi:72}, f: {n:'forte', lo:76, hi:97}};
 
-// tipo: mexer (arrastar o dedo), virar (botão na hora certa), assar e esperar (só o tempo)
-// fogo: fogo ideal (1 baixo, 2 médio, 3 alto) · t: segundos até o ponto no fogo ideal · cor: [crua, no ponto]
-// toques: cobertura opcional (se estiver na cestinha na hora de servir, vale mais)
+// Cada parte (panela) tem etapas, na ordem. Em cada etapa:
+//   ing: o que entra no começo dela · z: faixa do termômetro (b brando, m médio, f forte) · t: segundos na faixa
+//   tipo: 'mexer' (arrastar o dedo) ou 'esperar' · fim:'virar' (precisa virar pra passar pra próxima) · rot: o que está acontecendo
+// cor: [cor crua, cor no ponto] · disco: vira um disco (panqueca, omelete) · toques: cobertura na hora de servir
 const REC = [
-  {id:'brigadeiro', n:'Brigadeiro', e:'🍫', tag:'doce', nv:1, valor:32, toques:['granulado'], d:'O clássico. Fogo baixo e braço forte.',
-   partes:[{u:'panela', tipo:'mexer', fogo:1, t:14, ing:['lcond','chocopo','manteiga'], cor:['#b9825a','#4a2414']}]},
-  {id:'pipoca', n:'Pipoca doce', e:'🍿', tag:'doce', nv:1, valor:22, toques:[], d:'Chacoalha a panela e escuta o estouro.',
-   partes:[{u:'panela', tipo:'mexer', verbo:'Chacoalhe', fogo:2, t:11, ing:['milho','oleo','acucar'], cor:['#f0c95a','#fff6d6'], pipoca:1}]},
-  {id:'ovos', n:'Ovos mexidos', e:'🍳', tag:'salgado', nv:1, valor:20, toques:[], d:'Rápido. Mexe sempre pra ficar cremoso.',
-   partes:[{u:'frigideira', tipo:'mexer', fogo:2, t:9, ing:['ovo','manteiga','sal'], cor:['#fff2a8','#f6c443']}]},
+  {id:'brigadeiro', n:'Brigadeiro', e:'🍫', nv:1, valor:34, toques:['granulado'], d:'O clássico. Manteiga primeiro, depois fogo médio e braço forte.',
+   partes:[{u:'panela', cor:['#c79a6e','#4a2414'], et:[
+     {ing:['manteiga'], z:'b', t:3, tipo:'esperar', rot:'derretendo a manteiga'},
+     {ing:['lcond','chocopo'], z:'m', t:10, tipo:'mexer', rot:'mexendo até dar ponto'}]}]},
+  {id:'pipoca', n:'Pipoca doce', e:'🍿', nv:1, valor:24, toques:[], d:'Óleo bem quente, depois abaixa pra não queimar o açúcar.',
+   partes:[{u:'panela', cor:['#f0c95a','#fff6d6'], et:[
+     {ing:['oleo'], z:'f', t:3, tipo:'esperar', rot:'esquentando o óleo'},
+     {ing:['milho','acucar'], z:'m', t:8, tipo:'mexer', verbo:'Chacoalhe', rot:'estourando', pipoca:1}]}]},
+  {id:'ovos', n:'Ovos mexidos', e:'🍳', nv:1, valor:22, toques:[], d:'Manteiga no médio, ovos no brando, mexendo sempre.',
+   partes:[{u:'frigideira', cor:['#fff2a8','#f6c443'], et:[
+     {ing:['manteiga'], z:'m', t:2.5, tipo:'esperar', rot:'derretendo a manteiga'},
+     {ing:['ovo','sal'], z:'b', t:7, tipo:'mexer', rot:'mexendo os ovos'}]}]},
 
-  {id:'panqueca', n:'Panqueca', e:'🥞', tag:'doce', nv:2, valor:36, toques:['ddl'], d:'Vira na hora certa pra dourar os dois lados.',
-   partes:[{u:'frigideira', tipo:'virar', fogo:2, t:13, ing:['farinha','leite','ovo'], cor:['#fff1c9','#e0a04a']}]},
-  {id:'chocoquente', n:'Chocolate quente', e:'☕', tag:'bebida', nv:2, valor:26, toques:['canela'], d:'Pra tomar de meia e cobertor.',
-   partes:[{u:'leiteira', tipo:'mexer', fogo:1, t:12, ing:['leite','chocopo','acucar'], cor:['#e3c7ab','#6b3a1e']}]},
-  {id:'misto', n:'Misto quente', e:'🥪', tag:'salgado', nv:2, valor:28, toques:[], d:'Pão dourado dos dois lados.',
-   partes:[{u:'frigideira', tipo:'virar', fogo:2, t:10, ing:['pao','queijo','manteiga'], cor:['#ffe9b8','#d99a3a']}]},
+  {id:'panqueca', n:'Panqueca', e:'🥞', nv:2, valor:38, toques:['ddl'], d:'Doura um lado, vira, doura o outro.',
+   partes:[{u:'frigideira', disco:1, cor:['#fff1c9','#e0a04a'], et:[
+     {ing:['farinha','leite','ovo'], z:'m', t:6, tipo:'esperar', rot:'dourando um lado', fim:'virar'},
+     {ing:[], z:'m', t:5, tipo:'esperar', rot:'dourando o outro lado'}]}]},
+  {id:'chocoquente', n:'Chocolate quente', e:'☕', nv:2, valor:28, toques:['canela'], d:'Esquenta o leite e depois abaixa: não pode ferver.',
+   partes:[{u:'leiteira', cor:['#f3e6d6','#6b3a1e'], et:[
+     {ing:['leite'], z:'m', t:4, tipo:'esperar', rot:'esquentando o leite'},
+     {ing:['chocopo','acucar'], z:'b', t:7, tipo:'mexer', rot:'mexendo sem ferver'}]}]},
+  {id:'misto', n:'Misto quente', e:'🥪', nv:2, valor:32, toques:[], d:'Doura, vira e abaixa o fogo pra derreter o queijo.',
+   partes:[{u:'frigideira', cor:['#ffe9b8','#d99a3a'], et:[
+     {ing:['manteiga'], z:'m', t:2.5, tipo:'esperar', rot:'derretendo a manteiga'},
+     {ing:['pao','queijo'], z:'m', t:5, tipo:'esperar', rot:'dourando um lado', fim:'virar'},
+     {ing:[], z:'b', t:4, tipo:'esperar', rot:'derretendo o queijo'}]}]},
 
-  {id:'beijinho', n:'Beijinho de coco', e:'🥥', tag:'doce', nv:3, valor:34, toques:['acucar'], d:'Irmão branquinho do brigadeiro.',
-   partes:[{u:'panela', tipo:'mexer', fogo:1, t:15, ing:['lcond','coco','manteiga'], cor:['#fff8e3','#f1dba6']}]},
-  {id:'omelete', n:'Omelete de queijo', e:'🧀', tag:'salgado', nv:3, valor:32, toques:[], d:'Vire quando dourar embaixo.',
-   partes:[{u:'frigideira', tipo:'virar', fogo:2, t:11, ing:['ovo','queijo','sal'], cor:['#fff2a8','#f0b83a']}]},
-  {id:'cafeleite', n:'Café com leite', e:'🥛', tag:'bebida', nv:3, valor:22, toques:[], d:'Não pode ferver demais: o ponto passa rápido.',
-   partes:[{u:'leiteira', tipo:'esperar', fogo:2, t:8, ing:['cafe','leite','acucar'], cor:['#f3e3cf','#a9744a']}]},
-  {id:'bolo', n:'Bolo de chocolate', e:'🍰', tag:'doce', nv:3, valor:60, toques:['granulado'], d:'Vai pro forno. Fique de olho no ponto.',
-   partes:[{u:'forma', tipo:'assar', fogo:2, t:18, ing:['farinha','ovo','chocopo','acucar','fermento'], cor:['#a8744f','#4a2414']}]},
+  {id:'beijinho', n:'Beijinho de coco', e:'🥥', nv:3, valor:36, toques:['acucar'], d:'Irmão branquinho do brigadeiro.',
+   partes:[{u:'panela', cor:['#fff8e3','#f1dba6'], et:[
+     {ing:['manteiga'], z:'b', t:3, tipo:'esperar', rot:'derretendo a manteiga'},
+     {ing:['lcond','coco'], z:'m', t:11, tipo:'mexer', rot:'mexendo até desgrudar'}]}]},
+  {id:'omelete', n:'Omelete de queijo', e:'🧀', nv:3, valor:36, toques:[], d:'Firma os ovos, põe o queijo, vira e doura.',
+   partes:[{u:'frigideira', disco:1, cor:['#fff2a8','#f0b83a'], et:[
+     {ing:['ovo','sal'], z:'m', t:5, tipo:'esperar', rot:'firmando os ovos'},
+     {ing:['queijo'], z:'b', t:4, tipo:'esperar', rot:'derretendo o queijo', fim:'virar'},
+     {ing:[], z:'m', t:3, tipo:'esperar', rot:'dourando'}]}]},
+  {id:'cafeleite', n:'Café com leite', e:'🥛', nv:3, valor:24, toques:[], d:'Leite quente, depois café no fogo brando.',
+   partes:[{u:'leiteira', cor:['#f3e3cf','#a9744a'], et:[
+     {ing:['leite'], z:'m', t:4, tipo:'esperar', rot:'esquentando o leite'},
+     {ing:['cafe','acucar'], z:'b', t:4, tipo:'mexer', rot:'misturando sem ferver'}]}]},
+  {id:'bolo', n:'Bolo de chocolate', e:'🍰', nv:3, valor:62, toques:['granulado'], d:'Assa no médio e sobe pro forte no fim pra dourar.',
+   partes:[{u:'forma', cor:['#a8744f','#4a2414'], et:[
+     {ing:['farinha','ovo','chocopo','acucar','fermento'], z:'m', t:12, tipo:'esperar', rot:'assando'},
+     {ing:[], z:'f', t:3, tipo:'esperar', rot:'dourando por cima'}]}]},
 
-  {id:'macarrao', n:'Macarrão ao queijo', e:'🍝', tag:'salgado', nv:4, valor:38, toques:[], d:'Fogo alto e olho no ponto: al dente.',
-   partes:[{u:'panela', tipo:'esperar', fogo:3, t:13, ing:['macarrao','sal','queijo'], cor:['#fbe7a1','#f6c95c']}]},
-  {id:'fritas', n:'Batata frita', e:'🍟', tag:'salgado', nv:4, valor:30, toques:[], d:'Fogo alto e virar na hora.',
-   partes:[{u:'frigideira', tipo:'virar', fogo:3, t:11, ing:['batata','oleo','sal'], cor:['#fff3c4','#e0a53a']}]},
-  {id:'arrozdoce', n:'Arroz doce', e:'🍚', tag:'doce', nv:4, valor:36, toques:['canela'], d:'Fogo baixo, mexendo sempre.',
-   partes:[{u:'panela', tipo:'mexer', fogo:1, t:16, ing:['arroz','leite','acucar'], cor:['#f4f4ee','#fff3c9']}]},
-  {id:'tortilla', n:'Tortilla espanhola', e:'🥘', tag:'salgado', nv:4, valor:54, toques:[], d:'Batata, ovo e cebola. Vira na hora certa.',
-   partes:[{u:'frigideira', tipo:'virar', fogo:2, t:15, ing:['batata','ovo','cebola','oleo'], cor:['#ffe9a6','#d99a3a']}]},
+  {id:'macarrao', n:'Macarrão ao queijo', e:'🍝', nv:4, valor:42, toques:[], d:'Ferve a água, cozinha no médio e derrete o queijo no brando.',
+   partes:[{u:'panela', cor:['#dff1ff','#f6c95c'], et:[
+     {ing:['sal'], z:'f', t:4, tipo:'esperar', rot:'fervendo a água'},
+     {ing:['macarrao'], z:'m', t:8, tipo:'esperar', rot:'cozinhando o macarrão'},
+     {ing:['queijo'], z:'b', t:3, tipo:'mexer', rot:'derretendo o queijo'}]}]},
+  {id:'fritas', n:'Batata frita', e:'🍟', nv:4, valor:34, toques:[], d:'Óleo forte, frita, vira e salga no fim.',
+   partes:[{u:'frigideira', cor:['#fff3c4','#e0a53a'], et:[
+     {ing:['oleo'], z:'f', t:3, tipo:'esperar', rot:'esquentando o óleo'},
+     {ing:['batata'], z:'f', t:6, tipo:'esperar', rot:'fritando', fim:'virar'},
+     {ing:['sal'], z:'m', t:3, tipo:'esperar', rot:'terminando'}]}]},
+  {id:'arrozdoce', n:'Arroz doce', e:'🍚', nv:4, valor:38, toques:['canela'], d:'Abre o arroz no forte e engrossa no brando.',
+   partes:[{u:'panela', cor:['#f4f4ee','#fff3c9'], et:[
+     {ing:['arroz'], z:'f', t:4, tipo:'esperar', rot:'abrindo o arroz'},
+     {ing:['leite','acucar'], z:'b', t:9, tipo:'mexer', rot:'mexendo até engrossar'}]}]},
+  {id:'tortilla', n:'Tortilla espanhola', e:'🥘', nv:4, valor:58, toques:[], d:'Refoga, junta os ovos no brando, vira e doura.',
+   partes:[{u:'frigideira', disco:1, cor:['#ffe9a6','#d99a3a'], et:[
+     {ing:['oleo','batata','cebola'], z:'m', t:7, tipo:'mexer', rot:'refogando'},
+     {ing:['ovo'], z:'b', t:5, tipo:'esperar', rot:'firmando os ovos', fim:'virar'},
+     {ing:[], z:'m', t:3, tipo:'esperar', rot:'dourando'}]}]},
 
-  {id:'brownie', n:'Brownie', e:'🍪', tag:'doce', nv:5, valor:66, toques:['morango'], d:'Massa pesada de chocolate no forno médio.',
-   partes:[{u:'forma', tipo:'assar', fogo:2, t:19, ing:['chocolate','manteiga','ovo','acucar','farinha'], cor:['#7a4326','#3a1a0c']}]},
-  {id:'churros', n:'Churros', e:'🥨', tag:'doce', nv:5, valor:52, toques:['ddl'], d:'Fritos no fogo alto e virados na hora.',
-   partes:[{u:'frigideira', tipo:'virar', fogo:3, t:11, ing:['farinha','oleo','acucar','canela'], cor:['#f6dfa6','#c98a3a']}]},
-  {id:'petisco', n:'Biscoitinho da Maggie', e:'🦴', tag:'doce', nv:5, valor:44, toques:[], d:'Quem prova e dá a nota é a Maggie.',
-   partes:[{u:'forma', tipo:'assar', fogo:1, t:14, ing:['banana','aveia','ovo'], cor:['#f3dfb8','#c9a063']}]},
+  {id:'brownie', n:'Brownie', e:'🍪', nv:5, valor:68, toques:['morango'], d:'Assa no médio e descansa no brando.',
+   partes:[{u:'forma', cor:['#7a4326','#3a1a0c'], et:[
+     {ing:['chocolate','manteiga','ovo','acucar','farinha'], z:'m', t:13, tipo:'esperar', rot:'assando'},
+     {ing:[], z:'b', t:3, tipo:'esperar', rot:'descansando no forno'}]}]},
+  {id:'churros', n:'Churros', e:'🥨', nv:5, valor:56, toques:['ddl'], d:'Óleo forte, frita, vira e passa no açúcar com canela.',
+   partes:[{u:'frigideira', cor:['#f6dfa6','#c98a3a'], et:[
+     {ing:['oleo'], z:'f', t:3, tipo:'esperar', rot:'esquentando o óleo'},
+     {ing:['farinha'], z:'f', t:5, tipo:'esperar', rot:'fritando', fim:'virar'},
+     {ing:['acucar','canela'], z:'b', t:2.5, tipo:'esperar', rot:'passando no açúcar'}]}]},
+  {id:'petisco', n:'Biscoitinho da Maggie', e:'🦴', nv:5, valor:46, toques:[], d:'Assa devagar no brando e doura no médio.',
+   partes:[{u:'forma', cor:['#f3dfb8','#c9a063'], et:[
+     {ing:['banana','aveia','ovo'], z:'b', t:10, tipo:'esperar', rot:'assando devagar'},
+     {ing:[], z:'m', t:3, tipo:'esperar', rot:'dourando'}]}]},
 
-  {id:'pudim', n:'Pudim', e:'🍮', tag:'doce', nv:6, valor:86, toques:[], d:'Duas coisas ao mesmo tempo: calda na boca, pudim no forno.',
-   partes:[{nome:'Calda', u:'panela', tipo:'mexer', fogo:1, t:10, ing:['acucar'], cor:['#fff3d0','#b8641a']},
-           {nome:'Pudim', u:'forma', tipo:'assar', fogo:1, t:18, ing:['lcond','leite','ovo'], cor:['#fff1c0','#f0c060']}]},
-  {id:'crepe', n:'Crepe com calda de chocolate', e:'🍓', tag:'doce', nv:6, valor:90, toques:['morango'], d:'Crepe numa boca, calda na outra.',
-   partes:[{nome:'Crepe', u:'frigideira', tipo:'virar', fogo:2, t:12, ing:['farinha','leite','ovo'], cor:['#fff1c9','#e0a04a']},
-           {nome:'Calda', u:'leiteira', tipo:'mexer', fogo:1, t:11, ing:['chocolate','creme'], cor:['#8a5a3c','#3a1a0c']}]},
-  {id:'jantar', n:'Jantar à luz de velas', e:'🕯️', tag:'salgado', nv:6, valor:120, toques:['queijo'], d:'Macarrão numa boca e molho na outra.',
-   partes:[{nome:'Macarrão', u:'panela', tipo:'esperar', fogo:3, t:13, ing:['macarrao','sal'], cor:['#fbe7a1','#f6c95c']},
-           {nome:'Molho', u:'frigideira', tipo:'mexer', fogo:2, t:12, ing:['tomate','cebola','oleo'], cor:['#ff8a70','#c0392b']}]},
+  {id:'pudim', n:'Pudim', e:'🍮', nv:6, valor:90, toques:[], d:'Calda na boca e pudim no forno, ao mesmo tempo.',
+   partes:[{nome:'Calda', u:'panela', cor:['#fff3d0','#b8641a'], et:[
+       {ing:['acucar'], z:'m', t:6, tipo:'mexer', rot:'virando caramelo'}]},
+     {nome:'Pudim', u:'forma', cor:['#fff1c0','#f0c060'], et:[
+       {ing:['lcond','leite','ovo'], z:'b', t:14, tipo:'esperar', rot:'assando devagar'}]}]},
+  {id:'crepe', n:'Crepe com calda de chocolate', e:'🍓', nv:6, valor:94, toques:['morango'], d:'Crepe numa boca, calda na outra.',
+   partes:[{nome:'Crepe', u:'frigideira', disco:1, cor:['#fff1c9','#e0a04a'], et:[
+       {ing:['farinha','leite','ovo'], z:'m', t:5, tipo:'esperar', rot:'dourando um lado', fim:'virar'},
+       {ing:[], z:'m', t:4, tipo:'esperar', rot:'dourando o outro lado'}]},
+     {nome:'Calda', u:'leiteira', cor:['#fff6e0','#3a1a0c'], et:[
+       {ing:['creme'], z:'b', t:3, tipo:'esperar', rot:'esquentando o creme'},
+       {ing:['chocolate'], z:'b', t:6, tipo:'mexer', rot:'derretendo o chocolate'}]}]},
+  {id:'jantar', n:'Jantar à luz de velas', e:'🕯️', nv:6, valor:125, toques:['queijo'], d:'Macarrão numa boca e molho na outra.',
+   partes:[{nome:'Macarrão', u:'panela', cor:['#dff1ff','#f6c95c'], et:[
+       {ing:['sal'], z:'f', t:4, tipo:'esperar', rot:'fervendo a água'},
+       {ing:['macarrao'], z:'m', t:8, tipo:'esperar', rot:'cozinhando o macarrão'}]},
+     {nome:'Molho', u:'frigideira', cor:['#ffd9a0','#c0392b'], et:[
+       {ing:['oleo','cebola'], z:'m', t:4, tipo:'mexer', rot:'refogando a cebola'},
+       {ing:['tomate'], z:'b', t:7, tipo:'mexer', rot:'apurando o molho'}]}]},
 ];
+REC.forEach(r => r.partes.forEach(pt => { pt.ing = pt.et.reduce((a, e) => a.concat(e.ing), []); }));
 
 const UPS = [
   {id:'colher', n:'Colher de pau da sorte', e:'🥄', p:60, d:'A mexida dura bem mais tempo'},
-  {id:'anti', n:'Panela antiaderente', e:'🍳', p:90, d:'Ponto maior e queima bem menos'},
-  {id:'turbo', n:'Fogão turbo', e:'🚀', p:120, d:'Tudo cozinha 20% mais rápido'},
+  {id:'anti', n:'Panela antiaderente', e:'🍳', p:90, d:'Faixa do termômetro maior e queima menos'},
+  {id:'turbo', n:'Fogão turbo', e:'🚀', p:120, d:'O fogo esquenta 20% mais rápido'},
   {id:'cesta', n:'Cestinha maior', e:'🧺', p:50, d:'Cabem 9 itens em vez de 6'},
 ];
 const TEMAS = [
@@ -1509,7 +1652,7 @@ const Sala3D = (function () {
 })();
 if (typeof window !== 'undefined') window.Sala3D = Sala3D;
 
-// ====== Cozinha da Ana (v3, simples): base, cozinha e fogão ======
+// ====== Cozinha da Ana (v4): base, cozinha, pedidos e receitas (o fogão fica em fogao.js) ======
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
@@ -1521,8 +1664,8 @@ const MO = '<svg class="moe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" f
 const MAGGIE = '<svg viewBox="0 0 64 60" class="mag"><ellipse cx="32" cy="50" rx="17" ry="9" fill="#fff" stroke="#ead9cc" stroke-width="1.5"/><ellipse cx="14" cy="27" rx="8" ry="13" fill="#f1e3d6" transform="rotate(18 14 27)"/><ellipse cx="50" cy="27" rx="8" ry="13" fill="#f1e3d6" transform="rotate(-18 50 27)"/><circle cx="32" cy="28" r="18" fill="#fff" stroke="#ead9cc" stroke-width="1.5"/><circle cx="25" cy="26" r="2.6" fill="#2b1a12"/><circle cx="39" cy="26" r="2.6" fill="#2b1a12"/><ellipse cx="32" cy="33" rx="3.2" ry="2.4" fill="#2b1a12"/><path d="M32 35q0 4-4 4M32 35q0 4 4 4" stroke="#2b1a12" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="41" rx="2.6" ry="3.2" fill="#ff7aa2"/><path d="M31 10l-9-5v11zM33 10l9-5v11z" fill="#ff9f1c"/><circle cx="32" cy="10.5" r="3.4" fill="#f57c00"/></svg>';
 
 // ---------- o que fica salvo no aparelho
-const CHAVE = 'cozinha-da-ana-v3';
-const PADRAO = () => ({moedas: 60, xp: 0, est: {lcond: 2, chocopo: 2, manteiga: 3, granulado: 1, milho: 2, oleo: 2, acucar: 3, ovo: 3, sal: 2}, best: {}, up: {}, tema: 'rosa', temas: ['rosa'], notas: [], mus: true, efx: true, vib: true, dicas: true, oi: false});
+const CHAVE = 'cozinha-da-ana-v4';
+const PADRAO = () => ({moedas: 60, xp: 0, est: {lcond: 2, chocopo: 2, manteiga: 3, granulado: 1, milho: 2, oleo: 2, acucar: 3, ovo: 3, sal: 2}, best: {}, up: {}, tema: 'rosa', temas: ['rosa'], notas: [], mus: true, efx: true, vib: true, oi: false, tut: false});
 let S = PADRAO();
 try { const j = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (j && typeof j === 'object' && j.est) S = Object.assign(PADRAO(), j); } catch (e) {}
 function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
@@ -1540,10 +1683,10 @@ function porcoes(rec) { const c = {}; crusDe(rec).forEach(x => { c[x] = (c[x] ||
 function faltaPra(rec) { const c = {}, out = []; crusDe(rec).forEach(x => { c[x] = (c[x] || 0) + 1; if (c[x] > estR(x)) out.push(x); }); return out; }
 
 // ---------- estado da partida
-const J = {cena: 'menu', modo: null, jobs: [], at: null, seq: 0, cesta: [], bocas: [], foco: -1, pausa: false, montando: false, tabua: null, tigela: [], bate: 0, serv: null, abaM: 'ing', mh: null, tDica: 0, tMag: rnd(20, 30), tBro: rnd(30, 45), tTab: 8, magMoeda: false, somMexe: 0, assin: ''};
-function novaBoca(i) { return {i, forno: i === 4, tam: [.9, 1.15, 1.15, .9, 1][i], u: null, job: null, fogo: 0, itens: [], parte: -1, prog: 0, virou: false, viraCedo: false, penVira: 0, addOk: false, penAdd: 0, mexe: 1, gruda: 0, queima: 0, errado: 0, feito: false, qual: 0, g: 0, avisou: false, avisoGruda: false, el: null}; }
+const J = {cena: 'menu', modo: null, jobs: [], at: null, seq: 0, cesta: [], bocas: [], foco: -1, pausa: false, montando: false, add: null, serv: null, abaM: 'ing', mh: null, tDica: 0, tMag: rnd(20, 30), tBro: rnd(30, 45), tTab: 8, magMoeda: false, somMexe: 0, assin: ''};
+function novaBoca(i) { return {i, forno: i === 4, tam: [.9, 1.15, 1.15, .9, 1][i], u: null, job: null, fogo: 0, temp: 6, itens: [], vis: [], parte: -1, est: 0, sp: 0, acao: null, pronto: false, burn: 0, gruda: 0, atraso: 0, esperaT: 0, passou: 0, cedo: 0, exag: 0, penVira: 0, errado: 0, mexe: 1, g: 0, avisoGruda: false, feito: false, qual: 0, el: null}; }
 const ptDe = b => (b && b.job && b.parte >= 0 ? b.job.rec.partes[b.parte] : null);
-const cheia = b => { const pt = ptDe(b); return !!pt && pt.ing.every(x => b.itens.includes(x)); };
+const guiado = () => !S.tut; // só o primeiro pedido vem com o passo a passo na tela
 
 // ---------- desenhos pequenos
 function pacote(k, c, t, f) {
@@ -1625,7 +1768,7 @@ function tira(arr, x) { const i = arr.indexOf(x); if (i < 0) return false; arr.s
 // ---------- montagem das telas
 function bocaHTML(i) {
   const g = [0, 1, 1, 0][i];
-  return `<div class="boca${g ? ' g' : ''}" data-b="${i}" data-fogo="0"><span class="tamB">${g ? 'BOCA GRANDE' : 'BOCA PEQUENA'}</span><div class="grade"><i class="queim"></i><i class="chama"></i><span class="mais">＋</span><div class="panela"><i class="anel"></i><div class="conteudo"><i class="giro"></i><i class="bolha b1"></i><i class="bolha b2"></i><i class="bolha b3"></i><i class="disco"></i><div class="ings"></div></div><i class="viraIc"></i><i class="addIc"></i><i class="marc"></i><span class="selo emo"></span></div></div></div>`;
+  return `<div class="boca${g ? ' g' : ''}" data-b="${i}" data-fogo="0"><span class="tamB">${g ? 'BOCA GRANDE' : 'BOCA PEQUENA'}</span><div class="grade"><i class="queim"></i><i class="chama"></i><span class="mais">＋</span><div class="panela"><i class="anel"></i><div class="ticks"></div><div class="conteudo"><i class="giro"></i><i class="disco"></i></div><i class="viraIc"></i><i class="marc"></i><span class="selo emo"></span></div></div></div>`;
 }
 function cozinhaPlana() { // cozinha desenhada sem 3D (usada se a sala 3D não carregar)
   return `<div class="parede"></div><div class="piso"></div><div class="bandeirinhas"></div><div class="quadro">Cozinha da Ana 💗</div>
@@ -1656,8 +1799,8 @@ function montaCenas() {
   ${interior('geladeira', 'Geladeira 🧊', 'geloInt')}${interior('armario', 'Armário 🚪', 'armInt')}
   <section id="c-fogao" class="cena">
     <div class="fgWrap">
-      <div class="fgTopo"><button class="voltar" data-ir="cozinha">⬅ Cozinha</button><div class="forno boca" data-b="4" data-fogo="0"><span class="rot">FORNO</span><div class="grade"><i class="anel"></i><i class="marc"></i><span class="ic emo">♨️</span><span class="selo emo"></span></div><div class="vidroF"><span class="mais">toque pra pôr a forma</span><div class="formaF"><div class="massa"></div></div></div></div></div>
-      <div class="tampo3d"><div class="tampo">${[0, 1, 2, 3].map(bocaHTML).join('')}</div><div class="frente"><i></i><i></i><i></i><i></i></div></div>
+      <div class="fgTopo"><button class="voltar" data-ir="cozinha">⬅ Cozinha</button><div class="forno boca" data-b="4" data-fogo="0"><span class="rot">FORNO</span><div class="grade"><i class="anel"></i><div class="ticks"></div><i class="marc"></i><span class="ic emo">♨️</span><span class="selo emo"></span></div><div class="vidroF"><span class="mais">toque pra pôr a forma</span><div class="formaF"><div class="massa"></div></div></div></div></div>
+      <div class="tampo3d"><div class="tampo">${[0, 1, 2, 3].map(bocaHTML).join('')}</div><div class="frente"><i></i><i></i><i></i><i></i></div><div id="perto" hidden></div></div>
     </div>
     <div class="painel" id="painel"></div>
   </section>
@@ -1673,7 +1816,7 @@ const ESTACOES = ['cozinha', 'geladeira', 'armario', 'fogao'];
 function ir(c) {
   if (J.cena === c) return;
   if (J.cena === 'fogao' && ESTACOES.includes(c) && J.bocas.some(b => b.fogo > 0 && !b.feito)) toast('Cuidado: o fogo ficou ligado! 🔥');
-  const de = J.cena;
+  const de = J.cena; J.add = null;
   $$('.cena').forEach(e => e.classList.toggle('on', e.id === 'c-' + c));
   J.cena = c;
   const estacao = ESTACOES.includes(c);
@@ -1702,19 +1845,19 @@ function analisa(job) { // o que ainda falta buscar (crus) e preparar (prep) par
   job.rec.partes.forEach((pt, k) => { const st = job.partes[k]; if (st.feito) return; const b = J.bocas[st.boca]; pt.ing.forEach(x => { if (!(b && b.itens.includes(x))) quer(x); }); if (pt.add && !(b && b.addOk)) quer(pt.add.ing); });
   return {crus, prep};
 }
-function usaveis() { // itens da cestinha que servem agora, na tela em que a jogadora está
-  const j = J.at; if (!j) return [];
-  if (J.cena === 'fogao') { const out = []; j.rec.partes.forEach((pt, k) => { const st = j.partes[k], b = J.bocas[st.boca]; if (st.feito || !b) return; pt.ing.forEach(x => { if (!b.itens.includes(x)) out.push(x); }); if (pt.add && !b.addOk && cheia(b)) out.push(pt.add.ing); }); return out; }
-  return [];
+function usaveis() { // itens da cestinha que entram agora (só aparece destacado no pedido guiado)
+  const j = J.at; if (!j || J.cena !== 'fogao' || !guiado()) return [];
+  const out = [];
+  j.rec.partes.forEach((pt, k) => { const st = j.partes[k], b = J.bocas[st.boca]; if (st.feito || !b) return; pt.et[Math.min(b.est, pt.et.length - 1)].ing.forEach(x => { if (!b.itens.includes(x)) out.push(x); }); });
+  return out;
 }
 function desenhaCesta() {
   const usa = usaveis(); let h = '';
-  for (let i = 0; i < cap(); i++) { const id = J.cesta[i]; h += id ? `<button class="slot${usa.includes(id) ? ' usa' : ''}" data-slot="${i}" aria-label="${nomeDe(id)}">${icone(id)}</button>` : '<span class="slot vazio"></span>'; }
+  for (let i = 0; i < cap(); i++) { const id = J.cesta[i]; h += id ? `<button class="slot${usa.includes(id) ? ' usa' : ''}${J.add && J.add.id === id ? ' naMao' : ''}" data-slot="${i}" aria-label="${nomeDe(id)}">${icone(id)}</button>` : '<span class="slot vazio"></span>'; }
   const sl = $('#cesta .slots'); sl.classList.toggle('c9', cap() > 6); sl.innerHTML = h;
 }
 function desenhaInterior() {
-  const j = J.at, quer = j ? analisa(j).crus : [];
-  if (j) j.rec.toques.forEach(t => { if (!J.cesta.includes(t)) quer.push(t); });
+  const j = J.at, quer = j && guiado() ? analisa(j).crus : [];
   for (const [l, sel, n] of [['g', '#int-g', 4], ['a', '#int-a', 5]]) {
     const ids = Object.keys(ING).filter(k => ING[k].l === l); let h = '';
     for (let i = 0; i < ids.length; i += n) h += '<div class="prat">' + ids.slice(i, i + n).map(id => { const q = est(id); return `<button class="item${q ? '' : ' zero'}${quer.includes(id) && q ? ' quer' : ''}" data-item="${id}">${icone(id)}<span class="nm">${ING[id].n}</span><span class="qt">${J.modo === 'treino' ? '∞' : q}</span></button>`; }).join('') + '</div><div class="linhaP"></div>';
@@ -1753,7 +1896,7 @@ function tiraJob(j) {
   if (!J.bocas[J.foco] || !J.bocas[J.foco].u) J.foco = -1;
   desenhaBocas(); desenhaPainel(); atualiza();
 }
-function estadoJob(j) { if (j.pronto) return 'ok'; const bs = J.bocas.filter(b => b.job === j && !b.feito), z2 = zona()[0]; if (bs.some(b => b.prog >= z2)) return 'urg'; if (bs.some(b => b.fogo > 0)) return 'fogo'; return ''; }
+function estadoJob(j) { return j.pronto ? 'ok' : ''; }
 function dicaAtual() {
   const j = J.at, c = J.cena, q = s => $(s), volta = () => [q(`#c-${c} .voltar`)];
   if (!j) return {t: J.serv ? 'Esperando o próximo cliente… ☕' : 'Toque em Jogar no menu', alvo: []};
@@ -1777,24 +1920,26 @@ function dicaAtual() {
     const pt = r.partes[k], st = j.partes[k];
     if (st.feito || st.boca >= 0) continue;
     if (pt.u === 'forma') return {t: 'Toque no FORNO pra pôr a forma', alvo: [J.bocas[4].el]};
-    return {t: `Ponha a ${UTE[pt.u].n.toUpperCase()} numa boca` + (pt.nome ? ` (${pt.nome})` : ''), alvo: J.bocas.filter(b => !b.forno && !b.u).map(b => b.el)};
+    return {t: `Toque numa boca e escolha a ${UTE[pt.u].n.toUpperCase()}`, alvo: J.bocas.filter(b => !b.forno && !b.u).map(b => b.el)};
   }
+  if (J.add) return {t: {d: 'Segure o dedo na panela até a faixa verde', q: 'Toque 2 vezes na panela pra quebrar o ovo', s: 'Toque na panela pra soltar', p: 'Toque 3 vezes na panela pra soltar'}[J.add.m]};
   const vivas = j.partes.map((st, k) => ({st, pt: r.partes[k], b: J.bocas[st.boca]})).filter(o => !o.st.feito && o.b);
-  const nm = o => (o.pt.nome ? ` (${o.pt.nome})` : '');
-  for (const o of vivas) { const f = o.pt.ing.filter(x => !o.b.itens.includes(x)); if (f.length) return {t: 'Toque na cestinha: ' + f.map(icone).join(' ') + nm(o)}; }
-  const [z2, z3] = zona();
-  for (const o of vivas) if (o.b.prog >= z2 && o.b.prog <= z3 + .03) return {t: 'AGORA! Tire do fogo ✅' + nm(o), agora: true};
-  for (const o of vivas) if (o.pt.tipo === 'virar' && !o.b.virou && o.b.prog >= ZF1 && o.b.fogo) return {t: 'VIRA! 🔄' + nm(o), agora: true};
-  for (const o of vivas) if (!o.b.fogo) return {t: `Acenda o fogo ${FOGO[o.pt.fogo].toUpperCase()}` + nm(o)};
+  for (const o of vivas) {
+    const s = estadoBoca(o.b), e = etapaDe(o.b);
+    if (s === 'pronta') return {t: 'AGORA! Tire do fogo ✅', agora: true};
+    if (s === 'acao') return {t: 'VIRA! 🔄', agora: true};
+    if (s === 'falta') return {t: 'Toque na cestinha: ' + e.ing.filter(x => !o.b.itens.includes(x)).map(icone).join(' ')};
+  }
   const o = vivas.find(v => v.b.i === J.foco) || vivas[0];
   if (!o) return {t: 'Prontinho! ✨'};
-  if (o.pt.tipo === 'mexer') return {t: (o.pt.verbo || 'Mexa') + ' em círculos com o dedo!'};
-  if (o.pt.tipo === 'virar' && !o.b.virou) return {t: 'Vire quando chegar no risquinho 🔄'};
-  return {t: 'Espere o marcador chegar no verde…'};
+  const e = etapaDe(o.b), [lo, hi] = zonaDe(e);
+  if (o.b.temp < lo) return {t: `Fogo ${FOGO[{b: 1, m: 2, f: 3}[e.z]].toUpperCase()}: ponteiro no ${ZONAS[e.z].n}`};
+  if (o.b.temp > hi) return {t: 'Quente demais! Abaixe o fogo'};
+  return {t: e.tipo === 'mexer' ? (e.verbo || 'Mexa') + ' em círculos na panela!' : 'Segure o ponteiro na faixa verde…'};
 }
 function desenhaPedidos(forca) {
   const el = $('#pedidos'); if (el.hidden) return;
-  const d = dicaAtual(), j = J.at;
+  const g = guiado(), d = g || !J.at || J.at.pronto ? dicaAtual() : {t: (J.at.pressa ? '🏃 com pressa · ' : '') + (J.at.toque ? `✨ quer com ${nomeDe(J.at.toque).toLowerCase()} · ` : '') + 'toque pra ver a receita', agora: false, alvo: []}, j = J.at;
   let h;
   if (!j) h = `<div class="tk at vazio"><span class="av"><span class="emo">🔔</span></span><span class="tt"><b>Cozinha da Ana</b><i>${d.t}</i></span></div>`;
   else h = `<button class="tk at${d.agora ? ' agora' : ''}" data-tk="${j.id}"><span class="av">${avatar(j.cli)}</span><span class="tt"><b>${j.cli ? j.cli.n + ' quer ' : ''}${j.rec.e} ${j.rec.n}</b><i>${d.t}</i></span><span class="dv">📋</span>${j.cli ? '<u class="pc"><s></s></u>' : ''}</button>`;
@@ -1812,202 +1957,18 @@ function tocaPedido(id) {
   abreReceita(j.rec.id, j);
 }
 
-// ---------- fogão
-function desenhaBocas() {
-  const [z2, z3] = zona();
-  for (const b of J.bocas) {
-    const el = b.el = $(`.boca[data-b="${b.i}"]`), pt = ptDe(b), alvo = el.classList.contains('alvo');
-    el.className = (b.forno ? 'forno boca' : 'boca' + (b.tam > 1 ? ' g' : '')) + (b.u ? ' tem' : '') + (J.foco === b.i ? ' foco' : '') + (pt ? ' t-' + pt.tipo : '') + (pt && pt.add ? ' t-add' : '') + (cheia(b) ? ' cheia' : '') + (b.feito ? ' feito' : '') + (b.job && b.job !== J.at ? ' outro' : '') + (alvo ? ' alvo' : '');
-    el.dataset.fogo = b.fogo;
-    const pan = $('.panela', el); if (pan) pan.className = 'panela' + (b.u ? ' u-' + b.u : '');
-    const ings = $(b.forno ? '.massa' : '.ings', el); if (ings) ings.innerHTML = b.itens.map(icone).join('');
-    el.style.setProperty('--z1', 62); el.style.setProperty('--z2', z2 * 100); el.style.setProperty('--z3', z3 * 100); el.style.setProperty('--z4', 100); el.style.setProperty('--zf', .42); el.style.setProperty('--za', pt && pt.add ? pt.add.em : 0);
-    $('.selo', el).textContent = b.feito ? (b.qual >= 88 ? '🌟' : b.qual <= 6 ? '💀' : '✅') : '';
-    pinta(b);
-  }
-  $$('.frente i').forEach((k, i) => { const f = J.bocas[[2, 0, 1, 3][i]].fogo; k.style.transform = `rotate(${f * 70}deg)`; k.classList.toggle('on', f > 0); });
-}
-function pinta(b) {
-  const el = b.el; if (!el) return;
-  const pt = ptDe(b);
-  el.style.setProperty('--p', Math.min(1, b.prog)); el.style.setProperty('--g', b.g.toFixed(1));
-  let coz = false;
-  if (pt) {
-    const ch = cheia(b);
-    let c = mix(pt.cor[0], pt.cor[1], clamp(b.prog / .84, 0, 1));
-    if (b.prog > .9) c = mix(pt.cor[1], '#1c1210', clamp((b.prog - .9) / .1, 0, 1));
-    if (pt.tipo === 'virar') { el.style.setProperty('--cd', c); el.style.removeProperty('--cc'); }
-    else if (b.itens.length) el.style.setProperty('--cc', ch ? c : mix('#3a3447', pt.cor[0], b.itens.length / (pt.ing.length + 1)));
-    else el.style.removeProperty('--cc');
-    coz = ch && b.fogo > 0 && !b.feito;
-  } else { el.style.removeProperty('--cc'); el.style.removeProperty('--cd'); }
-  el.classList.toggle('coz', coz);
-  el.classList.toggle('grudando', coz && pt.tipo === 'mexer' && b.mexe < .28);
-}
-function desenhaPainel() {
-  const P = $('#painel'), b = J.bocas[J.foco], [z2, z3] = zona();
-  P.style.setProperty('--z1', 62); P.style.setProperty('--z2', z2 * 100); P.style.setProperty('--z3', z3 * 100); P.style.setProperty('--z4', 100); P.style.setProperty('--zf', .42);
-  if (!J.at && !(b && b.u)) { P.innerHTML = '<div class="pVazio">Sem pedido agora. Quando chegar um cliente, o pedido aparece lá em cima.</div>'; return; }
-  if (!b || !b.u) { P.innerHTML = '<div class="pVazio">Toque numa boca (ou no forno) pra pôr a panela.<br>Depois toque nos ingredientes da cestinha.</div>'; return; }
-  const pt = ptDe(b);
-  P.style.setProperty('--za', pt && pt.add ? pt.add.em : 0);
-  const nome = UTE[b.u].n.replace(' (forno)', '') + (pt && pt.nome ? ' · ' + pt.nome : '') + (b.job && b.job.cli ? ' · ' + b.job.cli.n : '');
-  let st;
-  if (!pt) st = 'não faz parte do pedido';
-  else if (b.feito) st = b.qual <= 6 ? 'queimou 😭' : 'pronto! ✅';
-  else {
-    const f = pt.ing.filter(x => !b.itens.includes(x));
-    st = f.length ? `falta pôr ${f.length}` : (b.fogo ? {mexer: (pt.verbo || 'Mexa') + ' sem parar!', virar: b.virou ? 'dourando o outro lado…' : 'vire no risquinho', assar: 'assando…', esperar: 'cozinhando…'}[pt.tipo] : 'acenda o fogo');
-  }
-  P.innerHTML = `<div class="pTit"><span>${nome}</span><span class="st">${st}</span><button class="lx" data-acao="lixo" aria-label="Tirar a panela">🗑️</button></div>
-    <div class="fogoSel">${FOGO.map((n, i) => `<button data-fogo-set="${i}" class="${b.fogo === i ? 'on' : ''}${pt && pt.fogo === i ? ' ideal' : ''}">${i ? '🔥'.repeat(i) + ' ' : ''}${n}</button>`).join('')}</div>
-    <div class="barra${pt ? ' t-' + pt.tipo : ''}${pt && pt.add ? ' t-add' : ''}"><i class="vf"></i><i class="va"></i><i class="mk"></i></div>
-    ${pt && pt.tipo === 'mexer' ? '<div class="mexeG" id="p-mexe"><u></u></div>' : ''}
-    <div class="acoes">${pt && pt.tipo === 'virar' ? `<button class="bt sec" data-acao="virar" ${b.virou || b.feito ? 'disabled' : ''}>🔄 VIRAR</button>` : ''}<button class="bt verde" data-acao="tirar" ${b.feito || !pt ? 'disabled' : ''}>✅ TIRAR DO FOGO</button></div>`;
-}
-function tocaBoca(i) {
-  const b = J.bocas[i];
-  if (!b.u) {
-    if (!J.at) { toast('Espere um pedido chegar 🔔'); return; }
-    if (b.forno) porUtensilio(i, 'forma'); else escolheUtensilio(i);
-    return;
-  }
-  if (b.job && b.job !== J.at) { J.foco = i; Som.fx.clique(); ativa(b.job); return; }
-  if (J.foco !== i) { J.foco = i; Som.fx.clique(); desenhaBocas(); desenhaPainel(); atualiza(); }
-}
-function escolheUtensilio(i) {
-  const j = J.at, quer = j.rec.partes.filter((pt, k) => !j.partes[k].feito && j.partes[k].boca < 0).map(pt => pt.u);
-  const mh = {fechar: fechaModal};
-  ['panela', 'frigideira', 'leiteira'].forEach(u => { mh['u-' + u] = () => { fechaModal(); porUtensilio(i, u); }; });
-  modal(`<h2>Qual panela vai nessa boca?</h2><p>${J.bocas[i].tam > 1 ? 'Boca grande: esquenta mais rápido.' : 'Boca pequena: mais devagar, mais fácil de controlar.'}</p>
-    <div class="utz">${['panela', 'frigideira', 'leiteira'].map(u => `<button data-m="u-${u}" class="${quer.includes(u) ? 'certa' : ''}"><span class="mini"><i class="panela u-${u}"></i></span>${UTE[u].n}${quer.includes(u) ? ' ✔' : ''}</button>`).join('')}<button data-m="fechar"><span class="mini" style="display:flex;align-items:center;justify-content:center;font-size:30px">✖</span>Nenhuma</button></div>`, mh);
-}
-function porUtensilio(i, u) {
-  const b = J.bocas[i], j = J.at; if (!j) return;
-  const k = j.rec.partes.findIndex((pt, k) => pt.u === u && !j.partes[k].feito && j.partes[k].boca < 0);
-  if (u === 'forma' && k < 0) { toast('Esse pedido não vai ao forno 😉'); Som.fx.erro(); return; }
-  b.u = u; b.parte = k; b.job = k >= 0 ? j : null; if (k >= 0) j.partes[k].boca = i;
-  J.foco = i; Som.fx.plop();
-  if (k < 0) toast(`Esse pedido não usa ${UTE[u].n.toLowerCase()}. Toque no 🗑️ pra tirar.`);
-  desenhaBocas(); desenhaPainel(); atualiza();
-}
-function lixo() {
-  const b = J.bocas[J.foco]; if (!b || !b.u) return;
-  const faz = () => { if (b.job && b.parte >= 0 && !b.feito) b.job.partes[b.parte].boca = -1; J.bocas[b.i] = novaBoca(b.i); J.foco = -1; Som.fx.apaga(); desenhaBocas(); desenhaPainel(); atualiza(); };
-  if (b.itens.length && !b.feito) modal('<h2>Jogar fora?</h2><p>Os ingredientes dessa panela vão pro lixo.</p><div class="acoes"><button class="bt sec" data-m="nao">Não</button><button class="bt" data-m="sim">Jogar fora</button></div>', {nao: fechaModal, sim: () => { fechaModal(); faz(); }});
-  else faz();
-}
-function setFogo(i, n) {
-  const b = J.bocas[i]; if (!b || !b.u || b.feito || b.fogo === n) return;
-  if (n > 0 && b.fogo === 0) Som.fx.fogo(); else if (n === 0) Som.fx.apaga(); else Som.fx.clique();
-  b.fogo = n; b.el.dataset.fogo = n; desenhaBocas(); desenhaPainel(); atualiza();
-}
-function porNaPanela(idx, el) {
-  const id = J.cesta[idx], j = J.at;
-  if (!j) { toast('Sem pedido ativo'); return; }
-  const r = j.rec;
-  const k = r.partes.findIndex((pt, k) => !j.partes[k].feito && pt.ing.includes(id) && !((J.bocas[j.partes[k].boca] || {itens: []}).itens.includes(id)));
-  if (k >= 0) {
-    const st = j.partes[k];
-    if (st.boca < 0) { toast(`Primeiro ponha a ${UTE[r.partes[k].u].n.toLowerCase()} no fogão`); Som.fx.erro(); return; }
-    const b = J.bocas[st.boca]; J.cesta.splice(idx, 1); b.itens.push(id); J.foco = b.i; Som.fx.plop(); voar(el, b.el, id);
-    const p = pos(b.el); FX.emo(p.x, p.y, '✨', 3, {s: 14});
-    desenhaBocas(); desenhaPainel(); atualiza(); return;
-  }
-  const ka = r.partes.findIndex((pt, k) => !j.partes[k].feito && pt.add && pt.add.ing === id && j.partes[k].boca >= 0 && !J.bocas[j.partes[k].boca].addOk);
-  if (ka >= 0) {
-    const b = J.bocas[j.partes[ka].boca], em = r.partes[ka].add.em;
-    if (!cheia(b)) { toast('Primeiro os outros ingredientes dessa panela'); Som.fx.erro(); return; }
-    J.cesta.splice(idx, 1); b.itens.push(id); b.addOk = true; J.foco = b.i; Som.fx.plop(); voar(el, b.el, id);
-    if (b.prog < em - .05) { b.penAdd = Math.min(15, (em - .05 - b.prog) * 60); toast(`${nomeDe(id)} entrou cedo demais`); }
-    else if (b.prog > em + .08) { b.penAdd = Math.min(25, (b.prog - em - .08) * 150); toast(`${nomeDe(id)} entrou atrasado`); }
-    else { toast(`${nomeDe(id)} na hora certa! ✨`); Som.fx.plim(); const p = pos(b.el); FX.emo(p.x, p.y, '✨', 5); }
-    desenhaBocas(); desenhaPainel(); atualiza(); return;
-  }
-  if (r.toques.includes(id)) { toast(`${nomeDe(id)} é cobertura: guarda pra montar o prato ✨`); return; }
-  if (J.jobs.some(x => x !== j && x.rec.partes.some(pt => pt.ing.includes(id) || (pt.add && pt.add.ing === id)))) { toast('Esse é de outro pedido: toque no pedido certo lá em cima 👆'); return; }
-  const b = J.bocas[J.foco];
-  if (b && b.u && b.job === j && !b.feito) { J.cesta.splice(idx, 1); b.errado++; Som.fx.erro(); voar(el, b.el, id); toast(pick(FALAS.errado).replace('{x}', nomeDe(id)) + ' (−15 pts)'); desenhaBocas(); atualiza(); return; }
-  toast('Esse não vai em nenhuma panela agora');
-}
-function mexer(b, d) {
-  const pt = ptDe(b); if (!pt || b.feito) return;
-  b.g += d * 1.6;
-  if (pt.tipo === 'mexer' && b.fogo > 0 && cheia(b)) { b.mexe = Math.min(1, b.mexe + d * .0045); J.somMexe += d; if (J.somMexe > 90) { J.somMexe = 0; Som.fx.swish(); } }
-}
-function virar() {
-  const b = J.bocas[J.foco], pt = ptDe(b); if (!pt || b.feito || b.virou || pt.tipo !== 'virar') return;
-  if (b.prog <= .02) { toast('Ainda nem começou a dourar 😅'); return; }
-  b.virou = true; const p = b.prog; Som.fx.vira();
-  if (p < ZF1) { b.penVira = Math.min(30, (ZF1 - p) * 110); b.viraCedo = true; toast('Virou cedo: um lado ficou branquinho'); }
-  else if (p > ZF2) { b.penVira = Math.min(30, (p - ZF2) * 130); toast('Virou tarde: um lado torrou um pouco'); }
-  else { b.penVira = 0; toast('Virada perfeita! 🔄✨'); Som.fx.plim(); const q = pos(b.el); FX.emo(q.x, q.y, '✨', 6); }
-  const d = $('.disco', b.el); if (d) { d.classList.remove('vira'); void d.offsetWidth; d.classList.add('vira'); }
-  desenhaPainel(); atualiza();
-}
-function fechaParte(b, qual, det) {
-  const j = b.job, st = j.partes[b.parte]; b.feito = true; b.qual = qual; b.fogo = 0; st.feito = true; st.qual = qual; st.det = det;
-  if (j.partes.every(s => s.feito)) { j.pronto = true; if (j === J.at) setTimeout(() => montagem(j), 800); else toast(`Pedido ${j.cli ? 'de ' + j.cli.n : ''} pronto: toque nele pra montar ✅`); }
-  desenhaBocas(); desenhaPainel(); atualiza();
-}
-function tirar() {
-  const b = J.bocas[J.foco], pt = ptDe(b); if (!pt || b.feito) return;
-  if (b.prog < .05) { toast(cheia(b) ? 'Acenda o fogo primeiro 🔥' : 'Ainda faltam ingredientes na panela'); return; }
-  const [z2, z3] = zona(), det = []; let pen = 0;
-  if (b.prog < z2) { const p = Math.min(60, (z2 - b.prog) * 230); pen += p; det.push([b.prog < .62 ? 'Tirou cru 😬' : 'Tirou um tiquinho antes', -p]); }
-  else if (b.prog > z3) { const p = Math.min(40, (b.prog - z3) * 400); pen += p; det.push(['Passou um pouco do ponto', -p]); }
-  else det.push(['No ponto certinho ✨', 0]);
-  const q = Math.min(40, b.queima * 22); if (q >= 1) { pen += q; det.push(['Fogo alto demais 🔥', -q]); }
-  if (pt.tipo === 'mexer') { const g = Math.min(30, b.gruda * 60); if (g >= 1) { pen += g; det.push(['Grudou no fundo (faltou mexer)', -g]); } }
-  if (pt.tipo === 'virar') { const v = b.virou ? b.penVira : 30; if (v >= 1) { pen += v; det.push([b.virou ? (b.viraCedo ? 'Virou cedo demais' : 'Virou atrasada') : 'Esqueceu de virar 🙈', -v]); } }
-  if (pt.add) { const a = b.addOk ? b.penAdd : 30; if (a >= 1) { pen += a; det.push([b.addOk ? `${nomeDe(pt.add.ing)} fora de hora` : `Faltou juntar ${nomeDe(pt.add.ing).toLowerCase()}`, -a]); } }
-  if (b.errado) { pen += b.errado * 15; det.push([`Ingrediente errado ×${b.errado}`, -b.errado * 15]); }
-  const qual = clamp(100 - pen, 7, 100), p = pos(b.el);
-  if (qual >= 88) { Som.fx.perfeito(); vib(30); FX.conf(p.x, p.y, 28); FX.txt(p.x, p.y - 30, 'PERFEITO!', '#e0457b'); }
-  else if (qual >= 52) { Som.fx.bom(); FX.txt(p.x, p.y - 30, 'Boa!', '#24a06b'); }
-  else { Som.fx.ruim(); FX.txt(p.x, p.y - 30, 'Eita…', '#c0392b'); }
-  fechaParte(b, qual, det);
-}
-function queimou(b) {
-  if (J.cena === 'fogao') { const p = pos(b.el); for (let i = 0; i < 12; i++) FX.fumaca(p.x, p.y); }
-  Som.fx.ruim(); vib([70, 50, 70]); toast('Queimou! 😱 Tá saindo fumaça');
-  fechaParte(b, 5, [['Queimou tudo 💀', -95]]);
-}
-function tick(dt) {
-  const MUL = [0, .6, 1, 1.55], z2 = zona()[0]; let ativo = 0;
-  for (const b of J.bocas) {
-    const pt = ptDe(b);
-    if (!pt || b.feito || b.fogo <= 0 || !cheia(b)) continue;
-    ativo++;
-    b.prog += .84 / pt.t * MUL[b.fogo] / MUL[pt.fogo] * b.tam * (S.up.turbo ? 1.2 : 1) * dt;
-    if (b.fogo > pt.fogo) b.queima += dt * .10 * (b.fogo - pt.fogo) * (S.up.anti ? .5 : 1);
-    if (pt.tipo === 'mexer') { b.mexe = Math.max(0, b.mexe - dt * .24 * MUL[b.fogo] * (S.up.colher ? .55 : 1)); if (b.mexe < .28) { b.gruda += dt * .15; if (!b.avisoGruda) { b.avisoGruda = true; toast('Tá grudando no fundo! ' + (pt.verbo || 'Mexa') + '! 🥄'); vib(40); } } }
-    const naTela = J.cena === 'fogao';
-    if (naTela && Math.random() < dt * 4) { const p = pos(b.el); FX.vapor(p.x, p.y - 10); }
-    if (pt.pipoca && b.prog > .32 && b.prog < .92 && Math.random() < dt * 9) { Som.fx.pipoca(); if (naTela) { const p = pos(b.el); FX.emo(p.x, p.y, '🍿', 1, {s: 13, esp: 1.6}); } }
-    if (!b.avisou && b.prog >= z2) { b.avisou = true; Som.fx.plim(); vib(20); if (naTela) { const p = pos(b.el); FX.txt(p.x, p.y - 34, 'no ponto!', '#24a06b'); } else toast('Tem panela no ponto lá no fogão! ⏰'); }
-    if (b.prog >= 1) queimou(b);
-  }
-  Som.chiado(ativo ? Math.min(1, .45 + ativo * .3) : 0);
-}
-
 // ---------- receita aberta (passos) e montagem do prato
-function passos(r) {
-  const p = ['Pegue: ' + [...new Set(crusDe(r))].map(x => ING[x].n.toLowerCase()).join(', ') + '.'];
-  r.partes.forEach(pt => {
-    p.push((pt.nome ? pt.nome + ': ' : '') + (pt.u === 'forma' ? 'forma no forno' : `${UTE[pt.u].n.toLowerCase()} numa boca`) + `, fogo ${FOGO[pt.fogo].toLowerCase()}.`);
-    p.push({mexer: (pt.verbo || 'Mexa') + ' com o dedo em círculos.', virar: 'Toque em VIRAR no risquinho branco.', assar: 'Espere assar.', esperar: 'Espere cozinhar.'}[pt.tipo] + ' Tire no VERDE.');
-  });
-  if (r.toques.length) p.push('Opcional: ' + r.toques.map(nomeDe).join(' ou ').toLowerCase() + ' por cima vale mais.');
-  return p;
+function etapasHTML(r) {
+  return r.partes.map(pt => `<div class="etp-t">${pt.nome ? pt.nome + ' · ' : ''}${UTE[pt.u].n}</div>` + pt.et.map((e, i) => `<div class="etp"><b>${i + 1}</b><span class="ig">${e.ing.length ? e.ing.map(icone).join('') : '<span class="emo">⏳</span>'}</span><span class="zn z${e.z}">${ZONAS[e.z].n}</span><span class="tx">${e.rot}${e.tipo === 'mexer' ? ' (mexer)' : ''}${e.fim === 'virar' ? ' → virar 🔄' : ''}</span></div>`).join('')).join('');
 }
 function abreReceita(id, job) {
   const r = recDe(id), nv = nivel();
   if (r.nv > nv) { toast(`Essa receita libera no nível ${r.nv} ⭐`); Som.fx.erro(); return; }
   const mh = {fechar: fechaModal};
   if (job && job.cli) mh.pular = () => { fechaModal(); recusa(job); };
-  modal(`<div class="grande emo">${r.e}</div><h2>${r.n}</h2><p>${r.d}</p>
-    <ul class="passos">${passos(r).map(p => `<li>${p}</li>`).join('')}</ul>
+  modal(`<div class="grande emo" style="font-size:44px">${r.e}</div><h2>${r.n}</h2><p>${r.d}</p>
+    <div class="etapas">${etapasHTML(r)}</div>
+    ${r.toques.length ? `<p>Cobertura na hora de servir: ${r.toques.map(t => icone(t) + ' ' + nomeDe(t).toLowerCase()).join(' ou ')}${job && job.toque ? ' (o cliente faz questão)' : ' (opcional)'}</p>` : ''}
     ${S.notas.includes(r.id) ? `<div class="bilhete" style="margin-top:8px"><b>💌 Cartinha</b>${NOTAS[r.id]}<br>— Alef</div>` : ''}
     <div class="acoes">${job && job.cli ? '<button class="bt sec" data-m="pular">Pular pedido</button>' : ''}<button class="bt" data-m="fechar">Fechar</button></div>`, mh);
 }
@@ -2020,6 +1981,7 @@ function montagem(j) {
   const mh = {servir: () => { fechaModal(); J.montando = false; servir(j, usar); }, refazer: () => { fechaModal(); J.montando = false; refaz(j); }};
   const desenha = () => modal(`<h2>Hora de montar o prato!</h2><div class="grande emo">${queimado ? '🔥' : r.e}</div><p><b>${r.n}</b>${j.cli ? ' para ' + j.cli.n : ''}</p>
     ${queimado ? '<p style="color:var(--rosa2)">Queimou… dá pra refazer se o cliente ainda esperar.</p>' : ''}
+    ${j.toque ? `<p>O cliente faz questão: ${icone(j.toque)} ${nomeDe(j.toque).toLowerCase()} por cima.</p>` : ''}
     ${ops.length ? `<div class="chips">${ops.map(t => `<button class="chip ${usar === t ? 'ok' : ''}" data-m="t-${t}">${icone(t)} ${nomeDe(t)} por cima ${usar === t ? '✔ (+15%)' : '(não)'}</button>`).join('')}</div>` : (r.toques.length ? `<p style="opacity:.75">Com ${r.toques.map(nomeDe).join(' ou ').toLowerCase()} por cima valeria mais.</p>` : '')}
     <div class="acoes">${queimado && j.cli ? '<button class="bt sec" data-m="refazer">🔁 Refazer</button>' : ''}<button class="bt verde pisca" data-m="servir">SERVIR 🍽️</button></div>`, mh);
   ops.forEach(t => { mh['t-' + t] = () => { usar = usar === t ? null : t; desenha(); }; });
@@ -2053,12 +2015,291 @@ function vidaCozinha(dt) {
   J.tMag -= dt; if (J.tMag <= 0) { J.tMag = rnd(45, 70); if (!J.magMoeda) { J.magMoeda = true; m.insertAdjacentHTML('beforeend', '<span class="moeda">' + MO + '</span>'); fala(m, 'Au! Au!'); Som.fx.au(); } }
 }
 
-// ====== Cozinha da Ana (v3, simples): menu, clientes, pagamento, livro, mercadinho e início ======
+// ====== Fogão (v4): temperatura com inércia, receita em etapas e ingredientes postos com a mão ======
+const ALVO_T = [6, 40, 64, 90];                       // temperatura que cada nível de fogo alcança
+const zonaDe = e => { const z = ZONAS[e.z], f = S.up.anti ? 4 : 0; return [z.lo - f, z.hi + f]; };
+const etapaDe = b => { const pt = ptDe(b); return pt ? pt.et[Math.min(b.est, pt.et.length - 1)] : null; };
+const dentro = (b, k) => ptDe(b).et[k].ing.every(x => b.itens.includes(x));
+const progDe = b => { const pt = ptDe(b); return pt ? (b.pronto ? 1 : (b.est + b.sp) / pt.et.length) : 0; };
+// vazia (sem pedido) | falta (ingredientes da etapa) | coz (cozinhando) | acao (virar) | pronta (tirar!) | feita
+function estadoBoca(b) { const pt = ptDe(b); if (!pt) return 'vazia'; if (b.feito) return 'feita'; if (b.pronto) return 'pronta'; if (b.acao) return 'acao'; return dentro(b, b.est) ? 'coz' : 'falta'; }
+const hx = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16));
+const mixA = (A, B, t) => A.map((v, i) => Math.round(v + (B[i] - v) * t));
+function corDe(b) { const pt = ptDe(b), q = clamp(b.burn * 1.1 + Math.max(0, b.passou - 3) * .1, 0, 1); return 'rgb(' + mixA(mixA(hx(pt.cor[0]), hx(pt.cor[1]), clamp(progDe(b), 0, 1)), [28, 18, 16], q).join(',') + ')'; }
+function statusBoca(b) {
+  const pt = ptDe(b); if (!pt) return ['não faz parte do pedido', ''];
+  const s = estadoBoca(b), e = etapaDe(b);
+  if (s === 'feita') return [b.qual <= 6 ? 'queimou 😭' : 'pronto! ✅', ''];
+  if (s === 'pronta') return [b.passou > 2 ? 'PASSANDO DO PONTO! Tire!' : 'NO PONTO! Tire do fogo', 'acao'];
+  if (s === 'acao') return ['hora de virar!', 'acao'];
+  if (s === 'falta') return [b.est === 0 ? 'ponha os ingredientes' : 'falta o próximo ingrediente!', b.est ? 'acao' : ''];
+  const [lo, hi] = zonaDe(e);
+  if (b.temp < lo) return [e.rot + ': esquente mais', 'frio'];
+  if (b.temp > hi) return [e.rot + ': QUENTE DEMAIS', 'ruim'];
+  return [e.rot + (e.tipo === 'mexer' && b.mexe < .4 ? ' · mexa!' : ''), 'bom'];
+}
+
+// ---------- desenho: bocas pequenas, panela em close e painel
+const ticksHTML = n => { let h = ''; for (let k = 1; k < n; k++) h += `<i style="transform:rotate(${(k / n * 360).toFixed(1)}deg)"></i>`; return h; };
+function classesDe(b) { const pt = ptDe(b); return (b.u ? ' tem k-' + b.u : '') + (pt && pt.disco ? ' t-disco' : '') + (pt && pt.et.some(e => e.fim === 'virar') ? ' t-virar' : '') + (pt && dentro(b, 0) ? ' cheia' : '') + (b.feito ? ' feito' : ''); }
+function desenhaBocas() {
+  for (const b of J.bocas) {
+    const el = b.el = $(`.boca[data-b="${b.i}"]`), pt = ptDe(b), alvo = el.classList.contains('alvo');
+    el.className = (b.forno ? 'forno boca' : 'boca' + (b.tam > 1 ? ' g' : '')) + classesDe(b) + (J.foco === b.i ? ' foco' : '') + (alvo ? ' alvo' : '');
+    el.dataset.fogo = b.fogo;
+    const pan = $('.panela', el); if (pan) pan.className = 'panela' + (b.u ? ' u-' + b.u : '');
+    const tk = $('.ticks', el); if (tk) tk.innerHTML = pt ? ticksHTML(pt.et.length) : '';
+    $('.selo', el).textContent = b.feito ? (b.qual >= 88 ? '🌟' : b.qual <= 6 ? '💀' : '✅') : '';
+    pintaEl(el, b);
+  }
+  $$('.frente i').forEach((k, i) => { const f = J.bocas[[2, 0, 1, 3][i]].fogo; k.style.transform = `rotate(${f * 70}deg)`; k.classList.toggle('on', f > 0); });
+  desenhaPerto();
+}
+function pintaEl(el, b) {
+  if (!el) return;
+  const pt = ptDe(b), s = estadoBoca(b), e = etapaDe(b);
+  el.style.setProperty('--p', progDe(b).toFixed(3)); el.style.setProperty('--g', b.g.toFixed(1));
+  let t = '';
+  if (pt) {
+    const base = b.itens.some(x => ING[x].v === 'liq' || ING[x].v === 'po' || ING[x].v === 'grao'), c = corDe(b);
+    if (pt.disco) { el.style.setProperty('--cd', c); if (base) el.style.setProperty('--cc', 'rgb(' + hx(pt.cor[0]).join(',') + ')'); else el.style.removeProperty('--cc'); }
+    else if (base) el.style.setProperty('--cc', c); else el.style.removeProperty('--cc');
+    el.style.setProperty('--mx', clamp(progDe(b) * 1.5, 0, 1).toFixed(2));
+    el.style.setProperty('--zf', ((pt.et.findIndex(x => x.fim === 'virar') + 1) / pt.et.length).toFixed(3));
+    if (!b.feito && e) { const [lo, hi] = zonaDe(e); t = b.temp < lo ? 'fria' : b.temp > hi ? 'quente' : 'ok'; }
+  } else { el.style.removeProperty('--cc'); el.style.removeProperty('--cd'); }
+  el.dataset.t = t; el.dataset.s = s;
+  el.classList.toggle('coz', s === 'coz' && b.temp > 30);
+  el.classList.toggle('grudando', s === 'coz' && e.tipo === 'mexer' && b.mexe < .28);
+}
+function visualDe(id) { // como o ingrediente aparece dentro da panela
+  const i = ING[id], x = () => rnd(22, 70).toFixed(0), r = () => rnd(-40, 40).toFixed(0);
+  if (i.v === 'ovo') return [`<i class="v-ovo" style="left:${x()}%;top:${x()}%;transform:rotate(${r()}deg)"><b></b></i>`];
+  if (i.v === 'cubo') return [`<i class="v-cubo" style="left:${x()}%;top:${x()}%;transform:rotate(${r()}deg);background:${i.cv}"></i>`];
+  if (i.v === 'pc') return [0, 1, 2].map(() => `<span class="v-pc emo" style="left:${x()}%;top:${x()}%;transform:rotate(${r()}deg)">${i.e || '▪️'}</span>`);
+  if (i.v === 'po' || i.v === 'grao') return [`<i class="v-po${i.v === 'grao' ? ' grao' : ''}" style="left:${rnd(10, 40).toFixed(0)}%;top:${rnd(10, 40).toFixed(0)}%;--c:${i.cv}"></i>`];
+  return [];
+}
+function maoHTML(a) {
+  const tx = {d: 'Segure o dedo na panela pra despejar até o verde', q: a.n ? 'Mais um toque pra abrir o ovo' : 'Toque na panela pra quebrar o ovo', s: 'Toque na panela pra soltar', p: `Toque pra soltar os pedaços (${a.n}/3)`}[a.m];
+  return `<div class="mao m-${a.m}${a.n ? ' rachado' : ''}"><span class="maoIt">${icone(a.id)}</span><i class="jorro" style="--c:${ING[a.id].cv || '#fff'}"></i>${a.m === 'd' ? '<i class="medida"><s></s><u id="medU"></u></i>' : ''}<span class="maoTx">${tx}</span><button class="maoX" data-acao="soltaMao" aria-label="Devolver">✖</button></div>`;
+}
+function desenhaPerto() {
+  const P = $('#perto'), b = J.bocas[J.foco];
+  if (!b || !b.u) { P.hidden = true; P.innerHTML = ''; return; }
+  const pt = ptDe(b), outras = J.bocas.filter(x => x.u && x !== b);
+  P.hidden = false;
+  P.innerHTML = `<div class="pTopo"><button class="chipB" data-acao="geral">⤡ Ver o fogão todo</button>${outras.map(x => `<button class="chipB" data-foca="${x.i}" data-s="${estadoBoca(x)}">${x.forno ? '♨️ Forno' : '🍳 ' + UTE[x.u].n}</button>`).join('')}</div>
+    <div class="bocaG${classesDe(b)}" id="pPan" data-fogo="${b.fogo}"><div class="grade"><i class="queim"></i><i class="chama"></i><div class="panela u-${b.u}"><i class="anel"></i><div class="ticks">${pt ? ticksHTML(pt.et.length) : ''}</div><div class="conteudo"><i class="giro"></i>${b.vis.join('')}<i class="bolha b1"></i><i class="bolha b2"></i><i class="bolha b3"></i><i class="disco"></i></div><i class="viraIc"></i><i class="marc"></i><span class="selo emo">${b.feito ? (b.qual >= 88 ? '🌟' : b.qual <= 6 ? '💀' : '✅') : ''}</span></div>${b.u === 'forma' ? '<i class="progF"><u></u></i>' : ''}</div>${J.add && J.add.boca === b.i ? maoHTML(J.add) : ''}</div>`;
+  const pp = $('#pPan'), s = Math.max(120, Math.min(pp.clientHeight - 16, pp.clientWidth - 90, 250)), g = $('.grade', pp);
+  g.style.width = g.style.height = s + 'px'; pp.style.setProperty('--tamPan', s + 'px');
+  pintaEl(pp, b);
+}
+function desenhaPainel() {
+  const P = $('#painel'), b = J.bocas[J.foco];
+  if (!J.at && !(b && b.u)) { P.innerHTML = '<div class="pVazio">Sem pedido agora. Quando chegar um cliente, ele aparece lá em cima.</div>'; return; }
+  if (!b || !b.u) { P.innerHTML = '<div class="pVazio">Toque numa boca (ou no forno) pra pôr a panela.<br>A receita abre tocando no pedido, lá em cima.</div>'; return; }
+  const pt = ptDe(b), e = etapaDe(b), nome = UTE[b.u].n.replace(' (forno)', '') + (pt && pt.nome ? ' · ' + pt.nome : '');
+  const z = e ? zonaDe(e) : [0, 0], vira = pt && !b.feito && e.fim === 'virar' && !b.pronto;
+  P.innerHTML = `<div class="pTit"><span>${nome}</span><span class="st" id="p-st"></span><button class="lx" data-acao="lixo" aria-label="Tirar a panela">🗑️</button></div>
+    <div class="fogoSel">${FOGO.map((n, i) => `<button data-fogo-set="${i}" class="${b.fogo === i ? 'on' : ''}">${i ? '🔥'.repeat(i) + ' ' : ''}${n}</button>`).join('')}</div>
+    <div class="termo" id="termo" style="--lo:${z[0]};--hi:${z[1]}"><i class="zz zb"><em>brando</em></i><i class="zz zm"><em>médio</em></i><i class="zz zf"><em>forte</em></i>${pt && !b.feito ? '<i class="zalvo"></i>' : ''}<i class="ag"></i></div>
+    ${pt && e.tipo === 'mexer' && !b.feito ? '<div class="mexeG" id="p-mexe"><u></u></div>' : ''}
+    <div class="acoes">${vira ? '<button class="bt sec" data-acao="virar">🔄 VIRAR</button>' : ''}<button class="bt verde" data-acao="tirar" ${b.feito || !pt ? 'disabled' : ''}>✅ TIRAR DO FOGO</button></div>`;
+  painelVivo();
+}
+function painelVivo() {
+  const b = J.bocas[J.foco], P = $('#painel'); if (!b || !b.u) return;
+  const t = $('#termo'); if (t) t.style.setProperty('--t', clamp(b.temp, 0, 100).toFixed(1));
+  const st = $('#p-st'); if (st) { const [tx, cl] = statusBoca(b); if (st.textContent !== tx) st.textContent = tx; st.className = 'st ' + cl; }
+  const mg = $('#p-mexe'); if (mg) { mg.style.setProperty('--m', b.mexe.toFixed(3)); mg.classList.toggle('baixo', b.mexe < .28); }
+  const s = estadoBoca(b), bt = $('[data-acao="tirar"]', P), bv = $('[data-acao="virar"]', P);
+  if (bt) bt.classList.toggle('pisca', s === 'pronta');
+  if (bv) bv.classList.toggle('pisca', s === 'acao');
+}
+
+// ---------- ações no fogão
+function focar(i) { J.foco = i; J.add = null; desenhaBocas(); desenhaPainel(); atualiza(); }
+function tocaBoca(i) {
+  const b = J.bocas[i];
+  if (!b.u) {
+    if (!J.at) { toast('Espere um pedido chegar 🔔'); return; }
+    if (b.forno) porUtensilio(i, 'forma'); else escolheUtensilio(i);
+    return;
+  }
+  Som.fx.clique(); focar(i);
+}
+function escolheUtensilio(i) {
+  const j = J.at, quer = guiado() ? j.rec.partes.filter((pt, k) => !j.partes[k].feito && j.partes[k].boca < 0).map(pt => pt.u) : [];
+  const mh = {fechar: fechaModal};
+  ['panela', 'frigideira', 'leiteira'].forEach(u => { mh['u-' + u] = () => { fechaModal(); porUtensilio(i, u); }; });
+  modal(`<h2>Qual panela vai nessa boca?</h2><p>${J.bocas[i].tam > 1 ? 'Boca grande: esquenta mais rápido.' : 'Boca pequena: esquenta devagar, mais fácil de controlar.'}</p>
+    <div class="utz">${['panela', 'frigideira', 'leiteira'].map(u => `<button data-m="u-${u}" class="${quer.includes(u) ? 'certa' : ''}"><span class="mini"><i class="panela u-${u}"></i></span>${UTE[u].n}</button>`).join('')}<button data-m="fechar"><span class="mini" style="display:flex;align-items:center;justify-content:center;font-size:30px">✖</span>Nenhuma</button></div>`, mh);
+}
+function porUtensilio(i, u) {
+  const b = J.bocas[i], j = J.at; if (!j) return;
+  const k = j.rec.partes.findIndex((pt, k) => pt.u === u && !j.partes[k].feito && j.partes[k].boca < 0);
+  if (u === 'forma' && k < 0) { toast('Esse pedido não vai ao forno'); Som.fx.erro(); return; }
+  b.u = u; b.parte = k; b.job = k >= 0 ? j : null; if (k >= 0) j.partes[k].boca = i;
+  Som.fx.plop();
+  if (k < 0) toast(`Esse pedido não usa ${UTE[u].n.toLowerCase()}. Toque no 🗑️ pra tirar.`);
+  focar(i);
+}
+function lixo() {
+  const b = J.bocas[J.foco]; if (!b || !b.u) return;
+  const faz = () => { if (b.job && b.parte >= 0 && !b.feito) b.job.partes[b.parte].boca = -1; J.bocas[b.i] = novaBoca(b.i); Som.fx.apaga(); focar(-1); };
+  if (b.itens.length && !b.feito) modal('<h2>Jogar fora?</h2><p>Os ingredientes dessa panela vão pro lixo.</p><div class="acoes"><button class="bt sec" data-m="nao">Não</button><button class="bt" data-m="sim">Jogar fora</button></div>', {nao: fechaModal, sim: () => { fechaModal(); faz(); }});
+  else faz();
+}
+function setFogo(i, n) {
+  const b = J.bocas[i]; if (!b || !b.u || b.feito || b.fogo === n) return;
+  if (n > 0 && b.fogo === 0) Som.fx.fogo(); else if (n === 0) Som.fx.apaga(); else Som.fx.clique();
+  b.fogo = n; if (b.el) b.el.dataset.fogo = n; const pp = $('#pPan'); if (pp && J.foco === i) pp.dataset.fogo = n;
+  $$('.fogoSel button').forEach((x, k) => x.classList.toggle('on', k === n));
+  $$('.frente i').forEach((k, q) => { const f = J.bocas[[2, 0, 1, 3][q]].fogo; k.style.transform = `rotate(${f * 70}deg)`; k.classList.toggle('on', f > 0); });
+}
+// toque num item da cestinha, no fogão: o ingrediente vai "pra mão" e entra na panela com um gesto
+function porNaPanela(idx) {
+  const id = J.cesta[idx], j = J.at;
+  if (!j) { toast('Sem pedido agora'); return; }
+  if (J.add) { if (J.add.id === id) return soltaMao(); if (J.add.v > 0 || J.add.n > 0) { toast('Termine de pôr o que está na mão'); return; } }
+  const r = j.rec;
+  let b = J.bocas[J.foco];
+  const serve = x => x && x.job === j && !x.feito && ptDe(x).ing.includes(id) && !x.itens.includes(id);
+  if (!serve(b)) b = J.bocas.find(serve);
+  if (b) { J.foco = b.i; J.add = {id, boca: b.i, m: ING[id].m, v: 0, n: 0, seg: false}; Som.fx.pop(); desenhaBocas(); desenhaPainel(); atualiza(); return; }
+  if (r.partes.some((pt, k) => !j.partes[k].feito && pt.ing.includes(id))) { toast('Primeiro ponha a panela certa no fogão'); Som.fx.erro(); return; }
+  if (r.toques.includes(id)) { toast(`${nomeDe(id)} é cobertura: guarda pra hora de servir ✨`); return; }
+  b = J.bocas[J.foco];
+  if (b && b.u && b.job === j && !b.feito) { J.cesta.splice(idx, 1); b.errado++; Som.fx.erro(); toast(pick(FALAS.errado).replace('{x}', nomeDe(id)) + ' (−15 pts)'); desenhaBocas(); atualiza(); return; }
+  toast('Esse não vai em nenhuma panela agora');
+}
+function soltaMao() { const a = J.add; if (!a) return; if (a.v > 0 || a.n > 0) { toast('Já começou: termine de pôr'); return; } J.add = null; Som.fx.clique(); desenhaPerto(); atualiza(); }
+function confirmaMao() { // o gesto terminou: o ingrediente entra de verdade
+  const a = J.add; if (!a) return; J.add = null;
+  const b = J.bocas[a.boca], pt = ptDe(b); if (!pt || !tira(J.cesta, a.id)) { desenhaPerto(); atualiza(); return; }
+  const k = pt.et.findIndex(e => e.ing.includes(a.id)), id = a.id;
+  b.itens.push(id); visualDe(id).forEach(v => b.vis.push(v));
+  b.temp = Math.max(6, b.temp - (ING[id].v === 'liq' ? 10 : 5));
+  Som.fx.plop(); if (b.temp > 45) Som.fx.fogo();
+  if (k > b.est) { b.cedo++; toast(`${nomeDe(id)} entrou antes da hora`); }
+  else if (a.m === 'd' && a.v > 1.12) { b.exag++; toast('Passou da medida!'); }
+  else if (a.m === 'd') FX.txt(180, H * .42, 'medida certa ✨', '#24a06b');
+  if (k === b.est && dentro(b, b.est)) { b.esperaT = 0; b.folga = 2; }
+  const p = pos($('#pPan .panela') || b.el); FX.emo(p.x, p.y, '✨', 3, {s: 14});
+  desenhaBocas(); desenhaPainel(); atualiza();
+}
+function tocaPanela() { // toque na panela em close com algo na mão (quebrar, soltar, pedaços)
+  const a = J.add; if (!a || a.m === 'd') return;
+  a.n++; vib(10);
+  if (a.m === 'q') { Som.fx.faca(); if (a.n >= 2) return confirmaMao(); }
+  else if (a.m === 'p') { Som.fx.plop(); if (a.n >= 3) return confirmaMao(); }
+  else return confirmaMao();
+  desenhaPerto();
+}
+function despejando(dt) { // segurando o dedo: a medida sobe
+  const a = J.add; if (!a || !a.seg) return;
+  a.v += dt * .62; J.somMexe += dt * 220; if (J.somMexe > 90) { J.somMexe = 0; Som.fx.swish(); }
+  const u = $('#medU'); if (u) u.style.height = clamp(a.v / 1.35, 0, 1) * 100 + '%';
+  if (a.v >= 1.35) { a.seg = false; confirmaMao(); }
+}
+function seguraMao(on) {
+  const a = J.add; if (!a || a.m !== 'd') return;
+  if (on) { a.seg = true; const m = $('.mao'); if (m) m.classList.add('caindo'); return; }
+  if (!a.seg) return; a.seg = false; const m = $('.mao'); if (m) m.classList.remove('caindo');
+  if (a.v >= .75) confirmaMao(); else toast('Pouco! Segure mais até a faixa verde');
+}
+function mexer(b, d) {
+  const pt = ptDe(b); if (!pt || b.feito) return;
+  b.g += d * 1.6;
+  if (estadoBoca(b) === 'coz' && etapaDe(b).tipo === 'mexer') { b.mexe = Math.min(1, b.mexe + d * .0042); J.somMexe += d; if (J.somMexe > 90) { J.somMexe = 0; Som.fx.swish(); } }
+}
+function virar() {
+  const b = J.bocas[J.foco], pt = ptDe(b); if (!pt || b.feito || b.pronto) return;
+  const e = pt.et[b.est]; if (e.fim !== 'virar') { toast('Agora não é hora de virar 🤔'); return; }
+  const s = estadoBoca(b);
+  if (s === 'falta') { toast('Ainda faltam ingredientes'); return; }
+  if (s === 'coz') { b.penVira += Math.min(20, (1 - b.sp) * 40); toast('Virou cedo demais'); } else { toast('Virou! 🔄'); Som.fx.plim(); }
+  Som.fx.vira(); b.acao = null; b.est++; b.sp = 0; b.esperaT = 0; b.mexe = 1; b.avisoGruda = false; b.folga = 2;
+  desenhaBocas(); desenhaPainel(); atualiza();
+  const d = $('#pPan .disco, #pPan .conteudo'); if (d) { d.classList.remove('vira'); void d.offsetWidth; d.classList.add('vira'); }
+}
+function fechaParte(b, qual, det) {
+  const j = b.job, st = j.partes[b.parte]; b.feito = true; b.qual = qual; b.fogo = 0; b.acao = null; st.feito = true; st.qual = qual; st.det = det;
+  if (J.add && J.add.boca === b.i) J.add = null;
+  if (j.partes.every(s => s.feito)) { j.pronto = true; setTimeout(() => montagem(j), 900); }
+  desenhaBocas(); desenhaPainel(); atualiza();
+}
+function tirar() {
+  const b = J.bocas[J.foco], pt = ptDe(b); if (!pt || b.feito) return;
+  if (b.est === 0 && b.sp < .05) { toast(dentro(b, 0) ? 'Ainda nem esquentou 🔥' : 'Ainda faltam ingredientes na panela'); return; }
+  const n = pt.et.length, det = []; let pen = 0;
+  if (!b.pronto) { const falta = ((n - 1 - b.est) + (1 - b.sp)) / n, p = Math.min(70, falta * 110); pen += p; det.push([falta > .5 ? 'Tirou cru 😬' : 'Tirou antes do ponto', -p]); }
+  else if (b.passou > 2) { const p = Math.min(35, (b.passou - 2) * 9); pen += p; det.push(['Passou do ponto', -p]); }
+  else det.push(['No ponto certinho ✨', 0]);
+  const q = Math.min(60, b.burn * 75); if (q >= 3) { pen += q; det.push(['Esquentou demais 🔥', -q]); }
+  const g = Math.min(25, b.gruda * 50); if (g >= 2) { pen += g; det.push(['Grudou no fundo (faltou mexer)', -g]); }
+  const a = Math.min(20, b.atraso * 4); if (a >= 2) { pen += a; det.push(['Demorou no passo seguinte', -a]); }
+  if (b.penVira >= 1) { pen += b.penVira; det.push(['Virou cedo demais', -b.penVira]); }
+  if (b.cedo) { pen += b.cedo * 12; det.push(['Ingrediente antes da hora', -b.cedo * 12]); }
+  if (b.exag) { pen += b.exag * 6; det.push(['Passou da medida', -b.exag * 6]); }
+  if (b.errado) { pen += b.errado * 15; det.push(['Ingrediente errado', -b.errado * 15]); }
+  const qual = clamp(100 - pen, 7, 100), p = pos($('#pPan .panela') || b.el);
+  if (qual >= 88) { Som.fx.perfeito(); vib(30); FX.conf(p.x, p.y, 28); FX.txt(p.x, p.y - 30, 'PERFEITO!', '#e0457b'); }
+  else if (qual >= 52) { Som.fx.bom(); FX.txt(p.x, p.y - 30, 'Boa!', '#24a06b'); }
+  else { Som.fx.ruim(); FX.txt(p.x, p.y - 30, 'Eita…', '#c0392b'); }
+  fechaParte(b, qual, det);
+}
+function queimou(b) {
+  if (J.cena === 'fogao') { const p = pos($('#pPan .panela') || b.el); for (let i = 0; i < 12; i++) FX.fumaca(p.x, p.y); }
+  Som.fx.ruim(); vib([70, 50, 70]); toast('Queimou! 😱 Tá saindo fumaça');
+  fechaParte(b, 5, [['Queimou tudo 💀', -95]]);
+}
+
+// ---------- o tempo passando: temperatura, etapas, queimar
+function tick(dt) {
+  let ativo = 0, mudou = false;
+  despejando(dt);
+  for (const b of J.bocas) {
+    if (!b.u) continue;
+    const alvo = ALVO_T[b.fogo], k = (alvo > b.temp ? .5 : .3) * b.tam * (S.up.turbo ? 1.2 : 1);
+    b.temp += (alvo - b.temp) * (1 - Math.exp(-k * dt));
+    const pt = ptDe(b); if (!pt || b.feito) continue;
+    const e = pt.et[b.est], [lo, hi] = zonaDe(e), s = estadoBoca(b), foco = J.cena === 'fogao' && J.foco === b.i;
+    if (b.fogo > 0 && b.itens.length) ativo++;
+    b.folga = Math.max(0, (b.folga || 0) - dt);
+    const fq = b.itens.length && b.temp > hi && !b.folga ? (b.temp - hi) / 150 * (S.up.anti ? .6 : 1) : 0; // esquentando demais
+    b.burn += fq * dt;
+    if (s === 'coz') {
+      let vel = b.temp >= lo ? 1 : Math.max(0, 1 - (lo - b.temp) / 18);
+      if (b.temp > hi) vel = 1.25;
+      if (e.tipo === 'mexer') {
+        b.mexe = Math.max(0, b.mexe - dt * .2 * (S.up.colher ? .55 : 1) * clamp(b.temp / 55, .3, 1.5));
+        if (b.mexe < .28) { b.gruda += dt * .15; vel *= .5; if (!b.avisoGruda) { b.avisoGruda = true; toast('Tá grudando no fundo! ' + (e.verbo || 'Mexa') + '! 🥄'); vib(40); } }
+      }
+      b.sp += vel * dt / e.t; b.esperaT = 0;
+      if (foco && b.temp > 45 && Math.random() < dt * 5) { const p = pos($('#pPan .panela')); FX.vapor(p.x, p.y - 10); }
+      if (e.pipoca && b.sp > .25 && b.temp >= lo && Math.random() < dt * 9) { Som.fx.pipoca(); if (foco) { const p = pos($('#pPan .panela')); FX.emo(p.x, p.y, '🍿', 1, {s: 16, esp: 2}); } }
+      if (b.sp >= 1) {
+        b.sp = 1; mudou = true; Som.fx.plim(); vib(20);
+        if (b.est === pt.et.length - 1) { b.pronto = true; if (!foco) toast('Tem panela no ponto! ⏰'); }
+        else if (e.fim === 'virar') b.acao = 'virar';
+        else { b.est++; b.sp = 0; b.mexe = 1; b.avisoGruda = false; b.folga = 2; }
+      }
+    } else if (s === 'acao' || (s === 'falta' && b.est > 0)) { b.esperaT += dt; if (b.esperaT > 2.5) b.atraso += dt; }
+    else if (s === 'pronta') { if (b.temp >= lo - 12) b.passou += dt; if (b.passou > 4) b.burn += dt * .22; }
+    if (b.burn >= 1) { queimou(b); mudou = false; }
+  }
+  Som.chiado(ativo ? Math.min(1, .45 + ativo * .3) : 0);
+  if (mudou) { desenhaBocas(); desenhaPainel(); atualiza(); }
+}
+
+// ====== Cozinha da Ana (v4): menu, clientes (missões), pagamento, livro, mercadinho e início ======
 const preco = id => ING[id].p;
 
 function limpaCozinha(devolve) {
   if (devolve) J.cesta.forEach(id => { if (ING[id]) S.est[id] = estR(id) + 1; });
-  J.jobs = []; J.at = null; J.bocas = [0, 1, 2, 3, 4].map(novaBoca); J.foco = -1; J.cesta = []; J.montando = false;
+  J.jobs = []; J.at = null; J.bocas = [0, 1, 2, 3, 4].map(novaBoca); J.foco = -1; J.cesta = []; J.montando = false; J.add = null;
   Som.chiado(0); desenhaBocas(); desenhaPainel();
 }
 
@@ -2075,7 +2316,7 @@ function jogar() {
   if (!S.oi) {
     S.oi = true; salvar();
     modal(`<div class="grande emo">👩‍🍳</div><h2>Bem-vinda à sua cozinha!</h2>
-      <ul class="passos"><li>Arraste o dedo para os lados para olhar a cozinha.</li><li>O cliente faz o pedido lá em cima. A faixa branca diz o próximo passo.</li><li>Pegue os ingredientes, cozinhe no ponto e sirva. Quanto melhor e mais rápido, mais moedas.</li></ul>
+      <ul class="passos"><li>Arraste o dedo para os lados para olhar a cozinha.</li><li>O cliente pede lá em cima. Toque no pedido para ler a receita.</li><li>No fogão é com você: ingrediente na ordem certa, fogo na faixa do termômetro e tirar no ponto.</li><li>O primeiro pedido vem com ajuda. Depois, é de cabeça.</li></ul>
       <div class="acoes"><button class="bt verde" data-m="ok">Bora!</button></div>`, {ok: fechaModal});
   }
 }
@@ -2089,36 +2330,45 @@ function novoCliente() {
   const pesos = ops.map(r => (faltaPra(r).length ? 1 : 4) * (r.id === J.ultimo ? .25 : 1) * (r.id === 'petisco' ? 0 : 1));
   let x = Math.random() * pesos.reduce((a, b) => a + b, 0), r = ops[0];
   for (let i = 0; i < ops.length; i++) { x -= pesos[i]; if (x <= 0) { r = ops[i]; break; } }
+  if (guiado()) r = recDe('brigadeiro');
+  if (QS.get('pedido') && recDe(QS.get('pedido'))) r = recDe(QS.get('pedido')); // só para teste
   let cli;
-  if (ops.some(o => o.id === 'petisco') && J.ultimo !== 'petisco' && Math.random() < .14) { r = recDe('petisco'); cli = CLIENTES.find(c => c.so); }
+  if (!guiado() && ops.some(o => o.id === 'petisco') && J.ultimo !== 'petisco' && Math.random() < .14) { r = recDe('petisco'); cli = CLIENTES.find(c => c.so); }
   else cli = pick(CLIENTES.filter(c => !c.so && c.n !== J.ultimoCli && (!c.vip || Math.random() < .5)));
   const j = novoJob(r, cli);
-  j.pac = j.rest = 45 + r.partes.reduce((s, pt) => s + pt.t * 2.2, 0) + crusDe(r).length * 5;
-  J.ultimo = r.id; J.ultimoCli = cli.n;
-  Som.fx.sino(); toast(`${cli.n} quer: ${r.e} ${r.n}`);
+  if (!guiado()) { j.pressa = nv >= 2 && Math.random() < .22; j.toque = r.toques.length && Math.random() < .4 ? r.toques[0] : null; }
+  let pac = 42 + r.partes.reduce((s, pt) => s + pt.et.reduce((a, e) => a + e.t, 0) * 2.1 + pt.ing.length * 7, 0);
+  pac *= (1 - .04 * (nv - 1)) * (j.pressa ? .62 : 1) * (guiado() ? 3 : 1);
+  j.pac = j.rest = pac; J.ultimo = r.id; J.ultimoCli = cli.n;
+  Som.fx.sino(); toast(`${cli.n} quer: ${r.e} ${r.n}${j.pressa ? ' · com pressa 🏃' : ''}`);
   ativa(j); checaPix();
 }
 function servico(dt) {
   const sv = J.serv; if (!sv) return;
   if (!J.jobs.length) { sv.tProx -= dt; if (sv.tProx <= 0) { sv.tProx = 1.6; novoCliente(); } return; }
-  for (const j of J.jobs) j.rest = Math.max(0, j.rest - dt);
+  for (const j of J.jobs.slice()) { j.rest -= dt; if (j.rest <= 0 && !j.pronto && !J.montando) foiEmbora(j); }
 }
+function foiEmbora(j) { Som.fx.ruim(); vib([60, 40, 60]); toast(`${j.cli.n} cansou de esperar e foi embora 😞`); tiraJob(j); J.add = null; if (J.serv) J.serv.tProx = 2; desenhaBocas(); desenhaPainel(); atualiza(); }
 function recusa(j) { toast(`${j.cli.n} foi embora. Já vem outro cliente.`); tiraJob(j); if (J.serv) J.serv.tProx = 1.2; }
 function pagar(j, st, toque, linhas, pior) {
-  const r = j.rec, cli = j.cli, nvAntes = nivel();
-  const base = Math.round(r.valor * [.1, .5, .8, 1, 1.2][st - 1] * (toque ? 1.15 : 1));
-  const gorj = st >= 3 ? Math.round(r.valor * .3 * clamp(j.rest / j.pac, 0, 1) * (cli.vip ? 2 : 1)) : 0;
+  const r = j.rec, cli = j.cli, nvAntes = nivel(), primeiro = guiado();
+  let fator = 1, extra = '';
+  if (j.toque) { if (toque === j.toque) { fator = 1.15; extra = ' · cobertura certa ✨'; } else { fator = .8; extra = ' · faltou a cobertura (−20%)'; } }
+  else if (toque) { fator = 1.15; extra = ` · com ${nomeDe(toque).toLowerCase()} ✨`; }
+  const base = Math.round(r.valor * [.1, .5, .8, 1, 1.2][st - 1] * fator);
+  const gorj = st >= 3 ? Math.round(r.valor * .3 * clamp(j.rest / j.pac, 0, 1) * (cli.vip ? 2 : 1) * (j.pressa ? 2 : 1)) : 0;
   const notaNova = st === 5 && NOTAS[r.id] && !S.notas.includes(r.id);
   S.moedas += base + gorj; S.xp += st; S.best[r.id] = Math.max(S.best[r.id] || 0, st); if (notaNova) S.notas.push(r.id);
-  salvar();
+  S.tut = true; salvar();
   const nvDepois = nivel();
   const frase = cli.so ? ['Au… (cheirou e saiu)', 'Au. (comeu, mas te julgou)', 'Au au! (comeu tudo)', 'AU AU! (lambeu o pote)', 'AUUUU! (cinco patinhas)'][st - 1] : pick(REACOES[st - 1]);
   modal(`<div class="fala"><span class="avG">${avatar(cli)}</span><span><b>${cli.n}:</b><br>${frase}</span></div>${estrelasHTML(st)}
-    <p>${pior}${toque ? ` · com ${nomeDe(toque).toLowerCase()} ✨` : ''}</p>
+    <p>${pior}${extra}</p>
     <div class="ganho">+ ${MO} ${base + gorj}</div>${gorj ? `<p style="opacity:.8">já com ${gorj} de gorjeta pela rapidez</p>` : ''}
     <div class="acoes"><button class="bt verde" data-m="ok">Próximo cliente ▶</button></div>`, {ok: () => {
     fechaModal(); tiraJob(j); if (J.serv) J.serv.tProx = 1.6;
-    if (nvDepois > nvAntes) { Som.fx.nivel(); toast(`⭐ Nível ${nvDepois}! Receitas novas: ${REC.filter(x => x.nv === nvDepois).map(x => x.n).join(', ')}`); }
+    if (primeiro) toast('Agora é de cabeça: toque no pedido pra ler a receita 📋');
+    else if (nvDepois > nvAntes) { Som.fx.nivel(); toast(`⭐ Nível ${nvDepois}! Receitas novas: ${REC.filter(x => x.nv === nvDepois).map(x => x.n).join(', ')}`); }
     else if (notaNova) { Som.fx.bilhete(); toast('💌 Tem uma cartinha nova nessa receita, no livro'); }
   }});
   setTimeout(() => { Som.fx.caixa(); if (st >= 5) FX.conf(180, H * .3, 40); }, 350 + st * 220);
@@ -2173,15 +2423,9 @@ function checaPix() { // sem moedas pra comprar o que falta pro pedido: a Maggie
 let ult = 0;
 function vivo(dt) {
   if (J.cena === 'fogao') {
-    for (const b of J.bocas) pinta(b);
-    const b = J.bocas[J.foco], P = $('#painel');
-    if (b) {
-      P.style.setProperty('--p', Math.min(1, b.prog)); P.style.setProperty('--m', b.mexe.toFixed(3));
-      const mg = $('#p-mexe'); if (mg) mg.classList.toggle('baixo', b.mexe < .28);
-      const [z2, z3] = zona(), bt = $('[data-acao="tirar"]', P), bv = $('[data-acao="virar"]', P);
-      if (bt) bt.classList.toggle('pisca', !b.feito && b.prog >= z2 && b.prog <= z3 + .03);
-      if (bv) bv.classList.toggle('pisca', !b.virou && !b.feito && b.fogo > 0 && b.prog >= ZF1 && b.prog <= ZF2 + .04);
-    }
+    for (const b of J.bocas) if (b.u) pintaEl(b.el, b);
+    const b = J.bocas[J.foco]; if (b && b.u) pintaEl($('#pPan'), b);
+    painelVivo();
   }
   J.tDica -= dt;
   if (J.tDica <= 0) { J.tDica = .2; desenhaPedidos(); }
@@ -2201,6 +2445,7 @@ function quadro(t) {
 // ---------- toques
 function acao(a) {
   if (a === 'tirar') return tirar(); if (a === 'virar') return virar(); if (a === 'lixo') return lixo();
+  if (a === 'geral') { Som.fx.clique(); return focar(-1); } if (a === 'soltaMao') return soltaMao();
   Som.iniciar(S.mus, S.efx); Som.fx.clique();
   if (a === 'jogar') return jogar();
   if (a === 'receitas') return ir('livro');
@@ -2220,6 +2465,7 @@ function ligaEventos() {
     if ((el = t.closest('[data-tk]'))) return tocaPedido(+el.dataset.tk);
     if ((el = t.closest('#maggie'))) return tocaMaggie();
     if ((el = t.closest('[data-acao]'))) return acao(el.dataset.acao);
+    if ((el = t.closest('[data-foca]'))) { Som.fx.clique(); return focar(+el.dataset.foca); }
     if ((el = t.closest('[data-ir]'))) {
       Som.fx.clique(); const d = el.dataset.ir;
       if (TEM3D && J.cena === 'cozinha' && el.closest('#c-cozinha')) { Sala3D.olha(d).then(() => ir(d)); return; }
@@ -2235,14 +2481,17 @@ function ligaEventos() {
     if ((el = t.closest('[data-up]'))) return comprarUp(el.dataset.up, el);
     if ((el = t.closest('[data-tema]'))) return escolheTema(el.dataset.tema, el);
   });
-  // arrastar o dedo sobre a panela: mexer
-  $$('.tampo .boca').forEach(el => {
-    let ativo = false, lx = 0, ly = 0;
-    el.addEventListener('pointerdown', e => { const b = J.bocas[+el.dataset.b]; if (!b || !b.u) return; ativo = true; lx = e.clientX; ly = e.clientY; try { el.setPointerCapture(e.pointerId); } catch (_) {} });
-    el.addEventListener('pointermove', e => { if (!ativo) return; const b = J.bocas[+el.dataset.b], d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC; lx = e.clientX; ly = e.clientY; if (d > 0 && b) mexer(b, d); });
-    const fim = () => { ativo = false; };
-    el.addEventListener('pointerup', fim); el.addEventListener('pointercancel', fim);
+  // panela em close: mexer arrastando, despejar segurando, quebrar e soltar tocando
+  const P = $('#perto'); let ativo = false, lx = 0, ly = 0;
+  P.addEventListener('pointerdown', e => {
+    if (!e.target.closest('#pPan') || e.target.closest('button')) return;
+    const b = J.bocas[J.foco]; if (!b || !b.u) return;
+    if (J.add) { if (J.add.m === 'd') seguraMao(true); else tocaPanela(); return; }
+    ativo = true; lx = e.clientX; ly = e.clientY;
   });
+  addEventListener('pointermove', e => { if (!ativo) return; const b = J.bocas[J.foco], d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC; lx = e.clientX; ly = e.clientY; if (d > 0 && b && b.u) mexer(b, d); });
+  const fim = () => { ativo = false; seguraMao(false); };
+  addEventListener('pointerup', fim); addEventListener('pointercancel', fim);
   addEventListener('resize', ajusta);
   document.addEventListener('gesturestart', e => e.preventDefault());
 }
@@ -2252,7 +2501,7 @@ montaCenas(); aplicaTema(); horaDoDia();
 J.bocas = [0, 1, 2, 3, 4].map(novaBoca);
 ajusta(); desenhaBocas(); desenhaPainel(); desenhaInterior(); desenhaHud(); desenhaMenu(); ligaEventos();
 requestAnimationFrame(quadro);
-window.__cozinha = {J, REC, ING, INTER, get S() { return S; }, ir, tick, salvar, analisa, crusDe};
+window.__cozinha = {J, REC, ING, ZONAS, get S() { return S; }, ir, tick, salvar, analisa, crusDe, estadoBoca, etapaDe, zonaDe, ptDe};
 
 </script>
 </body>
