@@ -999,6 +999,37 @@ body.noite #c-cozinha .s3-nuv{opacity:.25}
 .carimbo{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:12px;border:2px dashed var(--rosa);color:var(--rosa2);font-size:12px;font-weight:800;line-height:1;transform:rotate(-3deg)}
 .magCx .mag{width:96px;height:90px;margin:0 auto}
 
+/* ---------- cantinho da Maggie: os botões são os medidores */
+#c-maggie{background:radial-gradient(circle at 50% 45%,#fff3f8,var(--parede) 70%)}
+.gl #c-maggie{background:none;touch-action:none}
+.mg2d{position:absolute;left:50%;top:42%;width:170px;height:160px;margin:-80px 0 0 -85px}
+.mg2d .mag{width:100%;height:100%}
+.gl .mg2d{background:none}
+.gl .mg2d .mag{display:none}
+.mgTx{position:absolute;left:0;right:0;bottom:128px;margin:0 auto;width:-webkit-max-content;width:max-content;max-width:330px;background:var(--branco);color:var(--txt);font-weight:800;font-size:13.5px;line-height:1;padding:9px 16px;border-radius:17px;box-shadow:0 3px 0 rgba(90,45,63,.16);pointer-events:none}
+.mgTx.faz{background:rgba(90,45,63,.9);color:#fff}
+.mgTx.pede{color:var(--rosa2)}
+.mgBar{position:absolute;left:10px;right:10px;bottom:10px;height:106px;background:var(--branco);border-radius:26px;box-shadow:0 4px 0 rgba(90,45,63,.16);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:0 6px}
+.mgB{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:800;font-size:12.5px;line-height:1;color:var(--txt)}
+.mgB b{font-weight:800}
+.mgB:active .anel3{transform:scale(.92)}
+.anel3{position:relative;width:60px;height:60px;border-radius:50%;background:conic-gradient(var(--cf,#35c98a) calc(var(--f,1)*360deg),#f1e3ea 0);display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.anel3:before{content:"";position:absolute;left:5px;top:5px;right:5px;bottom:5px;border-radius:50%;background:#fff7fa}
+.anel3 .emo{position:relative;font-size:27px;line-height:1}
+.anel3.loja{background:#ffe6ee}
+.mgB.on .anel3:before{background:#ffe08a}
+.mgB.on .anel3{animation:pulsaB .8s ease-in-out infinite}
+.mgB i{position:absolute;right:8px;top:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--rosa);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:20px;text-align:center;box-shadow:0 2px 0 var(--rosa2)}
+.subt{font-weight:800;font-size:13px;padding:2px 4px;flex:none;color:var(--txt)}
+.abas button{font-size:12.5px}
+/* sem 3D: a Maggie desenhada mostra o que está acontecendo com enfeites simples */
+.mg2d:after{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:40px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.mg2d[data-m="fome"]:after{content:"🥣"}
+.mg2d[data-m="banho"]:after{content:"🫧🛁🫧"}
+.mg2d[data-m="amor"]:after{content:"🎾"}
+.mg2d.suja .mag{-webkit-filter:sepia(.55) brightness(.9);filter:sepia(.55) brightness(.9)}
+.gl .mg2d:after{content:none}
+
 </style>
 </head>
 <body>
@@ -1027,17 +1058,17 @@ const FOTOS={"ana": "data:image/webp;base64,UklGRu4kAABXRUJQVlA4WAoAAAAQAAAAxwAA
 // ====== Dados do jogo (v4: fogão com temperatura, etapas e mão na massa). Textos, receitas e preços ficam aqui. ======
 
 // l: onde fica ('g' geladeira, 'a' armário) · p: preço · e: emoji, ou k/c/t: embalagem desenhada
-// m: como entra na panela ('d' despejar segurando, 'q' quebrar com 2 toques, 's' soltar com 1 toque, 'p' 3 pedaços)
+// m: como entra na panela ('d' despejar segurando, 'q' quebrar com 2 toques, 's' soltar com 1 toque, 'c' cortar na tábua passando o dedo 3 vezes)
 // v: como aparece na panela ('liq' líquido, 'po' pó, 'grao', 'ovo', 'cubo', 'pc' pedaços) · cv: cor na panela
 const ING = {
   leite:    {n:'Leite', e:'🥛', l:'g', p:3, m:'d', v:'liq', cv:'#fffdf5'},
   manteiga: {n:'Manteiga', e:'🧈', l:'g', p:3, m:'s', v:'cubo', cv:'#ffe27a'},
   ovo:      {n:'Ovo', e:'🥚', l:'g', p:2, m:'q', v:'ovo'},
   creme:    {n:'Creme de leite', k:'caixa', c:'#6fb1ff', t:'CREME', l:'g', p:5, m:'d', v:'liq', cv:'#fff6e0'},
-  queijo:   {n:'Queijo', e:'🧀', l:'g', p:5, m:'p', v:'pc'},
-  morango:  {n:'Morango', e:'🍓', l:'g', p:4, m:'p', v:'pc'},
-  chocolate:{n:'Barra de chocolate', e:'🍫', l:'g', p:6, m:'p', v:'pc'},
-  tomate:   {n:'Tomate', e:'🍅', l:'g', p:3, m:'p', v:'pc'},
+  queijo:   {n:'Queijo', e:'🧀', l:'g', p:5, m:'c', v:'pc'},
+  morango:  {n:'Morango', e:'🍓', l:'g', p:4, m:'c', v:'pc'},
+  chocolate:{n:'Barra de chocolate', e:'🍫', l:'g', p:6, m:'c', v:'pc'},
+  tomate:   {n:'Tomate', e:'🍅', l:'g', p:3, m:'c', v:'pc'},
   lcond:    {n:'Leite condensado', k:'lata', c:'#ff7fa8', t:'LEITE\nCOND.', l:'a', p:6, m:'d', v:'liq', cv:'#ffeebb'},
   chocopo:  {n:'Chocolate em pó', k:'lata', c:'#8a5a3c', t:'CHOCO\nEM PÓ', l:'a', p:4, m:'d', v:'po', cv:'#6b3a1e'},
   acucar:   {n:'Açúcar', k:'saco', c:'#ff9dbd', t:'AÇÚCAR', l:'a', p:2, m:'d', v:'po', cv:'#ffffff'},
@@ -1055,9 +1086,9 @@ const ING = {
   arroz:    {n:'Arroz', e:'🍚', l:'a', p:3, m:'d', v:'grao', cv:'#fafafa'},
   pao:      {n:'Pão', e:'🍞', l:'a', p:3, m:'s', v:'pc'},
   cafe:     {n:'Café', k:'saco', c:'#5a3a22', t:'CAFÉ', l:'a', p:4, m:'d', v:'po', cv:'#4a2c17'},
-  banana:   {n:'Banana', e:'🍌', l:'a', p:2, m:'p', v:'pc'},
-  batata:   {n:'Batata', e:'🥔', l:'a', p:2, m:'p', v:'pc'},
-  cebola:   {n:'Cebola', e:'🧅', l:'a', p:2, m:'p', v:'pc'},
+  banana:   {n:'Banana', e:'🍌', l:'a', p:2, m:'c', v:'pc'},
+  batata:   {n:'Batata', e:'🥔', l:'a', p:2, m:'c', v:'pc'},
+  cebola:   {n:'Cebola', e:'🧅', l:'a', p:2, m:'c', v:'pc'},
 };
 const INTER = {};
 
@@ -1223,6 +1254,21 @@ const NOTAS = {
 const NIVEL_NOME = ['Ajudante', 'Cozinheira', 'Doceira', 'Confeiteira', 'Chef', 'Chef estrela'];
 const MAG_QUER = ['queijo', 'banana', 'pao', 'ovo', 'morango', 'batata', 'leite'];
 const LACOS = [{de: 0, n: 'laranja', c: '#ff9f1c', c2: '#f57c00'}, {de: 3, n: 'rosa', c: '#ff5c93', c2: '#e0457b'}, {de: 8, n: 'lilás', c: '#b89cff', c2: '#8a6be0'}, {de: 15, n: 'dourado', c: '#ffc94d', c2: '#e39a00'}];
+
+// Cuidados da Maggie: quanto cada um cai por cliente atendido e o que ela "fala" quando está baixo
+const NEC = {
+  fome:  {n:'Comida', e:'🍖', gasta:13, pede:'tô com fome'},
+  banho: {n:'Banho', e:'🛁', gasta:8, pede:'preciso de um banho'},
+  amor:  {n:'Brincar', e:'🎾', gasta:9, pede:'brinca comigo'},
+};
+// Lojinha da Maggie. cons: consumível (ração); o resto ela passa a usar na cozinha
+const MAG_LOJA = [
+  {id:'racao', n:'Ração (3 porções)', e:'🍖', p:6, d:'Pra encher o potinho dela', cons:3},
+  {id:'bola', n:'Bolinha', e:'🎾', p:30, d:'Brincar rende bem mais'},
+  {id:'coleira', n:'Coleira com pingente', e:'📿', p:40, d:'Um pingente dourado no pescoço'},
+  {id:'roupa', n:'Roupinha rosa', e:'👚', p:55, d:'Pra desfilar pela cozinha'},
+  {id:'cama', n:'Caminha fofa', e:'🛏️', p:70, d:'Fica no lugar do tapete'},
+];
 
 const FALAS = {
   maggie: ['Au! (cai um pedacinho?)', 'Au au!', '🐾 🐾 🐾', 'Au? (tem petisco?)', '*abana o rabo*'],
@@ -2206,9 +2252,9 @@ const Mundo3D = (function () {
     const t1 = cilindro(.5, .5, .012, mt.rosa, 0, .006, 0, tp, 40); t1.castShadow = false; t1.scale.z = .72;
     const an = malha(new T.TorusGeometry(.4, .012, 6, 44), mt.branco, 0, .012, 0, tp); an.rotation.x = Math.PI / 2; an.scale.y = .72; an.castShadow = false;
     const g = grupo(G.c, .08, 0, 1.2), pelo = mat('#ffffff', {rug: .95}), creme = mat('#f1e3d6', {rug: .95}), preto = mat('#2b1a12', {rug: .4});
-    esfera(.15, pelo, 0, .14, -.02, g, 1, .9, 1.05);                                             // corpo
+    const corpo = esfera(.15, pelo, 0, .14, -.02, g, 1, .9, 1.05);                               // corpo
     for (const [x, z] of [[-.08, .09], [.08, .09], [-.09, -.1], [.09, -.1]]) esfera(.05, pelo, x, .04, z, g, 1, .8, 1.1);   // patinhas
-    esfera(.045, pelo, 0, .2, -.17, g);                                                           // rabinho
+    const rabo = esfera(.045, pelo, 0, .2, -.17, g);                                              // rabinho
     const cab = grupo(g, 0, .33, .06);
     esfera(.135, pelo, 0, 0, 0, cab);
     for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; esfera(.05, pelo, Math.cos(a) * .1, Math.sin(a) * .1 - .01, .02 + (i % 2) * .02, cab); }   // pelo fofo em volta
@@ -2219,6 +2265,113 @@ const Mundo3D = (function () {
     for (const s of [-1, 1]) { const c = malha(new T.ConeGeometry(.045, .09, 14), lj, s * .05, 0, 0, lc); c.rotation.z = s * Math.PI / 2; c.scale.z = .6; }
     esfera(.026, mat('#f57c00', {rug: .5}), 0, 0, 0, lc);
     maggie = g; maggie.userData.cab = cab; maggie.userData.laco = [lj, lc.children[lc.children.length - 1].material];
+    montaCuidados(tp, g, cab, corpo, rabo, pelo, creme);
+  }
+
+  // ---------- cuidados da Maggie: roupinha, coleira, caminha, bolinha, sujeira, pote de ração e banho
+  // Tudo é criado uma vez e só aparece/some (visible); espuma, gotas e lama são bolinhas de um mesmo molde.
+  const MG = {anim: null, t0: 0, cabX: 0, cabY: 0, frente: 0, baseY: 0, baixo: 1, suj: 0, cama: false, banho: false, espuma: 0, agua: false, pote: null};
+  function montaCuidados(tp, g, cab, corpo, rabo, pelo, creme) {
+    const uni = new T.SphereGeometry(1, 12, 9);                       // bolinha de raio 1, reaproveitada
+    const bolinha = (m, pai, x, y, z, r, sy) => { const o = new T.Mesh(uni, m); o.position.set(x, y, z); o.scale.set(r, r * (sy || 1), r); o.userData.r = r; pai.add(o); return o; };
+    const rosaClaro = mat('#ffb3cc', {rug: .9}), brancoFofo = mat('#ffffff', {rug: .95}), dourado = mat('#ffc94d', {rug: .35, metal: .45});
+    MG.g = g; MG.cab = cab; MG.rabo = rabo; MG.pelo = pelo; MG.creme = creme; MG.x0 = g.position.x; MG.z0 = g.position.z;
+    // roupinha: coletinho rosa em volta do tronco, com barra branca e um coração branco nas costas
+    const rp = grupo(g, 0, .14, -.02); rp.scale.set(1.05, .95, 1.07);
+    const col = malha(new T.SphereGeometry(.156, 24, 10, 0, 6.2832, .68, 1.78), mat('#ff7fae', {rug: .85}), 0, 0, 0, rp); col.rotation.x = Math.PI / 2;
+    for (const s of [-1, 1]) malha(new T.TorusGeometry(.098, .012, 6, 26), brancoFofo, 0, 0, s * .121, rp).castShadow = false;
+    const cz = grupo(rp, 0, .15, .015); cz.rotation.x = -1.15;
+    bolinha(brancoFofo, cz, -.016, .012, 0, .021, 1); bolinha(brancoFofo, cz, .016, .012, 0, .021, 1); bolinha(brancoFofo, cz, 0, -.008, 0, .019, 1.1); cz.scale.z = .45;
+    MG.roupa = rp;
+    // coleira com pingente dourado redondo
+    const cl = grupo(g, 0, .236, .03); cl.rotation.x = .22;
+    const aro = malha(new T.TorusGeometry(.117, .014, 8, 30), mat('#e0457b', {rug: .6}), 0, 0, 0, cl); aro.rotation.x = Math.PI / 2;
+    bolinha(dourado, cl, 0, -.028, .124, .025, 1).scale.z = .012;
+    MG.coleira = cl;
+    // caminha redonda fofa (aro acolchoado) no lugar do miolo do tapete
+    const cm = grupo(tp, 0, 0, 0);
+    const borda = malha(new T.TorusGeometry(.3, .075, 10, 34), rosaClaro, 0, .07, 0, cm); borda.rotation.x = Math.PI / 2;
+    cilindro(.3, .3, .05, mat('#fff4f8', {rug: .95}), 0, .03, 0, cm, 30);
+    for (let i = 0; i < 5; i++) { const a = 2.2 + i * .47; bolinha(brancoFofo, cm, Math.cos(a) * .3, .132, -Math.sin(a) * .3, .016, .5); }   // pontinhos brancos na borda de trás
+    MG.camaEl = cm;
+    // bolinha colorida no chão, ao lado
+    const bl = grupo(tp, .5, .07, .2);
+    bolinha(mat('#6fb1ff', {rug: .45}), bl, 0, 0, 0, .07, 1).castShadow = true;
+    const fx = malha(new T.TorusGeometry(.069, .013, 6, 24), dourado, 0, 0, 0, bl); fx.rotation.set(1.1, .5, 0);
+    bolinha(mat('#ff5c93', {rug: .5}), bl, .03, .05, .04, .024, 1); bolinha(mat('#ff5c93', {rug: .5}), bl, -.045, -.02, .05, .02, 1);
+    MG.bola = bl;
+    // potinho de ração na frente dela
+    const pt = grupo(tp, 0, 0, .49);
+    malha(new T.LatheGeometry([[0, 0], [.082, 0], [.108, .018], [.112, .062], [.1, .062], [.09, .026], [.062, .012], [0, .012]].map(q => new T.Vector2(q[0], q[1])), 26), mat('#ff7fae', {rug: .5, lado: true}), 0, 0, 0, pt);
+    const rc = grupo(pt, 0, .012, 0), mRacao = mat('#a56a3a', {rug: .95});
+    bolinha(mRacao, rc, 0, 0, 0, .09, .34);
+    for (let i = 0; i < 7; i++) { const a = i * .9; bolinha(i % 2 ? mat('#8f5a2e', {rug: .95}) : mRacao, rc, Math.cos(a) * (i ? .05 : 0), .026, Math.sin(a) * (i ? .05 : 0), .017, .8); }
+    MG.poteEl = pt; MG.racao = rc;
+    // lama: 6 manchas marrons, 3 no corpo e 3 na cabeça
+    const lama = mat('#7a5236', {rug: 1}); MG.lama = [];
+    for (const [x, y, z, r] of [[-.105, .19, .09, .04], [.115, .15, .075, .034], [.03, .262, .03, .036]]) MG.lama.push(bolinha(lama, g, x, y, z, r, .9));
+    for (const [x, y, z, r] of [[-.1, .045, .078, .03], [.108, -.04, .062, .027], [.05, .112, .052, .028]]) MG.lama.push(bolinha(lama, cab, x, y, z, r, .9));
+    // banho: banheirinha rosa e branca com água, espuma (bolinhas brancas), chuveirinho e gotas
+    const bn = grupo(tp, 0, 0, 0);
+    malha(new T.LatheGeometry([[0, .02], [.3, .02], [.35, .06], [.385, .205], [.36, .205], [.33, .075], [.29, .045], [0, .045]].map(q => new T.Vector2(q[0], q[1])), 34), mat('#ff8fb8', {rug: .5, lado: true}), 0, 0, 0, bn);
+    const beira = malha(new T.TorusGeometry(.374, .02, 8, 36), mat('#fffdfb', {rug: .5}), 0, .207, 0, bn); beira.rotation.x = Math.PI / 2;
+    cilindro(.345, .33, .012, mat('#9fdcff', {rug: .15, alfa: .72}), 0, .15, 0, bn, 30).castShadow = false;
+    const chv = grupo(bn, 0, .76, -.03), mChv = mat('#fffdfb', {rug: .4});
+    cilindro(.085, .06, .03, mChv, 0, 0, 0, chv, 20); cilindro(.013, .013, .5, mat('#ff8fb8', {rug: .5}), 0, .26, 0, chv, 8);
+    MG.banhoEl = bn; MG.chuveiro = chv;
+    const espumaM = mat('#ffffff', {rug: .9, emissivo: '#ffffff', forca: .18}); MG.bolhas = [];
+    const naAgua = [[-.2, .16], [.22, .12], [.05, .26], [-.12, -.2], [.2, -.14], [-.27, -.02], [.12, .2], [-.03, -.27]], noCorpo = [[-.1, .27, .05, .05], [.11, .25, .02, .045], [0, .285, -.06, .05], [-.06, .21, .13, .04], [.09, .2, .12, .038]], naCab = [[-.06, .13, .02, .05], [.07, .125, -.01, .045], [0, .15, .05, .04]];
+    const ordem = ['a', 'c', 'a', 'h', 'a', 'c', 'a', 'c', 'h', 'a', 'c', 'a', 'h', 'a', 'c', 'a'], idx = {a: 0, c: 0, h: 0};
+    for (const k of ordem) {
+      const i = idx[k]++;
+      if (k === 'a') MG.bolhas.push(bolinha(espumaM, bn, naAgua[i][0], .165, naAgua[i][1], .04 + (i % 3) * .012, .75));
+      else if (k === 'c') MG.bolhas.push(bolinha(espumaM, g, noCorpo[i][0], noCorpo[i][1], noCorpo[i][2], noCorpo[i][3], .85));
+      else MG.bolhas.push(bolinha(espumaM, cab, naCab[i][0], naCab[i][1], naCab[i][2], naCab[i][3], .8));
+    }
+    const gotaM = mat('#8fd3ff', {rug: .2, alfa: .85}); MG.gotas = [];
+    for (let i = 0; i < 10; i++) { const a = i * 2.4, r = .03 + (i % 4) * .03, o = bolinha(gotaM, bn, Math.cos(a) * r, .7, -.03 + Math.sin(a) * r, .011, 2.4); o.userData.f = i / 10; MG.gotas.push(o); }
+    MG.pronta = true;
+    aplicaCuidados();
+  }
+  // Mostra e esconde as peças conforme o estado guardado em MG (seguro chamar a qualquer hora).
+  function aplicaCuidados() {
+    if (!MG.pronta) return;
+    MG.roupa.visible = !!MG.vRoupa; MG.coleira.visible = !!MG.vColeira; MG.bola.visible = !!MG.vBola;
+    MG.camaEl.visible = !!MG.cama && !MG.banho; MG.banhoEl.visible = !!MG.banho;
+    MG.poteEl.visible = MG.pote != null; MG.poteEl.position.z = MG.cama || MG.banho ? .47 : .4;      // com cama ou banheira o pote fica logo à frente da borda
+    if (MG.pote != null) { const v = MG.pote; MG.racao.visible = v > .02; MG.racao.scale.set(.55 + .45 * v, .25 + 1.1 * v, .55 + .45 * v); MG.racao.position.y = .012 + v * .012; }
+    const s = MG.suj;
+    MG.pelo.color.copy(cor('#ffffff')).lerp(cor('#ad9f8e'), s * .9); MG.creme.color.copy(cor('#f1e3d6')).lerp(cor('#a08c78'), s * .85);
+    MG.lama.forEach((o, i) => { const k = limita((s - (.3 + i * .07)) / .25, 0, 1), r = o.userData.r * k; o.visible = k > 0; if (k > 0) o.scale.set(r, r * .9, r); });
+    const nb = Math.round(MG.espuma * MG.bolhas.length);
+    MG.bolhas.forEach((o, i) => { o.visible = !!MG.banho && i < nb; });
+    for (const o of MG.gotas) o.visible = !!MG.banho && !!MG.agua;
+    sujo = true;
+  }
+  // Movimento da Maggie a cada quadro: respiração normal, pedido (magPede) ou a animação escolhida em mag.anima().
+  function animaMaggie(dt) {
+    const M = MG, cab = maggie.userData.cab, t = tempo, u = t - M.t0;
+    let a = M.anim, sopro = Math.sin(t * 2.6) * .025, cabZ = Math.sin(t * 1.7) * .09, cabX = 0, cabY = 0, frente = 0, pulo = 0, rz = 0, ry = 0, rabo = 0, baixo = 1;
+    if (a === 'sacudir' && u >= .8) a = M.anim = null;
+    if (a === 'comer') { const k = .5 - .5 * Math.cos(u * 5.4); cabX = .3 + k * .7; cabY = -.03 - k * .05; frente = M.cama || M.banho ? .1 : .07; cabZ = Math.sin(t * 5.4) * .03; rabo = Math.sin(t * 12) * .025; }
+    else if (a === 'sacudir') { const e = Math.sin(u / .8 * Math.PI); rz = Math.sin(t * 44) * .2 * e; ry = Math.sin(t * 35) * .32 * e; cabZ = Math.sin(t * 47) * .32 * e; rabo = Math.sin(t * 50) * .04 * e; }
+    else if (a === 'feliz') { pulo = Math.abs(Math.sin(t * 7)) * .06; rabo = Math.sin(t * 21) * .05; cabZ = Math.sin(t * 7) * .11; }
+    else if (a === 'triste') { cabX = .5; cabY = -.035; baixo = .9; sopro *= .4; cabZ = Math.sin(t * .9) * .03; }
+    else if (a === 'carinho') { cabZ = Math.sin(t * 1.9) * .3; cabX = -.1; rabo = Math.sin(t * 10) * .03; }
+    else if (API.magPede) { cabZ = Math.sin(t * 7) * .16; pulo = Math.abs(Math.sin(t * 6.5)) * .07; }
+    const k = 1 - Math.exp(-dt * 13), base = M.banho ? .03 : M.cama ? .045 : 0;
+    M.cabX += (cabX - M.cabX) * k; M.cabY += (cabY - M.cabY) * k; M.frente += (frente - M.frente) * k; M.baseY += (base - M.baseY) * k; M.baixo += (baixo - M.baixo) * k;
+    maggie.scale.y = M.baixo + sopro; maggie.position.set(M.x0, M.baseY + pulo, M.z0 + M.frente); maggie.rotation.set(0, ry, rz);
+    cab.rotation.set(M.cabX, 0, cabZ); cab.position.set(0, .33 + M.cabY, .06 + M.cabX * .05);
+    M.rabo.position.x = rabo;
+    if (M.banho && M.agua) for (const o of M.gotas) { const f = (o.userData.f + t * 1.5) % 1; o.position.y = .735 - f * .5; o.visible = true; }
+  }
+  // Centro da Maggie (corpo + cabeça) no palco e um raio que cobre ela, para testar toque e esfregar.
+  function centroMaggie() {
+    if (!pronto || !maggie) return {x: LARG / 2, y: H / 2, r: 0};
+    const c = maggie.localToWorld(new T.Vector3(0, .27, .02)), a = tela(c), ax = a.x, ay = a.y;
+    const d = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(.31).add(c), b = tela(d);
+    return {x: ax, y: ay, r: Math.hypot(b.x - ax, b.y - ay)};
   }
 
   function montaMundo(F) {
@@ -2266,6 +2419,7 @@ const Mundo3D = (function () {
       const L = Math.max(1, prat.geladeira.linhas), alt = L * GEL.passo + .06;
       return enquadra(noMundo(G.gel, 0, GEL.topo + .19 - L * GEL.passo / 2, GEL.d - .05), GEL.w + .02, alt, new T.Vector3(.7071, .06, .7071), faixa, .98, 560);
     }
+    if (chave === 'maggie') { const el = 20 * RAD; return enquadra(noMundo(G.c, MG.x0, .215, MG.z0), .8, .52 / .5 * .94, new T.Vector3(0, Math.sin(el), Math.cos(el)), faixa, .98); }
     if (chave === 'armario') return enquadra(noMundo(G.arm, 0, ARM.h / 2, ARM.d), ARM.w + .02, ARM.h + .02, new T.Vector3(0, .03, 1), faixa, .98, 560);
     if (chave === 'fogao') {
       const el = 56 * RAD, dir = new T.Vector3(0, Math.sin(el), Math.cos(el));
@@ -2292,7 +2446,7 @@ const Mundo3D = (function () {
       setTimeout(() => { if (voo && voo.res === res) { voo = null; aplicaPose(para); } res(); }, dur + 60);   // garante a Promise mesmo sem quadros
     });
   }
-  // Voa até uma estação. nome: 'cozinha' | 'geladeira' | 'armario' | 'fogao' | {boca: 0..4}; faixa = [y0, y1] livre no palco.
+  // Voa até uma estação. nome: 'cozinha' | 'geladeira' | 'armario' | 'fogao' | 'maggie' | {boca: 0..4}; faixa = [y0, y1] livre no palco.
   function estacao(nome, faixa, dur) {
     if (!pronto) return Promise.resolve();
     const chave = nome && typeof nome === 'object' ? 'boca' + nome.boca : String(nome || 'cozinha');
@@ -2582,8 +2736,7 @@ const Mundo3D = (function () {
     for (const p of armPortas) p.rotation.y = p.userData.s * anim.arm * 112 * RAD;
     fornoPorta.rotation.x = anim.forno * 88 * RAD; assadeira.position.z = anim.forno * .58;
     // vida: Maggie respira e balança a cabeça, nuvens passam
-    maggie.scale.y = 1 + Math.sin(tempo * 2.6) * .025; maggie.userData.cab.rotation.z = Math.sin(tempo * (API.magPede ? 7 : 1.7)) * (API.magPede ? .16 : .09);
-    maggie.position.y = API.magPede ? Math.abs(Math.sin(tempo * 6.5)) * .07 : 0;
+    animaMaggie(dt);
     for (const nv of nuvens) { nv.position.x += nv.userData.v * dt; if (nv.position.x > .42) nv.position.x = -.6; }
     animaItens(dt);
     for (const f of noQuadro) { try { f(dt); } catch (e) { console.error(e); } }
@@ -2856,6 +3009,15 @@ const Mundo3D = (function () {
     aoQuadro: fn => { if (typeof fn === 'function') noQuadro.push(fn); },
     aoPegar: null, aoBoca: null, tres: null, fogao: null, gira, magPede: false,
     laco: (c1, c2) => { if (!maggie) return; const l = maggie.userData.laco; l[0].color.copy(cor(c1)); l[1].color.copy(cor(c2)); sujo = true; },
+    // cuidados da Maggie (tudo seguro de chamar antes de inicia(): só guarda o estado)
+    mag: {
+      veste: o => { o = o || {}; MG.vRoupa = !!o.roupa; MG.vColeira = !!o.coleira; MG.cama = !!o.cama; MG.vBola = !!o.bola; aplicaCuidados(); },
+      sujeira: v => { MG.suj = limita(+v || 0, 0, 1); aplicaCuidados(); },
+      pote: v => { MG.pote = v == null ? null : limita(+v || 0, 0, 1); aplicaCuidados(); },
+      banho: o => { o = o || {}; MG.banho = !!o.on; MG.espuma = o.on ? limita(+o.espuma || 0, 0, 1) : 0; MG.agua = !!o.on && !!o.agua; aplicaCuidados(); },
+      anima: nome => { MG.anim = ['comer', 'sacudir', 'feliz', 'triste', 'carinho'].indexOf(nome) >= 0 ? nome : null; MG.t0 = tempo; sujo = true; },
+      centro: () => centroMaggie(),
+    },
     estado: () => ({ry: cam.ry, alvoRy: alvo.ry, H, est, focado, dica: dicaOn, voando: !!voo, anim: {gel: anim.gel, arm: anim.arm, forno: anim.forno}}),
     onde: id => { const o = acha(id); return o && o.ret ? {x: o.ret.x, y: o.ret.y, w: o.ret.w, h: o.ret.h} : null; },
     LIMITES: {giroH: GIRO, topo: TOPO, base: BASE, chaveDica: CHAVE_DICA},
@@ -2877,10 +3039,12 @@ const MAGGIE = '<svg viewBox="0 0 64 60" class="mag"><ellipse cx="32" cy="50" rx
 
 // ---------- o que fica salvo no aparelho
 const CHAVE = 'cozinha-da-ana-v4';
-const PADRAO = () => ({moedas: 60, xp: 0, est: {lcond: 2, chocopo: 2, manteiga: 3, granulado: 1, milho: 2, oleo: 2, acucar: 3, ovo: 3, sal: 2, queijo: 1, banana: 2}, best: {}, up: {}, tema: 'rosa', temas: ['rosa'], notas: [], mus: true, efx: true, vib: true, oi: false, tut: false, mag: 0, magViu: false});
+const PADRAO = () => ({moedas: 60, xp: 0, est: {lcond: 2, chocopo: 2, manteiga: 3, granulado: 1, milho: 2, oleo: 2, acucar: 3, ovo: 3, sal: 2, queijo: 1, banana: 2}, best: {}, up: {}, tema: 'rosa', temas: ['rosa'], notas: [], mus: true, efx: true, vib: true, oi: false, tut: false, mag: 0, magViu: false, mg: {fome: 80, banho: 72, amor: 80, t: 0}, racao: 2, mgIt: {}, mgViu: false});
 let S = PADRAO();
 try { const j = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (j && typeof j === 'object' && j.est) S = Object.assign(PADRAO(), j); } catch (e) {}
-function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+// a Maggie sente a falta: longe do jogo, fome, banho e carinho caem devagar (nunca abaixo de 25)
+{ const h = S.mg.t ? (Date.now() - S.mg.t) / 3600000 : 0; if (h > .5) for (const k of ['fome', 'banho', 'amor']) S.mg[k] = Math.max(Math.min(S.mg[k], 25), S.mg[k] - h * 4); }
+function salvar() { S.mg.t = Date.now(); try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
 const estR = id => S.est[id] || 0;                               // estoque de verdade
 const est = id => (J.modo === 'treino' ? 9 : estR(id));          // no treino os ingredientes não acabam
 function nivel() { let n = 1; for (let i = 0; i < NIVEIS.length; i++) if (S.xp >= NIVEIS[i]) n = i + 1; return n; }
@@ -2895,7 +3059,7 @@ function porcoes(rec) { const c = {}; crusDe(rec).forEach(x => { c[x] = (c[x] ||
 function faltaPra(rec) { const c = {}, out = []; crusDe(rec).forEach(x => { c[x] = (c[x] || 0) + 1; if (c[x] > estR(x)) out.push(x); }); return out; }
 
 // ---------- estado da partida
-const J = {cena: 'menu', modo: null, jobs: [], at: null, seq: 0, cesta: [], bocas: [], foco: -1, pausa: false, montando: false, add: null, serv: null, abaM: 'ing', mh: null, tDica: 0, tMag: rnd(20, 30), tBro: rnd(30, 45), tTab: 8, magMoeda: false, somMexe: 0, assin: '', mag: null, tPede: rnd(35, 55)};
+const J = {cena: 'menu', modo: null, jobs: [], at: null, seq: 0, cesta: [], bocas: [], foco: -1, pausa: false, montando: false, add: null, serv: null, abaM: 'ing', mh: null, tDica: 0, tMag: rnd(20, 30), tBro: rnd(30, 45), tTab: 8, magMoeda: false, somMexe: 0, assin: '', mag: null, tPede: rnd(35, 55), mgA: null};
 function novaBoca(i) { return {i, forno: i === 4, tam: [.9, 1.15, 1.15, .9, 1][i], u: null, job: null, fogo: 0, temp: 6, itens: [], vis: [], parte: -1, est: 0, sp: 0, acao: null, pronto: false, burn: 0, gruda: 0, atraso: 0, esperaT: 0, passou: 0, cedo: 0, exag: 0, penVira: 0, errado: 0, mexe: 1, g: 0, avisoGruda: false, feito: false, qual: 0, el: null}; }
 const ptDe = b => (b && b.job && b.parte >= 0 ? b.job.rec.partes[b.parte] : null);
 const guiado = () => !S.tut; // só o primeiro pedido vem com o passo a passo na tela
@@ -3000,8 +3164,8 @@ function escolheSala() {
   if (typeof Mundo3D === 'object' && typeof THREE !== 'undefined' && !QS.has('semgl')) { try { Mundo3D.inicia(palco, F); GL = !!Mundo3D.ok(); } catch (e) { GL = false; } }
   if (GL) { SALA = Mundo3D; palco.classList.add('gl'); Mundo3D.aoPegar = (id, ponto) => pegar(id, ponto); } else if (typeof Sala3D === 'object') SALA = Sala3D;
 }
-const faixaDe = c => (c === 'fogao' ? (J.foco >= 0 ? [146, H - 266] : [150, H - 150]) : c === 'cozinha' ? [104, H - 80] : [146, H - 82]);
-function camera3d() { if (GL && ESTACOES.includes(J.cena)) Mundo3D.estacao(J.cena === 'fogao' && J.foco >= 0 ? {boca: J.foco} : J.cena, faixaDe(J.cena)); }
+const faixaDe = c => (c === 'maggie' ? [150, H - 200] : c === 'fogao' ? (J.foco >= 0 ? [146, H - 266] : [150, H - 150]) : c === 'cozinha' ? [104, H - 80] : [146, H - 82]);
+function camera3d() { if (GL && J.cena === 'maggie') { try { Mundo3D.estacao('maggie', faixaDe('maggie')); } catch (e) {} return; } if (GL && ESTACOES.includes(J.cena)) Mundo3D.estacao(J.cena === 'fogao' && J.foco >= 0 ? {boca: J.foco} : J.cena, faixaDe(J.cena)); }
 function montaCenas() {
   escolheSala();
   const doces = ['🍫', '🍰', '🧁', '🍩', '🍪', '🍓', '🍮', '🍬', '🍭', '🥞'];
@@ -3026,8 +3190,9 @@ function montaCenas() {
     </div>
     <div class="painel" id="painel"></div>
   </section>
+  <section id="c-maggie" class="cena"><button class="voltar" data-acao="sairMaggie">⬅ Cozinha</button><div class="tit">Maggie 🐶</div><div class="mg2d">${MAGGIE}</div><div class="mgTx" id="mg-tx"></div><div class="mgBar" id="mg-bar"></div></section>
   <section id="c-livro" class="cena"><div class="topoL"><button class="voltar" data-acao="sairLivro">⬅ Voltar</button><h2>Receitas da Ana 📖</h2></div><div class="lista" id="l-livro"></div></section>
-  <section id="c-mercado" class="cena"><div class="topoL"><button class="voltar" data-acao="sairMercado">⬅ Voltar</button><h2>Mercadinho 🛒</h2></div><div class="vend">${MAGGIE}<span id="vend-fala"></span></div><div class="abas"><button data-abam="ing">Ingredientes</button><button data-abam="up">Melhorias</button><button data-abam="tema">Decoração</button></div><div class="lista" id="l-mercado"></div></section>`;
+  <section id="c-mercado" class="cena"><div class="topoL"><button class="voltar" data-acao="sairMercado">⬅ Voltar</button><h2>Mercadinho 🛒</h2></div><div class="vend">${MAGGIE}<span id="vend-fala"></span></div><div class="abas"><button data-abam="ing">Ingredientes</button><button data-abam="coz">Cozinha</button><button data-abam="mag">Maggie 🎀</button></div><div class="lista" id="l-mercado"></div></section>`;
   if (SALA) SALA.liga($('#c-cozinha'));
   $('#h-menu').innerHTML = `<span class="foto">${F.ana ? `<img src="${F.ana}" alt="">` : '<span class="emo">👩‍🍳</span>'}</span><i class="tres">☰</i>`;
 }
@@ -3049,6 +3214,8 @@ function ir(c) {
   if (c === 'mercado') { J.voltaMercado = de; $('#vend-fala').textContent = pick(['Au! (bem-vinda ao mercadinho da Maggie)', 'Au au! (leve dois, pague dois)', 'Au! (os petiscos são meus)']); desenhaMercado(); checaPix(); }
   if (c === 'fogao') { tamanhoBocas(); desenhaBocas(); desenhaPainel(); }
   if (c === 'menu') desenhaMenu();
+  if (de === 'maggie') mgSai();
+  if (c === 'maggie') mgEntra();
   if (c === 'cozinha' && SALA && !GL) SALA.volta();
   camera3d();
   atualiza();
@@ -3082,7 +3249,7 @@ function desenhaCesta() {
   C.hidden = !ESTACOES.includes(J.cena) || (J.cena === 'cozinha' && !n); // na cozinha, só aparece se tiver algo dentro
 }
 function desenhaInterior() {
-  const j = J.at, quer = (j && guiado() ? analisa(j).crus : []).concat(J.mag ? [J.mag.id] : []);
+  const j = J.at, quer = (j && guiado() ? analisa(j).crus : []).concat(J.mag && J.mag.id ? [J.mag.id] : []);
   if (GL) { for (const [l, lugar] of [['g', 'geladeira'], ['a', 'armario']]) Mundo3D.prateleira(lugar, Object.keys(ING).filter(k => ING[k].l === l).map(id => ({id, q: est(id), quer: quer.includes(id) && est(id) > 0}))); return; }
   for (const [l, sel, n] of [['g', '#int-g', 4], ['a', '#int-a', 5]]) {
     const ids = Object.keys(ING).filter(k => ING[k].l === l); let h = '';
@@ -3148,7 +3315,7 @@ function dicaAtual() {
     if (pt.u === 'forma') return {t: 'Toque no forno pra pôr a forma', alvo: [J.bocas[4].el]};
     return {t: `Toque numa boca: ${UTE[pt.u].n.toLowerCase()}`, alvo: J.bocas.filter(b => !b.forno && !b.u).map(b => b.el)};
   }
-  if (J.add) return {t: {d: 'Segure o dedo na panela até o verde', q: 'Toque 2 vezes na panela', s: 'Toque na panela pra soltar', p: 'Toque 3 vezes na panela'}[J.add.m]};
+  if (J.add) return {t: {d: 'Segure o dedo na panela até o verde', q: 'Toque 2 vezes na panela', s: 'Toque na panela pra soltar', c: 'Passe o dedo na tábua pra cortar'}[J.add.m]};
   const vivas = j.partes.map((st, k) => ({st, pt: r.partes[k], b: J.bocas[st.boca]})).filter(o => !o.st.feito && o.b);
   for (const o of vivas) {
     const s = estadoBoca(o.b), e = etapaDe(o.b);
@@ -3173,12 +3340,12 @@ function desenhaPedidos(forca) {
     const selos = (j.pressa ? '<span class="selo2 emo">🏃</span>' : '') + (j.toque ? `<span class="selo2">${icone(j.toque)}</span>` : '');
     h = `<button class="tk at${d && d.agora ? ' agora' : ''}" data-tk="${j.id}"><span class="av anel2">${avatar(j.cli)}</span><span class="tt">${d ? `<b>${quem} ${prato}</b><i>${d.t}</i>` : `<b>${quem}</b><i>${prato}</i>`}</span>${d ? '' : selos}<span class="dv emo">📖</span></button>`;
   }
-  if (J.mag) h += `<button class="tk mini mag" data-mag="1" aria-label="A Maggie quer ${nomeDe(J.mag.id)}"><span class="av anel2">${MAGGIE}</span><span class="pe">${icone(J.mag.id)}</span></button>`;
+  if (J.mag) h += `<button class="tk mini mag" data-mag="1" aria-label="A Maggie quer ${J.mag.nec ? NEC[J.mag.nec].n : nomeDe(J.mag.id)}"><span class="av anel2">${MAGGIE}</span><span class="pe">${J.mag.nec ? `<span class="emo">${NEC[J.mag.nec].e}</span>` : icone(J.mag.id)}</span></button>`;
   if (forca || h !== J.assin) { J.assin = h; el.innerHTML = h; }
   if (j && j.novo) { j.novo = false; const t = $('.tk.at', el); if (t) t.classList.add('chega'); }
   const anel = (sel, f) => { const a = $(sel, el); if (a) { a.style.setProperty('--f', clamp(f, 0, 1).toFixed(3)); a.style.setProperty('--cf', f > .5 ? '#35c98a' : f > .25 ? '#ffc94d' : '#ff6b6b'); } };
   if (j && j.cli) anel('.at .anel2', j.rest / j.pac);
-  if (J.mag) anel('.mag .anel2', J.mag.rest / J.mag.T);
+  if (J.mag) anel('.mag .anel2', J.mag.nec ? S.mg[J.mag.nec] / 100 : J.mag.rest / J.mag.T);
   const alvos = new Set(((d && d.alvo) || []).filter(Boolean));
   $$('.alvo').forEach(e => { if (!alvos.has(e)) e.classList.remove('alvo'); });
   alvos.forEach(e => e.classList.add('alvo'));
@@ -3241,14 +3408,10 @@ function estrelasHTML(st) {
 
 // ---------- bichinhos e visitas da cozinha
 function lacoDe(n) { let l = LACOS[0]; for (const x of LACOS) if (n >= x.de) l = x; return l; }
-function vesteMaggie() { if (GL && Mundo3D.laco) { const l = lacoDe(S.mag || 0); Mundo3D.laco(l.c, l.c2); } }
 function tocaMaggie() {
-  const m = $('#maggie'), p = pos(m);
-  if (J.mag) return daPraMaggie(m);
-  Som.fx.au(); FX.emo(p.x, p.y - 20, '💗', 4, {s: 15});
-  if (J.magMoeda) { J.magMoeda = false; const mo = $('.moeda', m); if (mo) mo.remove(); ganha(3, p); fala(m, 'Au! (achei isso pra você)'); }
-  else if (J.cesta.includes('chocolate') || J.cesta.includes('chocopo')) fala(m, 'Au? (chocolate não pode pra mim…)');
-  else fala(m, pick(FALAS.maggie));
+  const m = $('#maggie');
+  if (J.mag && !J.mag.nec) return daPraMaggie(m);   // pedindo petisco: recebe aqui mesmo
+  Som.fx.au(); ir('maggie');                         // senão, abre o cantinho dela (comida, banho, brincar)
 }
 // A Maggie pede um petisco de vez em quando: quem dá ganha tempo com o cliente e umas moedas
 function magSinal(on) { if (GL) Mundo3D.magPede = !!on; }
@@ -3259,7 +3422,7 @@ function magSome(triste) {
 }
 function magVida(dt) {
   const m = J.mag;
-  if (m) { m.rest -= dt; if (m.rest <= 0) magSome(true); return; }
+  if (m) { if (m.nec) return; m.rest -= dt; if (m.rest <= 0) { magSome(true); mgAviso(); } return; }
   const j = J.at; if (!j || !S.tut || j.pronto || (j.cli && j.cli.so) || !$('#modal').hidden) return;
   J.tPede -= dt; if (J.tPede > 0) return;
   const usa = crusDe(j.rec).concat(j.rec.toques), ops = MAG_QUER.filter(x => !usa.includes(x) && (estR(x) > 0 || J.cesta.includes(x)));
@@ -3276,6 +3439,7 @@ function magVida(dt) {
 }
 function daPraMaggie(el) {
   const m = J.mag; if (!m) return;
+  if (m.nec) { Som.fx.clique(); return ir('maggie'); }
   const i = J.cesta.indexOf(m.id);
   if (i < 0) { Som.fx.au(); toast(`A Maggie quer ${icone(m.id)} ${nomeDe(m.id).toLowerCase()}: tem ${ING[m.id].l === 'g' ? 'na geladeira' : 'no armário'}`); return; }
   voar($(`#cesta [data-slot="${i}"]`), el, m.id); J.cesta.splice(i, 1);
@@ -3283,8 +3447,9 @@ function daPraMaggie(el) {
   const p = pos(el), j = J.at;
   Som.fx.au(); vib(20); FX.emo(p.x, p.y + 14, '💗', 8, {s: 17});
   if (j && j.cli && !j.pronto) j.rest = Math.min(j.pac, j.rest + j.pac * .25);
+  S.mg.fome = Math.min(100, S.mg.fome + 18); S.mg.amor = Math.min(100, S.mg.amor + 6);
   ganha(ING[m.id].p + 3, {x: p.x, y: p.y + 60});
-  magSome(false); atualiza();
+  magSome(false); atualiza(); mgAviso();
   if (depois !== antes) { vesteMaggie(); setTimeout(() => { Som.fx.nivel(); toast(`🎀 A Maggie ganhou um lacinho ${depois.n}!`); }, 900); }
   else toast('A Maggie amou! 💗 Ela distraiu o cliente: mais tempo pra você');
 }
@@ -3362,7 +3527,7 @@ function visualDe(id) { // como o ingrediente aparece dentro da panela
   return [];
 }
 function maoHTML(a) {
-  const tx = {d: 'Segure o dedo na panela pra despejar até o verde', q: a.n ? 'Mais um toque pra abrir o ovo' : 'Toque na panela pra quebrar o ovo', s: 'Toque na panela pra soltar', p: `Toque pra soltar os pedaços (${a.n}/3)`}[a.m];
+  const tx = {d: 'Segure o dedo na panela pra despejar até o verde', q: a.n ? 'Mais um toque pra abrir o ovo' : 'Toque na panela pra quebrar o ovo', s: 'Toque na panela pra soltar', c: `Passe o dedo pra cortar (${a.n}/3)`}[a.m];
   return `<div class="mao m-${a.m}${a.n ? ' rachado' : ''}"><span class="maoIt">${icone(a.id)}</span><i class="jorro" style="--c:${ING[a.id].cv || '#fff'}"></i>${a.m === 'd' ? '<i class="medida"><s></s><u id="medU"></u></i>' : ''}<span class="maoTx">${tx}</span><button class="maoX" data-acao="soltaMao" aria-label="Devolver">✖</button></div>`;
 }
 function chipsPerto(b) { // atalhos da panela em close: as outras panelas, ver as bocas e tirar a panela
@@ -3486,11 +3651,15 @@ function confirmaMao() { // o gesto terminou: o ingrediente entra de verdade
   const p = ondeBoca(b); FX.emo(p.x, p.y, '✨', 3, {s: 14});
   desenhaBocas(); desenhaPainel(); atualiza();
 }
-function tocaPanela() { // toque na panela em close com algo na mão (quebrar, soltar, pedaços)
-  const a = J.add; if (!a || a.m === 'd') return;
+function cortar() { // um corte na tábua (um risco do dedo); no terceiro, os pedaços caem na panela
+  const a = J.add; if (!a || a.m !== 'c' || a.n >= 3) return;
+  a.n++; vib(12); Som.fx.faca(); desenhaPerto();
+  if (a.n >= 3) setTimeout(() => { if (J.add === a) confirmaMao(); }, 280);
+}
+function tocaPanela() { // toque na panela em close com algo na mão (quebrar ou soltar)
+  const a = J.add; if (!a || a.m === 'd' || a.m === 'c') return;
   a.n++; vib(10);
   if (a.m === 'q') { Som.fx.faca(); if (a.n >= 2) return confirmaMao(); }
-  else if (a.m === 'p') { Som.fx.plop(); if (a.n >= 3) return confirmaMao(); }
   else return confirmaMao();
   desenhaPerto();
 }
@@ -3622,7 +3791,7 @@ const F3 = {
     Mundo3D.aoBoca = i => { if (J.cena === 'fogao' && J.foco < 0) tocaBoca(i); };
     this.on = true;
   },
-  limpa(o) { if (this.mao && this.mao.parent === o.g) { this.mao = null; this.jorro = null; } while (o.g.children.length > o.chamas.length) o.g.remove(o.g.children[o.g.children.length - 1]); o.vis = []; o.itens = []; o.u = null; o.cont = o.disco = o.giro = null; },
+  limpa(o) { if (this.mao && this.mao.parent === o.g) { this.mao = null; this.jorro = null; } if (this.tabua && this.tabua.parent === o.g) this.tabua = null; while (o.g.children.length > o.chamas.length) o.g.remove(o.g.children[o.g.children.length - 1]); o.vis = []; o.itens = []; o.u = null; o.cont = o.disco = o.giro = null; },
   panela(o, u) {
     const T = this.T, g = new T.Group(), forma = u === 'forma';
     const R = o.R = forma ? .12 : {panela: 1.2, frigideira: 1.3, leiteira: .9}[u] * o.r, h = o.h = {panela: .07, frigideira: .028, leiteira: .08, forma: .032}[u];
@@ -3703,9 +3872,20 @@ const F3 = {
     for (const m of this.pip) { if (!m.visible) continue; const u = m.userData; u.v += dt; u.vy -= dt * 3.2; m.position.x += u.vx * dt; m.position.z += u.vz * dt; m.position.y += u.vy * dt; if (m.position.y < .01 || u.v > 1.2) m.visible = false; }
     // ingrediente na mão, em cima da panela em foco
     const a = J.add, fg = Mundo3D.fogao;
-    const tiraMao = () => { if (this.mao && this.mao.parent) this.mao.parent.remove(this.mao); if (this.jorro && this.jorro.parent) this.jorro.parent.remove(this.jorro); this.mao = this.jorro = null; };
-    if (!a && this.mao) tiraMao();
-    if (a) {
+    const tiraMao = () => { for (const k of ['mao', 'jorro', 'tabua']) { if (this[k] && this[k].parent) this[k].parent.remove(this[k]); this[k] = null; } };
+    if (!a && (this.mao || this.tabua)) tiraMao();
+    if (a && a.m === 'c') { // cortar: uma tábua por cima da panela, o ingrediente em cima e a faca descendo a cada risco do dedo
+      const o = this.P[a.boca];
+      if (!this.tabua || this.tabua.userData.id !== a.id) { tiraMao(); this.tabua = this.fazTabua(o, a.id); o.g.add(this.tabua); }
+      const tb = this.tabua, u = tb.userData;
+      if (u.n !== a.n) { u.n = a.n; this.pedacos(tb, a.id, a.n); u.golpe = a.n ? 1 : 0; }
+      u.golpe = Math.max(0, u.golpe - dt * 4.5);
+      const k = u.golpe > 0 ? Math.abs(Math.cos(u.golpe * Math.PI)) : 1;       // 1 = no alto, 0 = encostou na tábua
+      u.faca.position.set(u.golpe > 0 ? u.xc : u.L * .34, .02 + k * .075 + (u.golpe > 0 ? 0 : .006 * Math.sin(this.t * 3)), 0);
+      u.faca.rotation.z = u.golpe > 0 ? 0 : -.35;
+      tb.position.y = (o.h || .03) + .03 - (u.golpe > .4 && u.golpe < .6 ? .004 : 0);
+    } else if (a) {
+      if (this.tabua) tiraMao();
       const o = this.P[a.boca];
       if (!this.mao || this.mao.userData.id !== a.id) { tiraMao(); this.mao = new T.Group(); this.mao.userData.id = a.id; const m = this.modelo(a.id, .075); this.mao.add(m); const j = new T.Mesh(new T.CylinderGeometry(.006, .004, 1, 8), new T.MeshBasicMaterial({color: this.cor(ING[a.id].cv || '#ffffff')})); j.visible = false; this.jorro = j; o.g.add(j); o.g.add(this.mao); }
       const alt = .17 + .008 * Math.sin(this.t * 4), j = this.jorro;
@@ -3716,7 +3896,164 @@ const F3 = {
     }
   },
   vira(i) { const o = this.P[i]; if (o) o.gira = 1; },
+  fazTabua(o, id) { // tábua de madeira com faca; os pedaços entram por pedacos()
+    const T = this.T, g = new T.Group(), L = Math.max(.2, o.R * 1.75), P = Math.max(.14, o.R * 1.2);
+    const md = this.mat(0xd9a066, {roughness: .8}), md2 = this.mat(0xb97f45, {roughness: .85});
+    const base = new T.Mesh(new T.BoxGeometry(L, .012, P), md); base.castShadow = true; base.receiveShadow = true; g.add(base);
+    for (const s of [-1, 1]) { const f = new T.Mesh(new T.BoxGeometry(L, .0125, .008), md2); f.position.z = s * (P / 2 - .012); g.add(f); }
+    const cabo = new T.Mesh(new T.BoxGeometry(.05, .012, P * .3), md); cabo.position.x = -L / 2 - .022; g.add(cabo);
+    const faca = new T.Group(), lam = new T.Mesh(new T.BoxGeometry(.004, .034, P * .62), this.mat(0xe9eef5, {roughness: .25, metalness: .7})), cb = new T.Mesh(new T.BoxGeometry(.012, .02, P * .34), this.mat(0xff5c93, {roughness: .5}));
+    lam.position.set(0, .017, -P * .08); cb.position.set(0, .024, P * .4); lam.castShadow = true; faca.add(lam, cb); g.add(faca);
+    g.position.set(0, (o.h || .03) + .03, 0);
+    g.userData = {id, n: -1, golpe: 0, faca, pcs: [], L, P, tam: Math.min(L * .46, .1), xc: 0};
+    return g;
+  },
+  pedacos(tb, id, n) { // n cortes feitos: n+1 fatias lado a lado, cada vez menores e mais espalhadas
+    const u = tb.userData; for (const m of u.pcs) tb.remove(m); u.pcs = [];
+    const q = n + 1, tam = u.tam * [1, .74, .62, .54][Math.min(n, 3)], passo = tam * (n ? 1.02 : 0);
+    for (let i = 0; i < q; i++) { const m = this.modelo(id, tam); m.position.set((i - (q - 1) / 2) * passo, .007, rnd(-1, 1) * (n ? .008 : 0)); m.rotation.y = n ? rnd(-.5, .5) : 0; tb.add(m); u.pcs.push(m); }
+    u.xc = n ? ((n - .5) - (q - 1) / 2) * passo : 0;                            // a faca desce entre as duas últimas fatias
+  },
 };
+
+// ====== Cuidar da Maggie: comida, banho e carinho, com a mão; e a lojinha de mimos ======
+// O cantinho dela abre tocando na Maggie (ou no cartão dela ao lado do pedido). Lá o tempo da cozinha fica parado.
+const M3 = () => (GL && Mundo3D.mag) || null;                       // a parte 3D (se existir)
+const mgHumor = () => (S.mg.fome + S.mg.banho + S.mg.amor) / 3;
+const mgSuj = () => clamp((60 - S.mg.banho) / 60, 0, 1);             // começa a aparecer sujeira abaixo de 60
+const mgParada = () => (mgHumor() < 35 ? 'triste' : null);
+
+function vesteMaggie() { // laço, mimos, sujeira e jeito dela no modelo 3D
+  if (!GL) return;
+  if (Mundo3D.laco) { const l = lacoDe(S.mag || 0); Mundo3D.laco(l.c, l.c2); }
+  const m = M3(); if (!m) return;
+  try { m.veste(S.mgIt); m.sujeira(mgSuj()); if (!J.mgA) m.anima(mgParada()); } catch (e) {}
+}
+function mgGasta() { // a cada cliente ela fica com mais fome, mais sujinha e mais carente
+  for (const k in NEC) S.mg[k] = Math.max(0, S.mg[k] - NEC[k].gasta);
+  salvar(); vesteMaggie(); mgAviso();
+}
+function mgAviso() { // se algo estiver baixo, ela pede: cartão ao lado do pedido e balão na cozinha
+  if (J.mag && !J.mag.nec) return;                                    // já está pedindo petisco
+  const k = Object.keys(NEC).filter(x => S.mg[x] < 30).sort((a, b) => S.mg[a] - S.mg[b])[0];
+  if (!k) { if (J.mag) { J.mag = null; magSinal(false); desenhaPedidos(true); } return; }
+  if (J.mag && J.mag.nec === k) return;
+  J.mag = {nec: k}; magSinal(true); Som.fx.au(); desenhaPedidos(true);
+  if (J.cena === 'cozinha') fala($('#maggie'), `Au! (${NEC[k].pede})`, 4000);
+}
+
+// ---------- a tela do cantinho
+const MG_TX = {
+  'fome.por': 'Segure o dedo pra encher o potinho', 'fome.come': 'Nhac, nhac, nhac…',
+  'banho.esfrega': 'Esfregue a Maggie pra ensaboar', 'banho.enxagua': 'Agora segure o dedo pra enxaguar', 'banho.seca': 'Sacode, Maggie!',
+  'amor.faz': 'Faça carinho na Maggie', fim: 'Au au! 💗',
+};
+function mgTela() { // os botões também são os medidores: o anel mostra como ela está
+  const a = J.mgA, B = $('#mg-bar'); if (!B) return;
+  B.innerHTML = Object.keys(NEC).map(k => `<button class="mgB${a && a.modo === k ? ' on' : ''}" data-mg="${k}"><span class="anel3" data-k="${k}"><span class="emo">${NEC[k].e}</span></span><b>${NEC[k].n}</b>${k === 'fome' ? `<i>${S.racao}</i>` : ''}</button>`).join('')
+    + '<button class="mgB" data-mg="loja"><span class="anel3 loja"><span class="emo">🎀</span></span><b>Lojinha</b></button>';
+  mgVivo();
+}
+function mgVivo() {
+  const a = J.mgA;
+  $$('#mg-bar .anel3[data-k]').forEach(el => {
+    const k = el.dataset.k; let v = S.mg[k] / 100;
+    if (a && a.modo === k && a.fase !== 'fim') v = k === 'banho' ? (a.fase === 'esfrega' ? a.v * .5 : .5 + (a.q || 0) * .5) : a.v;
+    el.style.setProperty('--f', clamp(v, 0, 1).toFixed(3)); el.style.setProperty('--cf', v >= .6 ? '#35c98a' : v >= .3 ? '#ffc94d' : '#ff6b6b');
+  });
+  const d2 = $('.mg2d'); if (d2) { d2.dataset.m = a && a.fase !== 'fim' ? a.modo : ''; d2.classList.toggle('suja', !a && mgSuj() > .3); }
+  const T = $('#mg-tx'); if (!T) return;
+  let t, cl = '';
+  if (a) { t = a.fase === 'fim' ? MG_TX.fim : MG_TX[a.modo + '.' + a.fase]; cl = 'faz'; }
+  else {
+    const baixo = Object.keys(NEC).filter(k => S.mg[k] < 45).sort((x, y) => S.mg[x] - S.mg[y])[0], h = mgHumor();
+    t = baixo ? {fome: 'A Maggie tá com fome', banho: 'A Maggie precisa de um banho', amor: 'A Maggie quer brincar'}[baixo] : h >= 70 ? 'A Maggie tá feliz 💗 (gorjeta maior pra você)' : 'A Maggie tá bem';
+    cl = baixo ? 'pede' : '';
+  }
+  if (T.textContent !== t) T.textContent = t; T.className = 'mgTx ' + cl;
+}
+function mgEntra() {
+  J.mgA = null; vesteMaggie(); mgTela();
+  if (J.magMoeda) { J.magMoeda = false; const mo = $('#maggie .moeda'); if (mo) mo.remove(); setTimeout(() => { ganha(3, {x: 180, y: H * .45}); toast('A Maggie achou umas moedas pra você'); }, 600); }
+  if (!S.mgViu) {
+    S.mgViu = true; salvar();
+    modal(`<div class="magCx">${MAGGIE}</div><h2>O cantinho da Maggie</h2><p>Além de cozinhar, a Ana cuida dela: <b>comida</b>, <b>banho</b> e <b>brincadeira</b>. O anel de cada botão mostra como ela está.</p><p>Maggie bem cuidada fica feliz e os clientes dão <b>mais gorjeta</b>. Sem cuidado ela fica sujinha e tristinha.</p><p style="opacity:.7">Aqui dentro o tempo da cozinha fica parado.</p><div class="acoes"><button class="bt" data-m="ok">Vem cá, Maggie</button></div>`, {ok: fechaModal});
+  }
+}
+function mgLimpa3d() { const m = M3(); if (!m) return; try { m.pote(null); m.banho({on: false, espuma: 0, agua: false}); m.sujeira(mgSuj()); m.anima(mgParada()); } catch (e) {} }
+function mgSai() { J.mgA = null; mgLimpa3d(); }
+function mgAcao(k) {
+  if (k === 'loja') { Som.fx.clique(); J.abaM = 'mag'; return ir('mercado'); }
+  const a = J.mgA, m = M3();
+  if (a && ['come', 'seca', 'fim'].includes(a.fase)) return;          // no meio de comer ou sacudir: espera
+  if (a) { const mesmo = a.modo === k; J.mgA = null; mgLimpa3d(); if (mesmo) { Som.fx.clique(); return mgTela(); } }
+  if (S.mg[k] >= 96) { toast({fome: 'Ela tá de barriga cheia 😋', banho: 'Ela já tá cheirosa ✨', amor: 'Ela já brincou bastante 💗'}[k]); Som.fx.clique(); return mgTela(); }
+  if (k === 'fome' && S.racao <= 0) { Som.fx.erro(); toast('Acabou a ração. Tem na Lojinha 🎀'); return mgTela(); }
+  Som.fx.pop();
+  if (k === 'fome') { J.mgA = {modo: k, fase: 'por', v: 0, t: 0}; if (m) m.pote(0); }
+  else if (k === 'banho') { J.mgA = {modo: k, fase: 'esfrega', v: 0, q: 0, t: 0, suj0: mgSuj()}; if (m) m.banho({on: true, espuma: 0, agua: false}); Som.fx.plop(); }
+  else { J.mgA = {modo: k, fase: 'faz', v: S.mg.amor / 100, t: 0, c: 0}; if (m) m.anima('carinho'); }
+  mgTela();
+}
+function mgFim(k) { // terminou um cuidado: enche o medidor e comemora
+  const a = J.mgA, m = M3(), c = mgCentro();
+  S.mg[k] = 100; salvar();
+  if (m) { try { m.pote(null); m.banho({on: false, espuma: 0, agua: false}); m.sujeira(mgSuj()); m.anima('feliz'); } catch (e) {} }
+  Som.fx.au(); setTimeout(() => Som.fx.perfeito(), 180); vib(25);
+  FX.emo(c.x, c.y - 30, k === 'banho' ? '✨' : '💗', 9, {s: 18, esp: 2});
+  if (a) { a.fase = 'fim'; a.t = 0; }
+  mgAviso(); mgTela();
+}
+function mgCentro() { const m = M3(); if (m) { try { const c = m.centro(); if (c && c.r) return c; } catch (e) {} } const p = pos($('.mg2d')); return {x: p.x, y: p.y, r: 80}; }
+function mgSegura(on) { const a = J.mgA; if (a) a.seg = !!on; }
+function mgEsfrega(d, x, y) { // dedo passando em cima dela: ensaboa (banho) ou faz carinho
+  const a = J.mgA; if (!a) return;
+  const c = mgCentro(); if (Math.hypot(x - c.x, y - c.y) > c.r * 1.3) return;
+  const m = M3();
+  if (a.modo === 'banho' && a.fase === 'esfrega') {
+    a.v = Math.min(1, a.v + d / 900); if (m) m.banho({on: true, espuma: a.v, agua: false});
+    if (Math.random() < .5) FX.vapor(x, y);
+    J.somMexe += d; if (J.somMexe > 80) { J.somMexe = 0; Som.fx.swish(); }
+    if (a.v >= 1) { a.fase = 'enxagua'; a.q = 0; Som.fx.plim(); vib(20); }
+  } else if (a.modo === 'amor' && a.fase === 'faz') {
+    a.v = Math.min(1, a.v + d / 650 * (S.mgIt.bola ? 1.6 : 1)); a.c += d;
+    if (a.c > 55) { a.c = 0; FX.emo(x, y - 10, '💗', 1, {s: 16}); Som.fx.pop(); }
+    if (a.v >= 1) return mgFim('amor');
+  } else return;
+  mgVivo();
+}
+function mgQuadro(dt) { // o que anda sozinho: encher o pote, comer, enxaguar, sacudir
+  const a = J.mgA, m = M3(); if (!a) return;
+  a.t += dt;
+  const ritmo = (cada, som) => { a.r = (a.r || 0) + dt; if (a.r >= cada) { a.r = 0; Som.fx[som](); } };
+  if (a.modo === 'fome' && a.fase === 'por' && a.seg) {
+    a.v = Math.min(1, a.v + dt / 1.1); if (m) m.pote(a.v); ritmo(.11, 'swish');
+    if (a.v >= 1) { a.fase = 'come'; a.t = 0; S.racao--; salvar(); if (m) m.anima('comer'); mgTela(); } else mgVivo();
+  } else if (a.modo === 'fome' && a.fase === 'come') {
+    ritmo(.26, 'pop'); if (m) m.pote(Math.max(0, 1 - a.t / 2.4));
+    if (a.t >= 2.4) mgFim('fome');
+  } else if (a.modo === 'banho' && a.fase === 'enxagua') {
+    if (a.seg) { a.q = Math.min(1, a.q + dt / 1.6); ritmo(.13, 'swish'); const c = mgCentro(); if (Math.random() < dt * 14) FX.emo(c.x + rnd(-c.r, c.r) * .6, c.y - c.r * .9, '💧', 1, {s: 13, g: 420, esp: .3}); }
+    if (m) { m.banho({on: true, espuma: 1 - a.q, agua: !!a.seg}); m.sujeira(a.suj0 * (1 - a.q)); }
+    if (a.q >= 1) { a.fase = 'seca'; a.t = 0; if (m) { m.banho({on: true, espuma: 0, agua: false}); m.anima('sacudir'); } Som.fx.swish(); mgVivo(); } else mgVivo();
+  } else if (a.modo === 'banho' && a.fase === 'seca') { if (a.t >= .95) mgFim('banho'); }
+  else if (a.fase === 'fim' && a.t >= 1.4) { J.mgA = null; if (m) m.anima(mgParada()); mgTela(); }
+}
+
+// ---------- lojinha (aba "Maggie" do mercadinho)
+function lojaMaggieHTML() {
+  return MAG_LOJA.map(it => {
+    const tem = !it.cons && S.mgIt[it.id];
+    return `<div class="cartao"><span class="ce emo">${it.e}</span><span class="ci"><b>${it.n}</b><span>${it.cons ? `você tem ${S.racao} porç${S.racao === 1 ? 'ão' : 'ões'}` : it.d}</span></span>${tem ? '<button class="mini-bt tem" disabled>✔ Dela</button>' : `<button class="mini-bt" data-mgloja="${it.id}" ${it.p > S.moedas ? 'disabled' : ''}>${MO} ${it.p}</button>`}</div>`;
+  }).join('');
+}
+function comprarMaggie(id, el) {
+  const it = MAG_LOJA.find(x => x.id === id); if (!it || it.p > S.moedas || (!it.cons && S.mgIt[id])) { Som.fx.erro(); return; }
+  if (it.cons) S.racao += it.cons; else S.mgIt[id] = true;
+  gasta(it.p, el); vesteMaggie();
+  toast(it.cons ? `Ração: agora tem ${S.racao} porções` : `${it.e} ${it.n}: a Maggie já tá usando!`);
+  desenhaMercado(); desenhaHud();
+}
 
 // ====== Cozinha da Ana (v4): menu, clientes (missões), pagamento, livro, mercadinho e início ======
 const preco = id => ING[id].p;
@@ -3788,7 +4125,7 @@ function servico(dt) {
   if (!J.jobs.length) { sv.tProx -= dt; if (sv.tProx <= 0) { sv.tProx = 1.6; novoCliente(); } return; }
   for (const j of J.jobs.slice()) { j.rest -= dt; if (j.rest <= 0 && !j.pronto && !J.montando) foiEmbora(j); }
 }
-function foiEmbora(j) { Som.fx.ruim(); vib([60, 40, 60]); toast(`${j.cli.n} cansou de esperar e foi embora 😞`); tiraJob(j); J.add = null; if (J.serv) J.serv.tProx = 2; desenhaBocas(); desenhaPainel(); atualiza(); }
+function foiEmbora(j) { Som.fx.ruim(); vib([60, 40, 60]); toast(`${j.cli.n} cansou de esperar e foi embora 😞`); tiraJob(j); mgGasta(); J.add = null; if (J.serv) J.serv.tProx = 2; desenhaBocas(); desenhaPainel(); atualiza(); }
 function recusa(j) { toast(`${j.cli.n} foi embora. Já vem outro cliente.`); tiraJob(j); if (J.serv) J.serv.tProx = 1.2; }
 function pagar(j, st, toque, linhas, pior) {
   const r = j.rec, cli = j.cli, nvAntes = nivel(), primeiro = guiado();
@@ -3796,7 +4133,8 @@ function pagar(j, st, toque, linhas, pior) {
   if (j.toque) { if (toque === j.toque) { fator = 1.15; extra = ' · cobertura certa ✨'; } else { fator = .8; extra = ' · faltou a cobertura (−20%)'; } }
   else if (toque) { fator = 1.15; extra = ` · com ${nomeDe(toque).toLowerCase()} ✨`; }
   const base = Math.round(r.valor * [.1, .5, .8, 1, 1.2][st - 1] * fator);
-  const gorj = st >= 3 ? Math.round(r.valor * .3 * clamp(j.rest / j.pac, 0, 1) * (cli.vip ? 2 : 1) * (j.pressa ? 2 : 1)) : 0;
+  const feliz = mgHumor() >= 70, gorj0 = st >= 3 ? Math.round(r.valor * .3 * clamp(j.rest / j.pac, 0, 1) * (cli.vip ? 2 : 1) * (j.pressa ? 2 : 1)) : 0;
+  const gorj = feliz ? Math.round(gorj0 * 1.25) + (st >= 3 ? 1 : 0) : gorj0, tristinha = mgHumor() < 35;
   const notaNova = st === 5 && NOTAS[r.id] && !S.notas.includes(r.id);
   S.moedas += base + gorj; S.xp += st; S.best[r.id] = Math.max(S.best[r.id] || 0, st); if (notaNova) S.notas.push(r.id);
   S.tut = true; salvar();
@@ -3804,10 +4142,11 @@ function pagar(j, st, toque, linhas, pior) {
   const frase = cli.so ? ['Au… (cheirou e saiu)', 'Au. (comeu, mas te julgou)', 'Au au! (comeu tudo)', 'AU AU! (lambeu o pote)', 'AUUUU! (cinco patinhas)'][st - 1] : pick(REACOES[st - 1]);
   modal(`<div class="fala"><span class="avG">${avatar(cli)}</span><span><b>${cli.n}:</b><br>${frase}</span></div>${estrelasHTML(st)}
     <p>${pior}${extra}</p>
-    <div class="ganho">+ ${MO} ${base + gorj}</div>${gorj ? `<p style="opacity:.8">já com ${gorj} de gorjeta pela rapidez</p>` : ''}
+    <div class="ganho">+ ${MO} ${base + gorj}</div>${gorj ? `<p style="opacity:.8">já com ${gorj} de gorjeta pela rapidez${feliz ? ' · 🐶💗 Maggie feliz: +25%' : ''}</p>` : ''}
+    ${tristinha ? '<p style="color:var(--rosa2)">🐶 A Maggie tá tristinha. Passa no cantinho dela.</p>' : ''}
     ${st >= 4 ? '<span class="carimbo">feito pela Ana 💗</span>' : ''}
     <div class="acoes"><button class="bt verde" data-m="ok">Próximo cliente ▶</button></div>`, {ok: () => {
-    fechaModal(); tiraJob(j); if (J.serv) J.serv.tProx = 1.6;
+    fechaModal(); tiraJob(j); if (J.serv) J.serv.tProx = 1.6; mgGasta();
     if (primeiro) toast('Agora é de cabeça, Ana: toque no pedido pra ler a receita 📖');
     else if (nvDepois > nvAntes) { Som.fx.nivel(); toast(`⭐ Nível ${nvDepois}! Receitas novas: ${REC.filter(x => x.nv === nvDepois).map(x => x.n).join(', ')}`); }
     else if (notaNova) { Som.fx.bilhete(); toast('💌 Tem uma cartinha nova nessa receita, no livro'); }
@@ -3833,10 +4172,11 @@ function desenhaMercado() {
     J.querCompra = quer;
     if (quer.length) h += `<div class="cartao falta"><span class="ce emo">🧾</span><span class="ci"><b>O que falta pro pedido</b><span>${quer.map(nomeDe).join(', ')}</span></span><button class="mini-bt" data-compra="*" ${total > S.moedas ? 'disabled' : ''}>${MO} ${total}</button></div>`;
     h += Object.keys(ING).sort((a, b) => quer.includes(b) - quer.includes(a)).map(id => `<div class="cartao${quer.includes(id) ? ' falta' : ''}"><span class="ce">${icone(id)}</span><span class="ci"><b>${ING[id].n}</b><span>você tem ${estR(id)}</span></span><button class="mini-bt" data-compra="${id}" ${preco(id) > S.moedas ? 'disabled' : ''}>${MO} ${preco(id)}</button></div>`).join('');
-  } else if (J.abaM === 'up') {
-    h = UPS.map(u => `<div class="cartao"><span class="ce emo">${u.e}</span><span class="ci"><b>${u.n}</b><span>${u.d}</span></span>${S.up[u.id] ? '<button class="mini-bt tem" disabled>✔ Seu</button>' : `<button class="mini-bt" data-up="${u.id}" ${u.p > S.moedas ? 'disabled' : ''}>${MO} ${u.p}</button>`}</div>`).join('');
+  } else if (J.abaM === 'mag') {
+    h = lojaMaggieHTML();
   } else {
-    h = TEMAS.map(t => `<div class="cartao"><span class="ce emo">${t.e}</span><span class="ci"><b>${t.n}</b><span>Cor da cozinha</span></span>${S.tema === t.id ? '<button class="mini-bt tem" disabled>✔ Em uso</button>' : (S.temas.includes(t.id) ? `<button class="mini-bt" data-tema="${t.id}">Usar</button>` : `<button class="mini-bt" data-tema="${t.id}" ${t.p > S.moedas ? 'disabled' : ''}>${MO} ${t.p}</button>`)}</div>`).join('');
+    h = '<div class="subt">Melhorias</div>' + UPS.map(u => `<div class="cartao"><span class="ce emo">${u.e}</span><span class="ci"><b>${u.n}</b><span>${u.d}</span></span>${S.up[u.id] ? '<button class="mini-bt tem" disabled>✔ Seu</button>' : `<button class="mini-bt" data-up="${u.id}" ${u.p > S.moedas ? 'disabled' : ''}>${MO} ${u.p}</button>`}</div>`).join('');
+    h += '<div class="subt">Cor da cozinha</div>' + TEMAS.map(t => `<div class="cartao"><span class="ce emo">${t.e}</span><span class="ci"><b>${t.n}</b><span>Cor da cozinha</span></span>${S.tema === t.id ? '<button class="mini-bt tem" disabled>✔ Em uso</button>' : (S.temas.includes(t.id) ? `<button class="mini-bt" data-tema="${t.id}">Usar</button>` : `<button class="mini-bt" data-tema="${t.id}" ${t.p > S.moedas ? 'disabled' : ''}>${MO} ${t.p}</button>`)}</div>`).join('');
   }
   L.innerHTML = h; L.scrollTop = y;
 }
@@ -3878,7 +4218,8 @@ function quadro(t) {
     if (J.serv) servico(dt * TURBO);
     if (J.cena === 'cozinha') vidaCozinha(dt);
   }
-  if (SALA && (GL ? ESTACOES.includes(J.cena) : J.cena === 'cozinha')) SALA.quadro(dt);
+  if (J.cena === 'maggie' && !J.pausa) mgQuadro(dt);
+  if (SALA && (GL ? ESTACOES.includes(J.cena) || J.cena === 'maggie' : J.cena === 'cozinha')) SALA.quadro(dt);
   vivo(dt); FX.passo(dt);
   requestAnimationFrame(quadro);
 }
@@ -3893,6 +4234,7 @@ function acao(a) {
   if (a === 'mercado') return ir('mercado');
   if (a === 'som') { const on = !(S.mus || S.efx); S.mus = S.efx = on; salvar(); Som.cfg(on, on); desenhaMenu(); return; }
   if (a === 'zerar') return zerar();
+  if (a === 'sairMaggie') return ir('cozinha');
   if (a === 'sairLivro') return ir(J.voltaLivro && J.voltaLivro !== 'livro' ? J.voltaLivro : 'menu');
   if (a === 'sairMercado') return ir(J.voltaMercado && J.voltaMercado !== 'mercado' ? J.voltaMercado : 'cozinha');
 }
@@ -3903,6 +4245,8 @@ function ligaEventos() {
     if (!$('#modal').hidden) return;
     if ((el = t.closest('#h-menu'))) { Som.fx.clique(); return abrePausa(); }
     if ((el = t.closest('[data-mag]'))) return daPraMaggie(el);
+    if ((el = t.closest('[data-mg]'))) return mgAcao(el.dataset.mg);
+    if ((el = t.closest('[data-mgloja]'))) return comprarMaggie(el.dataset.mgloja, el);
     if ((el = t.closest('#h-moedas'))) { if (J.cena !== 'mercado') { Som.fx.clique(); ir('mercado'); } return; }
     if ((el = t.closest('[data-tk]'))) return tocaPedido(+el.dataset.tk);
     if ((el = t.closest('#maggie'))) return tocaMaggie();
@@ -3929,11 +4273,17 @@ function ligaEventos() {
     if (e.target.closest('button')) return;
     if (F3.on ? !(e.target.id === 'c-fogao' || e.target.id === 'perto' || e.target.classList.contains('fgWrap') || e.target.classList.contains('tampo3d') || e.target.closest('.mao')) : !e.target.closest('#pPan')) return;
     const b = J.bocas[J.foco]; if (!b || !b.u) return;
-    if (J.add) { if (J.add.m === 'd') seguraMao(true); else tocaPanela(); return; }
+    if (J.add) { if (J.add.m === 'd') seguraMao(true); else if (J.add.m === 'c') { corte = {d: 0, feito: false}; lx = e.clientX; ly = e.clientY; } else tocaPanela(); return; }
     ativo = true; lx = e.clientX; ly = e.clientY;
   });
+  let corte = null, mgP = false;
+  $('#c-maggie').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; mgP = true; lx = e.clientX; ly = e.clientY; mgSegura(true); });
+  addEventListener('pointermove', e => {
+    if (corte) { corte.d += Math.hypot(e.clientX - lx, e.clientY - ly) / ESC; lx = e.clientX; ly = e.clientY; if (!corte.feito && corte.d >= 44) { corte.feito = true; cortar(); } return; }
+    if (mgP && J.cena === 'maggie') { const d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC, r = palco.getBoundingClientRect(); lx = e.clientX; ly = e.clientY; if (d > 0) mgEsfrega(d, (e.clientX - r.left) / ESC, (e.clientY - r.top) / ESC); }
+  });
   addEventListener('pointermove', e => { if (!ativo) return; const b = J.bocas[J.foco], d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC; lx = e.clientX; ly = e.clientY; if (d > 0 && b && b.u) mexer(b, d); });
-  const fim = () => { ativo = false; seguraMao(false); };
+  const fim = () => { ativo = false; corte = null; if (mgP) { mgP = false; mgSegura(false); } seguraMao(false); };
   addEventListener('pointerup', fim); addEventListener('pointercancel', fim);
   addEventListener('resize', ajusta);
   document.addEventListener('gesturestart', e => e.preventDefault());
@@ -3944,7 +4294,7 @@ montaCenas(); aplicaTema(); horaDoDia(); F3.inicia();
 J.bocas = [0, 1, 2, 3, 4].map(novaBoca);
 ajusta(); desenhaBocas(); desenhaPainel(); desenhaInterior(); desenhaHud(); desenhaMenu(); ligaEventos(); vesteMaggie();
 requestAnimationFrame(quadro);
-window.__cozinha = {J, REC, ING, magVida, daPraMaggie, ZONAS, get S() { return S; }, ir, tick, salvar, analisa, crusDe, estadoBoca, etapaDe, zonaDe, ptDe};
+window.__cozinha = {J, REC, ING, magVida, daPraMaggie, mgAcao, mgGasta, mgQuadro, mgEsfrega, mgSegura, mgCentro, mgHumor, ZONAS, get S() { return S; }, ir, tick, salvar, analisa, crusDe, estadoBoca, etapaDe, zonaDe, ptDe};
 
 </script>
 </body>
