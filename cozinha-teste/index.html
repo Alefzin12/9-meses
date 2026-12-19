@@ -871,6 +871,133 @@ body.noite #c-cozinha .s3-nuv{opacity:.25}
 #c-cozinha .s3-dica.on .s3-mao{-webkit-animation:s3dMao 1.5s ease-in-out infinite;animation:s3dMao 1.5s ease-in-out infinite}
 @-webkit-keyframes s3dMao{0%,100%{-webkit-transform:translateX(-52px) rotate(-14deg)}50%{-webkit-transform:translateX(52px) rotate(14deg)}}
 @keyframes s3dMao{0%,100%{transform:translateX(-52px) rotate(-14deg)}50%{transform:translateX(52px) rotate(14deg)}}
+/* ====== Tela limpa (v5): entra por último e arruma barra de cima, pedido, cestinha, painel do fogão e menu ====== */
+
+/* ---------- barra de cima: moedas, nível e um botão só (a Ana) */
+#hud{left:10px;right:10px;top:8px;height:38px;gap:7px}
+#h-nivel{gap:5px}
+#h-nivel i{width:26px;height:6px}
+#h-menu{position:relative;width:40px;height:40px;border-radius:50%;background:var(--branco);box-shadow:0 3px 0 rgba(90,45,63,.16),inset 0 0 0 2px var(--rosa);display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+#h-menu .foto{width:36px;height:36px;border-radius:50%;overflow:hidden;margin-bottom:2px;display:flex;align-items:flex-start;justify-content:center;background:#ffe6ee;font-size:24px;line-height:36px}
+#h-menu .foto img{width:44px;margin-top:1px}
+#h-menu .tres{position:absolute;right:-4px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--rosa);color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;font-style:normal;box-shadow:0 2px 0 var(--rosa2)}
+
+/* ---------- pedido: rosto com anel de paciência, prato em destaque e o pedido da Maggie ao lado */
+#pedidos{left:10px;right:10px;top:52px;height:46px;gap:6px}
+.tk{height:46px;border-radius:23px;overflow:visible}
+.tk.at{padding:0 7px 0 5px;gap:8px}
+.tk .av.anel2{position:relative;width:38px;height:38px;background:conic-gradient(var(--cf,#35c98a) calc(var(--f,1)*360deg),#f1e3ea 0);overflow:visible}
+.tk .av.anel2:before{content:"";position:absolute;left:3px;top:3px;right:3px;bottom:3px;border-radius:50%;background:#ffe6ee}
+.tk .av.anel2>*{position:relative}
+.tk .av.anel2 img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.tk .av .mag{width:28px;height:26px;animation:none}
+.tk .tt b{font-size:11px}
+.tk .tt i{font-size:14.5px}
+.tk .tt i .emo{font-size:14.5px}
+.tk .dv{flex:none;width:32px;height:32px;border-radius:50%;background:#ffe6ee;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.tk.at.agora .dv{background:rgba(255,255,255,.3)}
+.selo2{flex:none;height:24px;min-width:24px;padding:0 4px;border-radius:12px;background:#fff3c9;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
+.selo2 .emo{font-size:14px}
+.selo2 .pac{width:15px;height:16px}
+.tk.chega{animation:chega .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes chega{from{transform:translateY(-60px) scale(.9);opacity:0}}
+.tk.mini.mag{width:52px;border-radius:23px;justify-content:center;animation:chegaM .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes chegaM{from{transform:scale(0)}}
+.tk.mini.mag .pe{position:absolute;right:-4px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(90,45,63,.2);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;animation:pulsaB .8s ease-in-out infinite}
+.tk.mini.mag .pe .emo{font-size:15px}
+.tk.mini.mag .pe .pac{width:15px;height:16px}
+
+/* ---------- voltar e título das estações na mesma linha */
+.voltar{top:106px;height:34px;padding:0 14px;border-radius:17px;font-size:13.5px;display:flex;align-items:center;gap:4px}
+.tit{top:108px}
+.gl .tit{top:106px;height:34px;line-height:26px;right:10px}
+#toast{top:148px}
+
+/* ---------- cestinha: só o que tem dentro; os lugares vagos viram pontinhos */
+#cesta{left:10px;right:10px;bottom:8px;height:62px;border-radius:22px;padding:0 10px}
+#cesta .ctit{font-size:20px;opacity:.9}
+#cesta .slots{align-items:center;gap:6px}
+.slot{width:44px;height:48px;border-radius:14px}
+.slot.vazio{width:9px;height:9px;border-radius:50%;background:#f0dbe4;box-shadow:none;margin:0 3px}
+.c9 .slot:not(.vazio){width:30px;height:46px}
+#cesta.vz .slots:before{content:"cestinha vazia";font-size:12px;font-weight:700;opacity:.45;margin-right:4px}
+
+/* ---------- fogão: linha de cima e painel enxuto */
+.fgWrap{top:106px;bottom:236px}
+.fgTopo{height:56px}
+.fgTopo .voltar{flex:none}
+#fgChips{display:none;margin-left:auto;gap:6px;align-items:center}
+.gl .fgTopo{height:34px}
+.gl #fgChips{display:flex}
+.chipB{height:34px;padding:0 12px;border-radius:17px;font-size:12.5px;display:flex;align-items:center;gap:4px;background:var(--branco);box-shadow:0 3px 0 rgba(90,45,63,.16)}
+.chipB.lx{width:34px;padding:0;justify-content:center;font-size:15px}
+.pTopo .chipB{height:28px;font-size:11.5px}
+.painel{height:auto;min-height:0;bottom:78px;padding:17px 12px 11px;gap:9px;border-radius:22px}
+.painel[hidden]{display:none}
+.pSt{position:absolute;left:0;right:0;top:-13px;margin:0 auto;width:-webkit-max-content;width:max-content;max-width:310px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;color:#5a2d3f;font-weight:800;font-size:12.5px;line-height:1;padding:7px 14px;border-radius:14px;box-shadow:0 3px 0 rgba(90,45,63,.16)}
+.pSt.bom{color:#1f9e63}
+.pSt.frio{color:#2f7fd0}
+.pSt.ruim{color:#fff;background:#e0352b;animation:piscaB .4s ease-in-out infinite}
+.pSt.acao{color:#5a2d16;background:var(--ouro);animation:piscaB .5s ease-in-out infinite}
+.fogoSel{gap:0;background:#f6e8ee;border-radius:14px;padding:3px}
+.fogoSel button{height:34px;border-radius:11px;background:none;font-size:12px;display:flex;align-items:center;justify-content:center;gap:3px;color:#8a6475}
+.fogoSel button.on{background:var(--rosa);color:#fff;box-shadow:0 2px 0 var(--rosa2)}
+.fogoSel .ch{flex:none;fill:currentColor}
+.fogoSel .f1 .ch{width:9px;height:12px}
+.fogoSel .f2 .ch{width:11px;height:15px}
+.fogoSel .f3 .ch{width:14px;height:18px}
+.termo{height:20px;border-radius:10px;margin:3px 3px 2px;background:linear-gradient(90deg,#e3efff,#fff3cf 55%,#ffd9cb)}
+.termo:before,.termo:after{position:absolute;top:50%;transform:translateY(-50%);font-size:9px;font-weight:800;opacity:.38;line-height:1}
+.termo:before{content:"frio";left:7px}
+.termo:after{content:"quente";right:7px}
+.termo .zalvo{top:-2px;bottom:-2px;border-radius:9px;box-shadow:0 0 0 2.5px #35c98a;background:rgba(53,201,138,.3);display:flex;align-items:center;justify-content:center}
+.termo .zalvo em{font-style:normal;font-size:9.5px;font-weight:800;color:#0f6b46;line-height:1}
+.termo .ag{top:-6px;height:32px;width:7px;margin-left:-3.5px;border-radius:4px}
+.mexeG{height:auto;background:none;overflow:visible;margin:-2px 3px;display:flex;align-items:center;gap:6px}
+.mexeG .emo{font-size:13px;line-height:1}
+.mexeG i{flex:1;height:7px;border-radius:4px;background:#f1e3ea;overflow:hidden}
+.mexeG u{height:100%}
+.painel .acoes{gap:8px;margin-top:1px}
+.painel .bt{height:46px;border-radius:17px;font-size:15px}
+.bt.prog{position:relative;overflow:hidden;background:#cdf1e1;color:#0b5a3a;box-shadow:0 4px 0 #9fd9bf}
+.bt.prog:before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:#5fd9a4;transition:width .2s linear}
+.bt.prog span{position:relative}
+.bt.prog>i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.85)}
+.bt.prog[data-s="falta"]:before,.bt.prog[data-s="acao"]:before{background:#ffd97a}
+.bt.prog[data-s="pronta"]{background:var(--verde);color:#fff;box-shadow:0 4px 0 #24a06b}
+.bt.prog[data-s="pronta"]:before{background:var(--verde)}
+.painel .bt.sec{flex:.7}
+
+/* instrução da mão por cima da panela */
+.maoTx{bottom:6px;background:rgba(90,45,63,.88);font-size:12px;padding:7px 12px;border-radius:14px}
+.maoX{top:6px;left:2px;width:34px;height:34px;font-size:13px}
+.medida{top:6px;bottom:44px;width:20px;right:4px}
+
+/* ---------- geladeira e armário: sem o "0" em cima do que acabou */
+#gl-rot .qt3.zero{display:none}
+
+/* ---------- menu */
+#c-menu{gap:6px}
+.oi{position:relative;font-weight:800;font-size:17px;line-height:1.15;color:var(--rosa2)}
+.oi small{display:block;font-size:12.5px;font-weight:700;color:var(--txt);opacity:.75;margin-top:2px}
+.menuB{gap:10px}
+.menuB .btG{width:100%;max-width:280px;font-size:22px}
+.menuL{max-width:280px}
+.mbt{height:50px;border-radius:18px}
+.somM{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--branco);box-shadow:0 3px 0 rgba(90,45,63,.16);font-size:18px;line-height:1;z-index:2}
+.assin{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12.5px;opacity:.8}
+
+/* ---------- janela de pausa */
+.pausaTopo{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:10px}
+.pausaTopo .avG{width:58px;height:58px;align-items:flex-start;box-shadow:inset 0 0 0 2px var(--rosa)}
+.pausaTopo .avG img{width:70px;height:auto;margin-top:2px}
+.pausaTopo b{display:block;font-size:19px;line-height:1.1;color:var(--rosa2)}
+.pausaTopo span{display:block;font-size:12.5px;font-weight:700;line-height:1.25}
+.pausaG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pausaG .mbt{font-size:14px}
+.cx .bt.larga{width:100%;height:48px;font-size:16px;flex:none}
+.carimbo{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:12px;border:2px dashed var(--rosa);color:var(--rosa2);font-size:12px;font-weight:800;line-height:1;transform:rotate(-3deg)}
+.magCx .mag{width:96px;height:90px;margin:0 auto}
 
 </style>
 </head>
@@ -880,11 +1007,9 @@ body.noite #c-cozinha .s3-nuv{opacity:.25}
   <div id="cenas"></div>
   <div id="hud" hidden>
     <button id="h-moedas" class="pill"><svg class="moe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#ffc94d" stroke="#e39a00" stroke-width="2"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#fff3c4" stroke-width="1.6"/></svg> <b>0</b></button>
-    <div id="h-nivel" class="pill">⭐ <b>Nv 1</b><i><u></u></i></div>
-    <div id="h-tempo" class="pill" hidden>👥 <b>0</b></div>
+    <div id="h-nivel" class="pill">⭐ <b>1</b><i><u></u></i></div>
     <span class="esp"></span>
-    <button id="h-casa" class="pill redondo" aria-label="Menu">🏠</button>
-    <button id="h-som" class="pill redondo" aria-label="Som">🔊</button>
+    <button id="h-menu" aria-label="Menu"></button>
   </div>
   <div id="pedidos" hidden></div>
   <div id="cesta" hidden><span class="ctit">🧺</span><div class="slots"></div></div>
@@ -973,6 +1098,10 @@ const REC = [
      {ing:['manteiga'], z:'m', t:2.5, tipo:'esperar', rot:'derretendo a manteiga'},
      {ing:['pao','queijo'], z:'m', t:5, tipo:'esperar', rot:'dourando um lado', fim:'virar'},
      {ing:[], z:'b', t:4, tipo:'esperar', rot:'derretendo o queijo'}]}]},
+  {id:'petisco', n:'Biscoitinho da Maggie', e:'🦴', nv:2, valor:36, toques:[], d:'Assa devagar no brando e doura no médio.',
+   partes:[{u:'forma', cor:['#f3dfb8','#c9a063'], et:[
+     {ing:['banana','aveia','ovo'], z:'b', t:10, tipo:'esperar', rot:'assando devagar'},
+     {ing:[], z:'m', t:3, tipo:'esperar', rot:'dourando'}]}]},
 
   {id:'beijinho', n:'Beijinho de coco', e:'🥥', nv:3, valor:36, toques:['acucar'], d:'Irmão branquinho do brigadeiro.',
    partes:[{u:'panela', cor:['#fff8e3','#f1dba6'], et:[
@@ -1021,10 +1150,6 @@ const REC = [
      {ing:['oleo'], z:'f', t:3, tipo:'esperar', rot:'esquentando o óleo'},
      {ing:['farinha'], z:'f', t:5, tipo:'esperar', rot:'fritando', fim:'virar'},
      {ing:['acucar','canela'], z:'b', t:2.5, tipo:'esperar', rot:'passando no açúcar'}]}]},
-  {id:'petisco', n:'Biscoitinho da Maggie', e:'🦴', nv:5, valor:46, toques:[], d:'Assa devagar no brando e doura no médio.',
-   partes:[{u:'forma', cor:['#f3dfb8','#c9a063'], et:[
-     {ing:['banana','aveia','ovo'], z:'b', t:10, tipo:'esperar', rot:'assando devagar'},
-     {ing:[], z:'m', t:3, tipo:'esperar', rot:'dourando'}]}]},
 
   {id:'pudim', n:'Pudim', e:'🍮', nv:6, valor:90, toques:[], d:'Calda na boca e pudim no forno, ao mesmo tempo.',
    partes:[{nome:'Calda', u:'panela', cor:['#fff3d0','#b8641a'], et:[
@@ -1070,9 +1195,9 @@ const CLIENTES = [
 const REACOES = [
   ['Queimou… mas valeu a tentativa.', 'Hmm, vou querer outro dia.'],
   ['Deu pro gasto.', 'Já comi melhor.'],
-  ['Tá bom! Obrigado.', 'Gostoso!'],
-  ['Uma delícia! Volto amanhã.', 'Adorei!'],
-  ['PERFEITO! Melhor da cidade!', 'Cinco estrelas! 🤩', 'Vou contar pra todo mundo!'],
+  ['Tá bom! Obrigado, Ana.', 'Gostoso!'],
+  ['Uma delícia, Ana! Volto amanhã.', 'Adorei!'],
+  ['PERFEITO! A Ana é a melhor da cidade!', 'Cinco estrelas pra Ana! 🤩', 'Vou contar pra todo mundo da cozinha da Ana!'],
 ];
 
 // Cartinhas do Alef: aparecem no livro de receitas depois que a receita sai 5 estrelas.
@@ -1093,6 +1218,11 @@ const NOTAS = {
   crepe: 'Você é a calda de chocolate de todos os meus dias.',
   jantar: 'Em março esse jantar é de verdade: eu, você e nenhuma tela no meio. Feliz 9 meses, meu amor.',
 };
+
+// Nome de cada nível, petiscos que a Maggie pede e os lacinhos que ela ganha conforme é mimada
+const NIVEL_NOME = ['Ajudante', 'Cozinheira', 'Doceira', 'Confeiteira', 'Chef', 'Chef estrela'];
+const MAG_QUER = ['queijo', 'banana', 'pao', 'ovo', 'morango', 'batata', 'leite'];
+const LACOS = [{de: 0, n: 'laranja', c: '#ff9f1c', c2: '#f57c00'}, {de: 3, n: 'rosa', c: '#ff5c93', c2: '#e0457b'}, {de: 8, n: 'lilás', c: '#b89cff', c2: '#8a6be0'}, {de: 15, n: 'dourado', c: '#ffc94d', c2: '#e39a00'}];
 
 const FALAS = {
   maggie: ['Au! (cai um pedacinho?)', 'Au au!', '🐾 🐾 🐾', 'Au? (tem petisco?)', '*abana o rabo*'],
@@ -1965,6 +2095,10 @@ const Mundo3D = (function () {
     const tx = texTema(64, 64, (c) => { c.fillStyle = tema.branco; c.fillRect(0, 0, 64, 64); c.strokeStyle = 'rgba(90,45,63,.16)'; c.lineWidth = 3; c.strokeRect(0, 0, 64, 64); });
     tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(11, 3);
     plano(1.68, .45, new T.MeshStandardMaterial({map: tx, roughness: .35}), .005, 1.125, .006, G.c).receiveShadow = true;
+    // plaquinha com o nome da dona da cozinha, nos azulejos
+    const pa = grupo(G.c, .56, 1.2, .012); pa.rotation.z = .035;
+    redonda(.47, .16, .02, .03, mt.rosa2, 0, 0, 0, pa).castShadow = false;
+    plano(.43, .12, new T.MeshBasicMaterial({map: texTexto('Cozinha da Ana', '#fffdfb', '#e0457b', 384, 108, 50)}), 0, 0, .0115, pa);
     // livro de receitas aberto, num apoio
     const lv = grupo(G.c, .02, .9, .3); lv.rotation.x = -.5;
     redonda(.34, .24, .016, .01, mt.rosa2, 0, .13, -.012, lv);
@@ -2084,7 +2218,7 @@ const Mundo3D = (function () {
     const lc = grupo(cab, 0, .135, .03), lj = mat('#ff9f1c', {rug: .55});
     for (const s of [-1, 1]) { const c = malha(new T.ConeGeometry(.045, .09, 14), lj, s * .05, 0, 0, lc); c.rotation.z = s * Math.PI / 2; c.scale.z = .6; }
     esfera(.026, mat('#f57c00', {rug: .5}), 0, 0, 0, lc);
-    maggie = g; maggie.userData.cab = cab;
+    maggie = g; maggie.userData.cab = cab; maggie.userData.laco = [lj, lc.children[lc.children.length - 1].material];
   }
 
   function montaMundo(F) {
@@ -2448,7 +2582,8 @@ const Mundo3D = (function () {
     for (const p of armPortas) p.rotation.y = p.userData.s * anim.arm * 112 * RAD;
     fornoPorta.rotation.x = anim.forno * 88 * RAD; assadeira.position.z = anim.forno * .58;
     // vida: Maggie respira e balança a cabeça, nuvens passam
-    maggie.scale.y = 1 + Math.sin(tempo * 2.6) * .025; maggie.userData.cab.rotation.z = Math.sin(tempo * 1.7) * .09;
+    maggie.scale.y = 1 + Math.sin(tempo * 2.6) * .025; maggie.userData.cab.rotation.z = Math.sin(tempo * (API.magPede ? 7 : 1.7)) * (API.magPede ? .16 : .09);
+    maggie.position.y = API.magPede ? Math.abs(Math.sin(tempo * 6.5)) * .07 : 0;
     for (const nv of nuvens) { nv.position.x += nv.userData.v * dt; if (nv.position.x > .42) nv.position.x = -.6; }
     animaItens(dt);
     for (const f of noQuadro) { try { f(dt); } catch (e) { console.error(e); } }
@@ -2719,7 +2854,8 @@ const Mundo3D = (function () {
     botao: (i, nivel) => { if (botoes[i]) botoes[i].rotation.z = -limita(+nivel || 0, 0, 3) * 75 * RAD; },
     fornoLuz: nivel => { if (fornoBrilho) fornoBrilho.material.opacity = limita(+nivel || 0, 0, 3) * .3; },
     aoQuadro: fn => { if (typeof fn === 'function') noQuadro.push(fn); },
-    aoPegar: null, aoBoca: null, tres: null, fogao: null, gira,
+    aoPegar: null, aoBoca: null, tres: null, fogao: null, gira, magPede: false,
+    laco: (c1, c2) => { if (!maggie) return; const l = maggie.userData.laco; l[0].color.copy(cor(c1)); l[1].color.copy(cor(c2)); sujo = true; },
     estado: () => ({ry: cam.ry, alvoRy: alvo.ry, H, est, focado, dica: dicaOn, voando: !!voo, anim: {gel: anim.gel, arm: anim.arm, forno: anim.forno}}),
     onde: id => { const o = acha(id); return o && o.ret ? {x: o.ret.x, y: o.ret.y, w: o.ret.w, h: o.ret.h} : null; },
     LIMITES: {giroH: GIRO, topo: TOPO, base: BASE, chaveDica: CHAVE_DICA},
@@ -2741,7 +2877,7 @@ const MAGGIE = '<svg viewBox="0 0 64 60" class="mag"><ellipse cx="32" cy="50" rx
 
 // ---------- o que fica salvo no aparelho
 const CHAVE = 'cozinha-da-ana-v4';
-const PADRAO = () => ({moedas: 60, xp: 0, est: {lcond: 2, chocopo: 2, manteiga: 3, granulado: 1, milho: 2, oleo: 2, acucar: 3, ovo: 3, sal: 2}, best: {}, up: {}, tema: 'rosa', temas: ['rosa'], notas: [], mus: true, efx: true, vib: true, oi: false, tut: false});
+const PADRAO = () => ({moedas: 60, xp: 0, est: {lcond: 2, chocopo: 2, manteiga: 3, granulado: 1, milho: 2, oleo: 2, acucar: 3, ovo: 3, sal: 2, queijo: 1, banana: 2}, best: {}, up: {}, tema: 'rosa', temas: ['rosa'], notas: [], mus: true, efx: true, vib: true, oi: false, tut: false, mag: 0, magViu: false});
 let S = PADRAO();
 try { const j = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (j && typeof j === 'object' && j.est) S = Object.assign(PADRAO(), j); } catch (e) {}
 function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
@@ -2759,7 +2895,7 @@ function porcoes(rec) { const c = {}; crusDe(rec).forEach(x => { c[x] = (c[x] ||
 function faltaPra(rec) { const c = {}, out = []; crusDe(rec).forEach(x => { c[x] = (c[x] || 0) + 1; if (c[x] > estR(x)) out.push(x); }); return out; }
 
 // ---------- estado da partida
-const J = {cena: 'menu', modo: null, jobs: [], at: null, seq: 0, cesta: [], bocas: [], foco: -1, pausa: false, montando: false, add: null, serv: null, abaM: 'ing', mh: null, tDica: 0, tMag: rnd(20, 30), tBro: rnd(30, 45), tTab: 8, magMoeda: false, somMexe: 0, assin: ''};
+const J = {cena: 'menu', modo: null, jobs: [], at: null, seq: 0, cesta: [], bocas: [], foco: -1, pausa: false, montando: false, add: null, serv: null, abaM: 'ing', mh: null, tDica: 0, tMag: rnd(20, 30), tBro: rnd(30, 45), tTab: 8, magMoeda: false, somMexe: 0, assin: '', mag: null, tPede: rnd(35, 55)};
 function novaBoca(i) { return {i, forno: i === 4, tam: [.9, 1.15, 1.15, .9, 1][i], u: null, job: null, fogo: 0, temp: 6, itens: [], vis: [], parte: -1, est: 0, sp: 0, acao: null, pronto: false, burn: 0, gruda: 0, atraso: 0, esperaT: 0, passou: 0, cedo: 0, exag: 0, penVira: 0, errado: 0, mexe: 1, g: 0, avisoGruda: false, feito: false, qual: 0, el: null}; }
 const ptDe = b => (b && b.job && b.parte >= 0 ? b.job.rec.partes[b.parte] : null);
 const guiado = () => !S.tut; // só o primeiro pedido vem com o passo a passo na tela
@@ -2781,7 +2917,7 @@ function icone(id) {
   const i = ING[id]; return i.e ? `<span class="emo">${i.e}</span>` : pacote(i.k, i.c, i.t, i.f);
 }
 function mix(a, b, t) { const h = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16)), A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; }
-function avatar(cli) { if (!cli) return '<span class="emo">👩‍🍳</span>'; if (cli.foto && F[cli.foto]) return `<img src="${F[cli.foto]}" alt="">`; return `<span class="emo">${cli.e}</span>`; }
+function avatar(cli) { if (!cli) return '<span class="emo">👩‍🍳</span>'; if (cli.so) return MAGGIE; if (cli.foto && F[cli.foto]) return `<img src="${F[cli.foto]}" alt="">`; return `<span class="emo">${cli.e}</span>`; }
 
 // ---------- palco e escala
 const palco = $('#palco');
@@ -2864,7 +3000,7 @@ function escolheSala() {
   if (typeof Mundo3D === 'object' && typeof THREE !== 'undefined' && !QS.has('semgl')) { try { Mundo3D.inicia(palco, F); GL = !!Mundo3D.ok(); } catch (e) { GL = false; } }
   if (GL) { SALA = Mundo3D; palco.classList.add('gl'); Mundo3D.aoPegar = (id, ponto) => pegar(id, ponto); } else if (typeof Sala3D === 'object') SALA = Sala3D;
 }
-const faixaDe = c => (c === 'fogao' ? (J.foco >= 0 ? [130, H - 250] : [100, H - 246]) : c === 'cozinha' ? [100, H - 84] : [138, H - 86]);
+const faixaDe = c => (c === 'fogao' ? (J.foco >= 0 ? [146, H - 266] : [150, H - 150]) : c === 'cozinha' ? [104, H - 80] : [146, H - 82]);
 function camera3d() { if (GL && ESTACOES.includes(J.cena)) Mundo3D.estacao(J.cena === 'fogao' && J.foco >= 0 ? {boca: J.foco} : J.cena, faixaDe(J.cena)); }
 function montaCenas() {
   escolheSala();
@@ -2875,22 +3011,25 @@ function montaCenas() {
   $('#cenas').innerHTML = `
   <section id="c-menu" class="cena on">
     <div class="doces">${chuva}</div>
+    <button class="somM" data-acao="som" aria-label="Som"></button>
     <div class="logo"><small>COZINHA DA</small>ANA</div>
     <div class="chef"><i class="chapeu"></i>${F.ana ? `<img src="${F.ana}" alt="">` : '<span class="emo" style="font-size:100px">👩‍🍳</span>'}</div>
+    <div class="oi" id="oi"></div>
     <div class="menuB" id="menuB"></div>
   </section>
   <section id="c-cozinha" class="cena${SALA ? ' s3d' : ''}">${SALA ? SALA.html(F) : cozinhaPlana()}</section>
   ${interior('geladeira', 'Geladeira 🧊', 'geloInt')}${interior('armario', 'Armário 🚪', 'armInt')}
   <section id="c-fogao" class="cena">
     <div class="fgWrap">
-      <div class="fgTopo"><button class="voltar" data-ir="cozinha">⬅ Cozinha</button><div class="forno boca" data-b="4" data-fogo="0"><span class="rot">FORNO</span><div class="grade"><i class="anel"></i><div class="ticks"></div><i class="marc"></i><span class="ic emo">♨️</span><span class="selo emo"></span></div><div class="vidroF"><span class="mais">toque pra pôr a forma</span><div class="formaF"><div class="massa"></div></div></div></div></div>
+      <div class="fgTopo"><button class="voltar" data-ir="cozinha">⬅ Cozinha</button><div id="fgChips"></div><div class="forno boca" data-b="4" data-fogo="0"><span class="rot">FORNO</span><div class="grade"><i class="anel"></i><div class="ticks"></div><i class="marc"></i><span class="ic emo">♨️</span><span class="selo emo"></span></div><div class="vidroF"><span class="mais">toque pra pôr a forma</span><div class="formaF"><div class="massa"></div></div></div></div></div>
       <div class="tampo3d"><div class="tampo">${[0, 1, 2, 3].map(bocaHTML).join('')}</div><div class="frente"><i></i><i></i><i></i><i></i></div><div id="perto" hidden></div></div>
     </div>
     <div class="painel" id="painel"></div>
   </section>
-  <section id="c-livro" class="cena"><div class="topoL"><button class="voltar" data-acao="sairLivro">⬅ Voltar</button><h2>Livro de receitas 📖</h2></div><div class="lista" id="l-livro"></div></section>
+  <section id="c-livro" class="cena"><div class="topoL"><button class="voltar" data-acao="sairLivro">⬅ Voltar</button><h2>Receitas da Ana 📖</h2></div><div class="lista" id="l-livro"></div></section>
   <section id="c-mercado" class="cena"><div class="topoL"><button class="voltar" data-acao="sairMercado">⬅ Voltar</button><h2>Mercadinho 🛒</h2></div><div class="vend">${MAGGIE}<span id="vend-fala"></span></div><div class="abas"><button data-abam="ing">Ingredientes</button><button data-abam="up">Melhorias</button><button data-abam="tema">Decoração</button></div><div class="lista" id="l-mercado"></div></section>`;
   if (SALA) SALA.liga($('#c-cozinha'));
+  $('#h-menu').innerHTML = `<span class="foto">${F.ana ? `<img src="${F.ana}" alt="">` : '<span class="emo">👩‍🍳</span>'}</span><i class="tres">☰</i>`;
 }
 function aplicaTema() { document.body.className = document.body.className.replace(/\bt-\w+/g, '').trim(); document.body.classList.add('t-' + S.tema); }
 function horaDoDia() { const h = new Date().getHours(); document.body.classList.add(h < 6 || h >= 19 ? 'noite' : h >= 16 ? 'tarde' : 'dia'); }
@@ -2904,7 +3043,7 @@ function ir(c) {
   $$('.cena').forEach(e => e.classList.toggle('on', e.id === 'c-' + c));
   J.cena = c;
   const estacao = ESTACOES.includes(c);
-  $('#hud').hidden = c === 'menu'; $('#pedidos').hidden = !estacao; $('#cesta').hidden = !estacao;
+  $('#hud').hidden = c === 'menu'; $('#pedidos').hidden = !estacao;
   if (c === 'geladeira' || c === 'armario') { Som.fx.porta(); desenhaInterior(); }
   if (c === 'livro') { if (de !== 'livro') J.voltaLivro = de; desenhaLivro(); }
   if (c === 'mercado') { J.voltaMercado = de; $('#vend-fala').textContent = pick(['Au! (bem-vinda ao mercadinho da Maggie)', 'Au au! (leve dois, pague dois)', 'Au! (os petiscos são meus)']); desenhaMercado(); checaPix(); }
@@ -2918,9 +3057,7 @@ function atualiza() { desenhaHud(); desenhaCesta(); desenhaPedidos(true); }
 function desenhaHud() {
   $('#h-moedas b').textContent = S.moedas;
   const n = nivel(), a = NIVEIS[n - 1], b = NIVEIS[n];
-  $('#h-nivel').innerHTML = `⭐ <b>Nv ${n}</b><i><u style="width:${b ? clamp((S.xp - a) / (b - a), 0, 1) * 100 : 100}%"></u></i>`;
-  $('#h-tempo').hidden = true;
-  $('#h-som').textContent = S.mus || S.efx ? '🔊' : '🔇';
+  $('#h-nivel').innerHTML = `⭐ <b>${n}</b><i><u style="width:${b ? clamp((S.xp - a) / (b - a), 0, 1) * 100 : 100}%"></u></i>`;
 }
 
 // ---------- cestinha e armazenamento
@@ -2937,12 +3074,15 @@ function usaveis() { // itens da cestinha que entram agora (só aparece destacad
   return out;
 }
 function desenhaCesta() {
-  const usa = usaveis(); let h = '';
-  for (let i = 0; i < cap(); i++) { const id = J.cesta[i]; h += id ? `<button class="slot${usa.includes(id) ? ' usa' : ''}${J.add && J.add.id === id ? ' naMao' : ''}" data-slot="${i}" aria-label="${nomeDe(id)}">${icone(id)}</button>` : '<span class="slot vazio"></span>'; }
-  const sl = $('#cesta .slots'); sl.classList.toggle('c9', cap() > 6); sl.innerHTML = h;
+  const usa = usaveis(), n = J.cesta.length, C = $('#cesta'); let h = '';
+  J.cesta.forEach((id, i) => { h += `<button class="slot${usa.includes(id) ? ' usa' : ''}${J.add && J.add.id === id ? ' naMao' : ''}" data-slot="${i}" aria-label="${nomeDe(id)}">${icone(id)}</button>`; });
+  for (let i = n; i < cap(); i++) h += '<span class="slot vazio"></span>';
+  const sl = $('.slots', C); sl.classList.toggle('c9', n > 6); sl.innerHTML = h;
+  C.classList.toggle('vz', !n);
+  C.hidden = !ESTACOES.includes(J.cena) || (J.cena === 'cozinha' && !n); // na cozinha, só aparece se tiver algo dentro
 }
 function desenhaInterior() {
-  const j = J.at, quer = j && guiado() ? analisa(j).crus : [];
+  const j = J.at, quer = (j && guiado() ? analisa(j).crus : []).concat(J.mag ? [J.mag.id] : []);
   if (GL) { for (const [l, lugar] of [['g', 'geladeira'], ['a', 'armario']]) Mundo3D.prateleira(lugar, Object.keys(ING).filter(k => ING[k].l === l).map(id => ({id, q: est(id), quer: quer.includes(id) && est(id) > 0}))); return; }
   for (const [l, sel, n] of [['g', '#int-g', 4], ['a', '#int-a', 5]]) {
     const ids = Object.keys(ING).filter(k => ING[k].l === l); let h = '';
@@ -2986,7 +3126,7 @@ function estadoJob(j) { return j.pronto ? 'ok' : ''; }
 function dicaAtual() {
   const j = J.at, c = J.cena, q = s => $(s), volta = () => [q(`#c-${c} .voltar`)];
   if (!j) return {t: J.serv ? 'Esperando o próximo cliente… ☕' : 'Toque em Jogar no menu', alvo: []};
-  if (j.pronto) return {t: 'Pronto! Toque aqui pra montar o prato 🍽️', agora: true, alvo: []};
+  if (j.pronto) return {t: 'Pronto! Toque pra servir 🍽️', agora: true, alvo: []};
   const an = analisa(j);
   if (an.crus.length) {
     const sem = an.crus.filter(x => est(x) <= 0);
@@ -3005,10 +3145,10 @@ function dicaAtual() {
   for (let k = 0; k < r.partes.length; k++) {
     const pt = r.partes[k], st = j.partes[k];
     if (st.feito || st.boca >= 0) continue;
-    if (pt.u === 'forma') return {t: 'Toque no FORNO pra pôr a forma', alvo: [J.bocas[4].el]};
-    return {t: `Toque numa boca e escolha a ${UTE[pt.u].n.toUpperCase()}`, alvo: J.bocas.filter(b => !b.forno && !b.u).map(b => b.el)};
+    if (pt.u === 'forma') return {t: 'Toque no forno pra pôr a forma', alvo: [J.bocas[4].el]};
+    return {t: `Toque numa boca: ${UTE[pt.u].n.toLowerCase()}`, alvo: J.bocas.filter(b => !b.forno && !b.u).map(b => b.el)};
   }
-  if (J.add) return {t: {d: 'Segure o dedo na panela até a faixa verde', q: 'Toque 2 vezes na panela pra quebrar o ovo', s: 'Toque na panela pra soltar', p: 'Toque 3 vezes na panela pra soltar'}[J.add.m]};
+  if (J.add) return {t: {d: 'Segure o dedo na panela até o verde', q: 'Toque 2 vezes na panela', s: 'Toque na panela pra soltar', p: 'Toque 3 vezes na panela'}[J.add.m]};
   const vivas = j.partes.map((st, k) => ({st, pt: r.partes[k], b: J.bocas[st.boca]})).filter(o => !o.st.feito && o.b);
   for (const o of vivas) {
     const s = estadoBoca(o.b), e = etapaDe(o.b);
@@ -3025,13 +3165,21 @@ function dicaAtual() {
 }
 function desenhaPedidos(forca) {
   const el = $('#pedidos'); if (el.hidden) return;
-  const g = guiado(), d = g || !J.at || J.at.pronto ? dicaAtual() : {t: (J.at.pressa ? '🏃 com pressa · ' : '') + (J.at.toque ? `✨ quer com ${nomeDe(J.at.toque).toLowerCase()} · ` : '') + 'toque pra ver a receita', agora: false, alvo: []}, j = J.at;
+  const j = J.at, d = guiado() || !j || j.pronto ? dicaAtual() : null;
   let h;
   if (!j) h = `<div class="tk at vazio"><span class="av"><span class="emo">🔔</span></span><span class="tt"><b>Cozinha da Ana</b><i>${d.t}</i></span></div>`;
-  else h = `<button class="tk at${d.agora ? ' agora' : ''}" data-tk="${j.id}"><span class="av">${avatar(j.cli)}</span><span class="tt"><b>${j.cli ? j.cli.n + ' quer ' : ''}${j.rec.e} ${j.rec.n}</b><i>${d.t}</i></span><span class="dv">📋</span>${j.cli ? '<u class="pc"><s></s></u>' : ''}</button>`;
+  else {
+    const quem = j.cli ? j.cli.n + ' quer' : 'Pedido', prato = `${j.rec.e} ${j.rec.n}`;
+    const selos = (j.pressa ? '<span class="selo2 emo">🏃</span>' : '') + (j.toque ? `<span class="selo2">${icone(j.toque)}</span>` : '');
+    h = `<button class="tk at${d && d.agora ? ' agora' : ''}" data-tk="${j.id}"><span class="av anel2">${avatar(j.cli)}</span><span class="tt">${d ? `<b>${quem} ${prato}</b><i>${d.t}</i>` : `<b>${quem}</b><i>${prato}</i>`}</span>${d ? '' : selos}<span class="dv emo">📖</span></button>`;
+  }
+  if (J.mag) h += `<button class="tk mini mag" data-mag="1" aria-label="A Maggie quer ${nomeDe(J.mag.id)}"><span class="av anel2">${MAGGIE}</span><span class="pe">${icone(J.mag.id)}</span></button>`;
   if (forca || h !== J.assin) { J.assin = h; el.innerHTML = h; }
-  if (j && j.cli) { const s = $('.pc s', el); if (s) { const f = clamp(j.rest / j.pac, 0, 1); s.style.width = (f * 100) + '%'; s.style.background = f > .5 ? '#35c98a' : f > .25 ? '#ffc94d' : '#ff9f9f'; } }
-  const alvos = new Set((d.alvo || []).filter(Boolean));
+  if (j && j.novo) { j.novo = false; const t = $('.tk.at', el); if (t) t.classList.add('chega'); }
+  const anel = (sel, f) => { const a = $(sel, el); if (a) { a.style.setProperty('--f', clamp(f, 0, 1).toFixed(3)); a.style.setProperty('--cf', f > .5 ? '#35c98a' : f > .25 ? '#ffc94d' : '#ff6b6b'); } };
+  if (j && j.cli) anel('.at .anel2', j.rest / j.pac);
+  if (J.mag) anel('.mag .anel2', J.mag.rest / J.mag.T);
+  const alvos = new Set(((d && d.alvo) || []).filter(Boolean));
   $$('.alvo').forEach(e => { if (!alvos.has(e)) e.classList.remove('alvo'); });
   alvos.forEach(e => e.classList.add('alvo'));
 }
@@ -3053,6 +3201,7 @@ function abreReceita(id, job) {
   const mh = {fechar: fechaModal};
   if (job && job.cli) mh.pular = () => { fechaModal(); recusa(job); };
   modal(`<div class="grande emo" style="font-size:44px">${r.e}</div><h2>${r.n}</h2><p>${r.d}</p>
+    ${job && job.pressa ? '<p>🏃 Cliente com pressa: espera menos, mas a gorjeta é em dobro.</p>' : ''}
     <div class="etapas">${etapasHTML(r)}</div>
     ${r.toques.length ? `<p>Cobertura na hora de servir: ${r.toques.map(t => icone(t) + ' ' + nomeDe(t).toLowerCase()).join(' ou ')}${job && job.toque ? ' (o cliente faz questão)' : ' (opcional)'}</p>` : ''}
     ${S.notas.includes(r.id) ? `<div class="bilhete" style="margin-top:8px"><b>💌 Cartinha</b>${NOTAS[r.id]}<br>— Alef</div>` : ''}
@@ -3065,7 +3214,7 @@ function montagem(j) {
   const r = j.rec, ops = r.toques.filter(t => J.cesta.includes(t)), queimado = j.partes.some(p => p.qual <= 6);
   let usar = ops[0] || null;
   const mh = {servir: () => { fechaModal(); J.montando = false; servir(j, usar); }, refazer: () => { fechaModal(); J.montando = false; refaz(j); }};
-  const desenha = () => modal(`<h2>Hora de montar o prato!</h2><div class="grande emo">${queimado ? '🔥' : r.e}</div><p><b>${r.n}</b>${j.cli ? ' para ' + j.cli.n : ''}</p>
+  const desenha = () => modal(`<h2>Hora de montar o prato, Ana!</h2><div class="grande emo">${queimado ? '🔥' : r.e}</div><p><b>${r.n}</b>${j.cli ? ' para ' + j.cli.n : ''}</p>
     ${queimado ? '<p style="color:var(--rosa2)">Queimou… dá pra refazer se o cliente ainda esperar.</p>' : ''}
     ${j.toque ? `<p>O cliente faz questão: ${icone(j.toque)} ${nomeDe(j.toque).toLowerCase()} por cima.</p>` : ''}
     ${ops.length ? `<div class="chips">${ops.map(t => `<button class="chip ${usar === t ? 'ok' : ''}" data-m="t-${t}">${icone(t)} ${nomeDe(t)} por cima ${usar === t ? '✔ (+15%)' : '(não)'}</button>`).join('')}</div>` : (r.toques.length ? `<p style="opacity:.75">Com ${r.toques.map(nomeDe).join(' ou ').toLowerCase()} por cima valeria mais.</p>` : '')}
@@ -3091,10 +3240,53 @@ function estrelasHTML(st) {
 }
 
 // ---------- bichinhos e visitas da cozinha
+function lacoDe(n) { let l = LACOS[0]; for (const x of LACOS) if (n >= x.de) l = x; return l; }
+function vesteMaggie() { if (GL && Mundo3D.laco) { const l = lacoDe(S.mag || 0); Mundo3D.laco(l.c, l.c2); } }
 function tocaMaggie() {
-  const m = $('#maggie'), p = pos(m); Som.fx.au(); FX.emo(p.x, p.y - 20, '💗', 4, {s: 15});
+  const m = $('#maggie'), p = pos(m);
+  if (J.mag) return daPraMaggie(m);
+  Som.fx.au(); FX.emo(p.x, p.y - 20, '💗', 4, {s: 15});
   if (J.magMoeda) { J.magMoeda = false; const mo = $('.moeda', m); if (mo) mo.remove(); ganha(3, p); fala(m, 'Au! (achei isso pra você)'); }
+  else if (J.cesta.includes('chocolate') || J.cesta.includes('chocopo')) fala(m, 'Au? (chocolate não pode pra mim…)');
   else fala(m, pick(FALAS.maggie));
+}
+// A Maggie pede um petisco de vez em quando: quem dá ganha tempo com o cliente e umas moedas
+function magSinal(on) { if (GL) Mundo3D.magPede = !!on; }
+function magSome(triste) {
+  J.mag = null; magSinal(false);
+  if (triste && J.cena === 'cozinha') fala($('#maggie'), 'Au… (fez bico e deitou)');
+  desenhaPedidos(true); if (J.cena === 'geladeira' || J.cena === 'armario') desenhaInterior();
+}
+function magVida(dt) {
+  const m = J.mag;
+  if (m) { m.rest -= dt; if (m.rest <= 0) magSome(true); return; }
+  const j = J.at; if (!j || !S.tut || j.pronto || (j.cli && j.cli.so) || !$('#modal').hidden) return;
+  J.tPede -= dt; if (J.tPede > 0) return;
+  const usa = crusDe(j.rec).concat(j.rec.toques), ops = MAG_QUER.filter(x => !usa.includes(x) && (estR(x) > 0 || J.cesta.includes(x)));
+  if (!ops.length) { J.tPede = 20; return; }
+  J.tPede = rnd(65, 100);
+  const id = pick(ops); J.mag = {id, T: 50, rest: 50};
+  Som.fx.au(); magSinal(true); desenhaPedidos(true);
+  if (J.cena === 'cozinha') fala($('#maggie'), `Au! (quero ${nomeDe(id).toLowerCase()})`, 4000);
+  if (J.cena === 'geladeira' || J.cena === 'armario') desenhaInterior();
+  if (!S.magViu) {
+    S.magViu = true; salvar();
+    modal(`<div class="magCx">${MAGGIE}</div><h2>A Maggie tá pedindo petisco!</h2><p>Ela aparece lá em cima, do lado do pedido, com o que quer: agora é ${icone(id)} <b>${nomeDe(id).toLowerCase()}</b>.</p><p>Pegue ${ING[id].l === 'g' ? 'na geladeira' : 'no armário'} e toque nela. De barriga cheia, ela distrai o cliente e ele espera mais. 💗</p><p style="opacity:.7">Se não der tempo, tudo bem: ela só faz bico.</p><div class="acoes"><button class="bt" data-m="ok">Tá bom, Maggie</button></div>`, {ok: fechaModal});
+  }
+}
+function daPraMaggie(el) {
+  const m = J.mag; if (!m) return;
+  const i = J.cesta.indexOf(m.id);
+  if (i < 0) { Som.fx.au(); toast(`A Maggie quer ${icone(m.id)} ${nomeDe(m.id).toLowerCase()}: tem ${ING[m.id].l === 'g' ? 'na geladeira' : 'no armário'}`); return; }
+  voar($(`#cesta [data-slot="${i}"]`), el, m.id); J.cesta.splice(i, 1);
+  const antes = lacoDe(S.mag || 0); S.mag = (S.mag || 0) + 1; const depois = lacoDe(S.mag);
+  const p = pos(el), j = J.at;
+  Som.fx.au(); vib(20); FX.emo(p.x, p.y + 14, '💗', 8, {s: 17});
+  if (j && j.cli && !j.pronto) j.rest = Math.min(j.pac, j.rest + j.pac * .25);
+  ganha(ING[m.id].p + 3, {x: p.x, y: p.y + 60});
+  magSome(false); atualiza();
+  if (depois !== antes) { vesteMaggie(); setTimeout(() => { Som.fx.nivel(); toast(`🎀 A Maggie ganhou um lacinho ${depois.n}!`); }, 900); }
+  else toast('A Maggie amou! 💗 Ela distraiu o cliente: mais tempo pra você');
 }
 function vidaCozinha(dt) {
   const m = $('#maggie'); if (!m) return;
@@ -3126,6 +3318,7 @@ function statusBoca(b) {
 }
 
 // ---------- desenho: bocas pequenas, panela em close e painel
+const CHAMA = '<svg class="ch" viewBox="0 0 12 16"><path d="M6 0c.6 3 4.8 5 4.8 9.6A4.8 4.8 0 0 1 1.2 9.6C1.2 7.6 2.3 6.4 3 5c.5 1.4 1.2 2 1.8 2.2C4.4 4.6 5 2 6 0z"/></svg>';
 const ticksBar = n => { let h = ''; for (let k = 1; k < n; k++) h += `<i style="left:${(k / n * 100).toFixed(1)}%"></i>`; return h; };
 const ticksHTML = n => { let h = ''; for (let k = 1; k < n; k++) h += `<i style="transform:rotate(${(k / n * 360).toFixed(1)}deg)"></i>`; return h; };
 function classesDe(b) { const pt = ptDe(b); return (b.u ? ' tem k-' + b.u : '') + (pt && pt.disco ? ' t-disco' : '') + (pt && pt.et.some(e => e.fim === 'virar') ? ' t-virar' : '') + (pt && dentro(b, 0) ? ' cheia' : '') + (b.feito ? ' feito' : ''); }
@@ -3172,17 +3365,22 @@ function maoHTML(a) {
   const tx = {d: 'Segure o dedo na panela pra despejar até o verde', q: a.n ? 'Mais um toque pra abrir o ovo' : 'Toque na panela pra quebrar o ovo', s: 'Toque na panela pra soltar', p: `Toque pra soltar os pedaços (${a.n}/3)`}[a.m];
   return `<div class="mao m-${a.m}${a.n ? ' rachado' : ''}"><span class="maoIt">${icone(a.id)}</span><i class="jorro" style="--c:${ING[a.id].cv || '#fff'}"></i>${a.m === 'd' ? '<i class="medida"><s></s><u id="medU"></u></i>' : ''}<span class="maoTx">${tx}</span><button class="maoX" data-acao="soltaMao" aria-label="Devolver">✖</button></div>`;
 }
+function chipsPerto(b) { // atalhos da panela em close: as outras panelas, ver as bocas e tirar a panela
+  const outras = J.bocas.filter(x => x.u && x !== b);
+  return outras.map(x => `<button class="chipB" data-foca="${x.i}" data-s="${estadoBoca(x)}">${x.forno ? '♨️ Forno' : '🍳 ' + UTE[x.u].n}</button>`).join('') + '<button class="chipB" data-acao="geral">⤡ Bocas</button><button class="chipB lx" data-acao="lixo" aria-label="Tirar a panela">🗑️</button>';
+}
 function desenhaPerto() {
-  const P = $('#perto'), b = J.bocas[J.foco];
-  if (!b || !b.u) { P.hidden = true; P.innerHTML = ''; return; }
-  const pt = ptDe(b), outras = J.bocas.filter(x => x.u && x !== b);
+  const P = $('#perto'), b = J.bocas[J.foco], C = $('#fgChips');
+  if (!b || !b.u) { P.hidden = true; P.innerHTML = ''; C.innerHTML = ''; return; }
+  const pt = ptDe(b);
   P.hidden = false;
-  if (F3.on) { // em 3D a panela é do mundo: aqui ficam só os botões e a instrução da mão
+  if (F3.on) { // em 3D a panela é do mundo: aqui ficam só os atalhos (na linha de cima) e a instrução da mão
     const a = J.add && J.add.boca === b.i ? J.add : null;
-    P.innerHTML = `<div class="pTopo"><button class="chipB" data-acao="geral">⤡ Ver o fogão todo</button>${outras.map(x => `<button class="chipB" data-foca="${x.i}" data-s="${estadoBoca(x)}">${x.forno ? '♨️ Forno' : '🍳 ' + UTE[x.u].n}</button>`).join('')}</div>${a ? maoHTML(a).replace(/<span class="maoIt">.*?<\/span><i class="jorro"[^>]*><\/i>/, '') : ''}`;
+    C.innerHTML = chipsPerto(b);
+    P.innerHTML = a ? maoHTML(a).replace(/<span class="maoIt">.*?<\/span><i class="jorro"[^>]*><\/i>/, '') : '';
     return;
   }
-  P.innerHTML = `<div class="pTopo"><button class="chipB" data-acao="geral">⤡ Ver o fogão todo</button>${outras.map(x => `<button class="chipB" data-foca="${x.i}" data-s="${estadoBoca(x)}">${x.forno ? '♨️ Forno' : '🍳 ' + UTE[x.u].n}</button>`).join('')}</div>
+  P.innerHTML = `<div class="pTopo">${chipsPerto(b)}</div>
     <div class="bocaG${classesDe(b)}" id="pPan" data-fogo="${b.fogo}"><div class="grade"><i class="queim"></i><i class="chama"></i><div class="panela u-${b.u}"><i class="anel"></i><div class="ticks">${pt ? ticksHTML(pt.et.length) : ''}</div><div class="conteudo"><i class="giro"></i>${b.vis.join('')}<i class="bolha b1"></i><i class="bolha b2"></i><i class="bolha b3"></i><i class="disco"></i></div><i class="viraIc"></i><i class="marc"></i><span class="selo emo">${b.feito ? (b.qual >= 88 ? '🌟' : b.qual <= 6 ? '💀' : '✅') : ''}</span></div>${b.u === 'forma' ? '<i class="progF"><u></u></i>' : ''}</div>${J.add && J.add.boca === b.i ? maoHTML(J.add) : ''}</div>`;
   const pp = $('#pPan'), s = Math.max(120, Math.min(pp.clientHeight - 16, pp.clientWidth - 90, 250)), g = $('.grade', pp);
   g.style.width = g.style.height = s + 'px'; pp.style.setProperty('--tamPan', s + 'px');
@@ -3190,26 +3388,30 @@ function desenhaPerto() {
 }
 function desenhaPainel() {
   const P = $('#painel'), b = J.bocas[J.foco];
-  if (!J.at && !(b && b.u)) { P.innerHTML = '<div class="pVazio">Sem pedido agora. Quando chegar um cliente, ele aparece lá em cima.</div>'; return; }
-  if (!b || !b.u) { P.innerHTML = '<div class="pVazio">Toque numa boca (ou no forno) pra pôr a panela.<br>A receita abre tocando no pedido, lá em cima.</div>'; return; }
-  const pt = ptDe(b), e = etapaDe(b), nome = UTE[b.u].n.replace(' (forno)', '') + (pt && pt.nome ? ' · ' + pt.nome : '');
-  const z = e ? zonaDe(e) : [0, 0], vira = pt && !b.feito && e.fim === 'virar' && !b.pronto;
-  P.innerHTML = `<div class="pTit"><span>${nome}</span><span class="st" id="p-st"></span><button class="lx" data-acao="lixo" aria-label="Tirar a panela">🗑️</button></div>
-    <div class="fogoSel">${FOGO.map((n, i) => `<button data-fogo-set="${i}" class="${b.fogo === i ? 'on' : ''}">${i ? '🔥'.repeat(i) + ' ' : ''}${n}</button>`).join('')}</div>
-    <div class="termo" id="termo" style="--lo:${z[0]};--hi:${z[1]}"><i class="zz zb"><em>brando</em></i><i class="zz zm"><em>médio</em></i><i class="zz zf"><em>forte</em></i>${pt && !b.feito ? '<i class="zalvo"></i>' : ''}<i class="ag"></i></div>
-    ${pt ? `<div class="etbar" id="etbar"><u></u>${ticksBar(pt.et.length)}</div>` : ''}
-    ${pt && e.tipo === 'mexer' && !b.feito ? '<div class="mexeG" id="p-mexe"><u></u></div>' : ''}
-    <div class="acoes">${vira ? '<button class="bt sec" data-acao="virar">🔄 VIRAR</button>' : ''}<button class="bt verde" data-acao="tirar" ${b.feito || !pt ? 'disabled' : ''}>✅ TIRAR DO FOGO</button></div>`;
+  if (!b || !b.u) { // sem panela em foco: em 3D o painel some e o fogão ocupa a tela
+    P.hidden = F3.on; P.innerHTML = F3.on ? '' : `<div class="pVazio">${J.at ? 'Toque numa boca (ou no forno) pra pôr a panela.' : 'Sem pedido agora.'}</div>`; return;
+  }
+  P.hidden = false;
+  const pt = ptDe(b), e = etapaDe(b), z = e ? zonaDe(e) : [0, 0], vira = pt && !b.feito && e.fim === 'virar' && !b.pronto;
+  P.innerHTML = `<span class="pSt" id="p-st"></span>
+    <div class="fogoSel">${FOGO.map((n, i) => `<button data-fogo-set="${i}" class="f${i}${b.fogo === i ? ' on' : ''}">${i ? CHAMA : ''}<span>${n}</span></button>`).join('')}</div>
+    <div class="termo" id="termo" style="--lo:${z[0]};--hi:${z[1]}">${pt && !b.feito ? `<i class="zalvo"><em>${ZONAS[e.z].n}</em></i>` : ''}<i class="ag"></i></div>
+    ${pt && e.tipo === 'mexer' && !b.feito ? '<div class="mexeG" id="p-mexe"><span class="emo">🥄</span><i><u></u></i></div>' : ''}
+    <div class="acoes">${vira ? '<button class="bt sec" data-acao="virar">🔄 Virar</button>' : ''}<button class="bt prog" id="p-tirar" data-acao="tirar" ${b.feito || !pt ? 'disabled' : ''}>${pt ? ticksBar(pt.et.length) : ''}<span></span></button></div>`;
   painelVivo();
 }
 function painelVivo() {
   const b = J.bocas[J.foco], P = $('#painel'); if (!b || !b.u) return;
+  const pt = ptDe(b), s = estadoBoca(b);
   const t = $('#termo'); if (t) t.style.setProperty('--t', clamp(b.temp, 0, 100).toFixed(1));
-  const eb = $('#etbar'); if (eb) { eb.style.setProperty('--p', progDe(b).toFixed(3)); eb.dataset.s = estadoBoca(b); }
-  const st = $('#p-st'); if (st) { const [tx, cl] = statusBoca(b); if (st.textContent !== tx) st.textContent = tx; st.className = 'st ' + cl; }
+  const st = $('#p-st'); if (st) { const [tx, cl] = statusBoca(b), n = pt ? pt.et.length : 0, txt = (pt && !b.feito && !b.pronto && n > 1 ? `${Math.min(b.est + 1, n)}/${n} · ` : '') + tx; if (st.textContent !== txt) st.textContent = txt; st.className = 'pSt ' + cl; }
   const mg = $('#p-mexe'); if (mg) { mg.style.setProperty('--m', b.mexe.toFixed(3)); mg.classList.toggle('baixo', b.mexe < .28); }
-  const s = estadoBoca(b), bt = $('[data-acao="tirar"]', P), bv = $('[data-acao="virar"]', P);
-  if (bt) bt.classList.toggle('pisca', s === 'pronta');
+  const bt = $('#p-tirar'), bv = $('[data-acao="virar"]', P);
+  if (bt) {
+    bt.style.setProperty('--p', progDe(b).toFixed(3)); bt.dataset.s = s; bt.classList.toggle('pisca', s === 'pronta');
+    const rot = b.feito ? (b.qual <= 6 ? 'Queimou 😭' : 'Pronto ✅') : !pt ? 'Não é desse pedido' : s === 'pronta' ? 'TIRAR AGORA ✅' : 'Tirar do fogo', sp = bt.lastElementChild;
+    if (sp.textContent !== rot) sp.textContent = rot;
+  }
   if (bv) bv.classList.toggle('pisca', s === 'acao');
 }
 
@@ -3237,7 +3439,7 @@ function porUtensilio(i, u) {
   if (u === 'forma' && k < 0) { toast('Esse pedido não vai ao forno'); Som.fx.erro(); return; }
   b.u = u; b.parte = k; b.job = k >= 0 ? j : null; if (k >= 0) j.partes[k].boca = i;
   Som.fx.plop();
-  if (k < 0) toast(`Esse pedido não usa ${UTE[u].n.toLowerCase()}. Toque no 🗑️ pra tirar.`);
+  if (k < 0) toast(`Esse pedido não usa ${UTE[u].n.toLowerCase()}. Toque no 🗑️ lá em cima pra tirar.`);
   focar(i);
 }
 function lixo() {
@@ -3521,15 +3723,20 @@ const preco = id => ING[id].p;
 
 function limpaCozinha(devolve) {
   if (devolve) J.cesta.forEach(id => { if (ING[id]) S.est[id] = estR(id) + 1; });
-  J.jobs = []; J.at = null; J.bocas = [0, 1, 2, 3, 4].map(novaBoca); J.foco = -1; J.cesta = []; J.montando = false; J.add = null;
+  J.jobs = []; J.at = null; J.bocas = [0, 1, 2, 3, 4].map(novaBoca); J.foco = -1; J.cesta = []; J.montando = false; J.add = null; J.mag = null;
   Som.chiado(0); desenhaBocas(); desenhaPainel();
 }
 
 // ---------- menu
+const nomeNivel = () => NIVEL_NOME[Math.min(nivel(), NIVEL_NOME.length) - 1];
+function saudacao() { const h = new Date().getHours(); return h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
 function desenhaMenu() {
+  const somOn = S.mus || S.efx;
+  $('#oi').innerHTML = `${saudacao()}, Ana! 💗<small>${pick(['A Maggie já tá com fome.', 'O fogão tá te esperando.', 'Hoje tem doce?', 'A cozinha é toda sua.'])}</small>`;
+  $('.somM').textContent = somOn ? '🔊' : '🔇';
   $('#menuB').innerHTML = `<button class="btG" data-acao="jogar">▶ Jogar</button>
-    <div class="menuL"><button class="mbt" data-acao="receitas"><span class="emo">📖</span>Receitas</button><button class="mbt" data-acao="som"><span class="emo">${S.mus || S.efx ? '🔊' : '🔇'}</span>Som</button></div>
-    <div class="assin">Nível ${nivel()} · ${MO} ${S.moedas}</div><button class="linkz" data-acao="zerar">recomeçar do zero</button>`;
+    <div class="menuL"><button class="mbt" data-acao="receitas"><span class="emo">📖</span>Receitas</button><button class="mbt" data-acao="mercado"><span class="emo">🛒</span>Mercadinho</button></div>
+    <div class="assin">${nomeNivel()} · nível ${nivel()} · ${MO} ${S.moedas}${S.mag ? ' · 🐶💗 ' + S.mag : ''}</div><button class="linkz" data-acao="zerar">recomeçar do zero</button>`;
 }
 function jogar() {
   Som.iniciar(S.mus, S.efx); Som.fx.perfeito();
@@ -3537,10 +3744,19 @@ function jogar() {
   ir('cozinha');
   if (!S.oi) {
     S.oi = true; salvar();
-    modal(`<div class="grande emo">👩‍🍳</div><h2>Bem-vinda à sua cozinha!</h2>
-      <ul class="passos"><li>Arraste o dedo para os lados para olhar a cozinha.</li><li>O cliente pede lá em cima. Toque no pedido para ler a receita.</li><li>No fogão é com você: ingrediente na ordem certa, fogo na faixa do termômetro e tirar no ponto.</li><li>O primeiro pedido vem com ajuda. Depois, é de cabeça.</li></ul>
+    modal(`<div class="grande emo">👩‍🍳</div><h2>Bem-vinda à sua cozinha, Ana!</h2>
+      <ul class="passos"><li>Arraste o dedo para os lados para olhar em volta.</li><li>O pedido fica lá em cima. Toque nele para ler a receita.</li><li>No fogão: ingrediente na ordem, ponteiro no verde e tirar no ponto.</li></ul>
+      <p style="opacity:.75">O primeiro pedido vem com ajuda. Depois é de cabeça.</p>
       <div class="acoes"><button class="bt verde" data-m="ok">Bora!</button></div>`, {ok: fechaModal});
   }
+}
+function abrePausa() { // o botão com a foto da Ana: tudo que não é cozinhar fica aqui
+  const som = () => (S.mus || S.efx ? '🔊 Som ligado' : '🔇 Som desligado'), l = lacoDe(S.mag || 0);
+  const mh = {cont: fechaModal, livro: () => { fechaModal(); ir('livro'); }, merc: () => { fechaModal(); ir('mercado'); }, sair: () => { fechaModal(); ir('menu'); },
+    som: el => { const on = !(S.mus || S.efx); S.mus = S.efx = on; salvar(); Som.cfg(on, on); el.textContent = som(); }};
+  modal(`<div class="pausaTopo"><span class="avG">${F.ana ? `<img src="${F.ana}" alt="">` : '<span class="emo">👩‍🍳</span>'}</span><span><b>Ana</b><span>${nomeNivel()} · nível ${nivel()} · ${MO} ${S.moedas}</span><span>🐶 Maggie: ${S.mag || 0} petisco${S.mag === 1 ? '' : 's'} · lacinho ${l.n}</span></span></div>
+    <button class="bt verde larga" data-m="cont">▶ Continuar</button>
+    <div class="pausaG"><button class="mbt" data-m="livro">📖 Receitas</button><button class="mbt" data-m="merc">🛒 Mercadinho</button><button class="mbt" data-m="som">${som()}</button><button class="mbt" data-m="sair">🏠 Início</button></div>`, mh);
 }
 function zerar() {
   modal('<h2>Recomeçar do zero?</h2><p>Moedas, nível e receitas liberadas voltam pro começo.</p><div class="acoes"><button class="bt sec" data-m="nao">Não</button><button class="bt" data-m="sim">Recomeçar</button></div>', {nao: fechaModal, sim: () => { try { localStorage.removeItem(CHAVE); } catch (e) {} location.reload(); }});
@@ -3555,18 +3771,20 @@ function novoCliente() {
   if (guiado()) r = recDe('brigadeiro');
   if (QS.get('pedido') && recDe(QS.get('pedido'))) r = recDe(QS.get('pedido')); // só para teste
   let cli;
-  if (!guiado() && ops.some(o => o.id === 'petisco') && J.ultimo !== 'petisco' && Math.random() < .14) { r = recDe('petisco'); cli = CLIENTES.find(c => c.so); }
+  if (!guiado() && !QS.get('pedido') && ops.some(o => o.id === 'petisco') && J.ultimo !== 'petisco' && Math.random() < .16) { r = recDe('petisco'); cli = CLIENTES.find(c => c.so); }
   else cli = pick(CLIENTES.filter(c => !c.so && c.n !== J.ultimoCli && (!c.vip || Math.random() < .5)));
-  const j = novoJob(r, cli);
+  const j = novoJob(r, cli); j.novo = true;
   if (!guiado()) { j.pressa = nv >= 2 && Math.random() < .22; j.toque = r.toques.length && Math.random() < .4 ? r.toques[0] : null; }
   let pac = 42 + r.partes.reduce((s, pt) => s + pt.et.reduce((a, e) => a + e.t, 0) * 2.1 + pt.ing.length * 7, 0);
   pac *= (1 - .04 * (nv - 1)) * (j.pressa ? .62 : 1) * (guiado() ? 3 : 1);
   j.pac = j.rest = pac; J.ultimo = r.id; J.ultimoCli = cli.n;
-  Som.fx.sino(); toast(`${cli.n} quer: ${r.e} ${r.n}${j.pressa ? ' · com pressa 🏃' : ''}`);
+  Som.fx.sino(); if (cli.so) Som.fx.au();
+  if (J.mag && cli.so) magSome(false);
   ativa(j); checaPix();
 }
 function servico(dt) {
   const sv = J.serv; if (!sv) return;
+  magVida(dt);
   if (!J.jobs.length) { sv.tProx -= dt; if (sv.tProx <= 0) { sv.tProx = 1.6; novoCliente(); } return; }
   for (const j of J.jobs.slice()) { j.rest -= dt; if (j.rest <= 0 && !j.pronto && !J.montando) foiEmbora(j); }
 }
@@ -3587,9 +3805,10 @@ function pagar(j, st, toque, linhas, pior) {
   modal(`<div class="fala"><span class="avG">${avatar(cli)}</span><span><b>${cli.n}:</b><br>${frase}</span></div>${estrelasHTML(st)}
     <p>${pior}${extra}</p>
     <div class="ganho">+ ${MO} ${base + gorj}</div>${gorj ? `<p style="opacity:.8">já com ${gorj} de gorjeta pela rapidez</p>` : ''}
+    ${st >= 4 ? '<span class="carimbo">feito pela Ana 💗</span>' : ''}
     <div class="acoes"><button class="bt verde" data-m="ok">Próximo cliente ▶</button></div>`, {ok: () => {
     fechaModal(); tiraJob(j); if (J.serv) J.serv.tProx = 1.6;
-    if (primeiro) toast('Agora é de cabeça: toque no pedido pra ler a receita 📋');
+    if (primeiro) toast('Agora é de cabeça, Ana: toque no pedido pra ler a receita 📖');
     else if (nvDepois > nvAntes) { Som.fx.nivel(); toast(`⭐ Nível ${nvDepois}! Receitas novas: ${REC.filter(x => x.nv === nvDepois).map(x => x.n).join(', ')}`); }
     else if (notaNova) { Som.fx.bilhete(); toast('💌 Tem uma cartinha nova nessa receita, no livro'); }
   }});
@@ -3671,6 +3890,7 @@ function acao(a) {
   Som.iniciar(S.mus, S.efx); Som.fx.clique();
   if (a === 'jogar') return jogar();
   if (a === 'receitas') return ir('livro');
+  if (a === 'mercado') return ir('mercado');
   if (a === 'som') { const on = !(S.mus || S.efx); S.mus = S.efx = on; salvar(); Som.cfg(on, on); desenhaMenu(); return; }
   if (a === 'zerar') return zerar();
   if (a === 'sairLivro') return ir(J.voltaLivro && J.voltaLivro !== 'livro' ? J.voltaLivro : 'menu');
@@ -3681,8 +3901,8 @@ function ligaEventos() {
     const t = e.target; let el;
     if ((el = t.closest('[data-m]'))) { const f = J.mh && J.mh[el.dataset.m]; if (f) { Som.fx.clique(); f(el); } return; }
     if (!$('#modal').hidden) return;
-    if ((el = t.closest('#h-som'))) { const on = !(S.mus || S.efx); S.mus = S.efx = on; salvar(); Som.cfg(on, on); desenhaHud(); return; }
-    if ((el = t.closest('#h-casa'))) { Som.fx.clique(); return ir('menu'); }
+    if ((el = t.closest('#h-menu'))) { Som.fx.clique(); return abrePausa(); }
+    if ((el = t.closest('[data-mag]'))) return daPraMaggie(el);
     if ((el = t.closest('#h-moedas'))) { if (J.cena !== 'mercado') { Som.fx.clique(); ir('mercado'); } return; }
     if ((el = t.closest('[data-tk]'))) return tocaPedido(+el.dataset.tk);
     if ((el = t.closest('#maggie'))) return tocaMaggie();
@@ -3722,9 +3942,9 @@ function ligaEventos() {
 // ---------- início
 montaCenas(); aplicaTema(); horaDoDia(); F3.inicia();
 J.bocas = [0, 1, 2, 3, 4].map(novaBoca);
-ajusta(); desenhaBocas(); desenhaPainel(); desenhaInterior(); desenhaHud(); desenhaMenu(); ligaEventos();
+ajusta(); desenhaBocas(); desenhaPainel(); desenhaInterior(); desenhaHud(); desenhaMenu(); ligaEventos(); vesteMaggie();
 requestAnimationFrame(quadro);
-window.__cozinha = {J, REC, ING, ZONAS, get S() { return S; }, ir, tick, salvar, analisa, crusDe, estadoBoca, etapaDe, zonaDe, ptDe};
+window.__cozinha = {J, REC, ING, magVida, daPraMaggie, ZONAS, get S() { return S; }, ir, tick, salvar, analisa, crusDe, estadoBoca, etapaDe, zonaDe, ptDe};
 
 </script>
 </body>
