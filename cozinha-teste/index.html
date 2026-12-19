@@ -831,6 +831,10 @@ body.noite #c-cozinha .s3-nuv{opacity:.25}
 #gl-rot .nm3.arm{font-size:8.5px;padding:2px 5px}
 #gl-rot .qt3.arm{min-width:15px;height:15px;font-size:9.5px;line-height:15px;padding:0 3px}
 #c-cozinha.m3d{background:none;touch-action:none}
+#gl,#gl-rot,#c-cozinha.m3d .s3d-toque,#c-cozinha.m3d .s3d-toque>.obj,#c-cozinha.m3d .s3-seta{touch-action:none}
+/* setas com 48 px e área de toque de 64 px */
+#c-cozinha.m3d .s3-seta{width:48px;height:48px;line-height:48px;top:calc(50% - 16px);font-size:20px}
+#c-cozinha.m3d .s3-seta:after{content:"";position:absolute;left:-8px;top:-8px;right:-8px;bottom:-8px;border-radius:50%}
 #c-cozinha.m3d.m3d-longe .s3d-toque,#c-cozinha.m3d.m3d-longe .s3-seta,#c-cozinha.m3d.m3d-longe .s3-dica{visibility:hidden;pointer-events:none}
 #c-cozinha.m3d.m3d-longe .s3d-toque>.obj{visibility:hidden;pointer-events:none}
 
@@ -1030,10 +1034,79 @@ body.noite #c-cozinha .s3-nuv{opacity:.25}
 .mg2d.suja .mag{-webkit-filter:sepia(.55) brightness(.9);filter:sepia(.55) brightness(.9)}
 .gl .mg2d:after{content:none}
 
+/* ====== v7: toque firme, atalhos entre estações e acabamento ====== */
+#palco,#c-fogao,.fgWrap,.fgTopo,.tampo3d,#perto,#gl,#gl-rot,#c-maggie,#c-geladeira,#c-armario{touch-action:none}
+button{-webkit-user-select:none;user-select:none}
+
+/* resposta na hora: todo botão afunda ao toque */
+.bt,.pill,#h-menu,.tk,.chipB,.mbt,.btG,.nv,.slot,.mini-bt,.voltar,.fogoSel button,.cartao,.utz button,.maoX,.chip{transition:transform .08s ease-out,filter .08s ease-out}
+.pill:active,#h-menu:active,.tk:active,.chipB:active,.mbt:active,.nv:active,.slot:active,.mini-bt:active,.voltar:active,.fogoSel button:active,.utz button:active,.maoX:active,.chip:active,button.cartao:active{transform:scale(.93);filter:brightness(.96)}
+.btG:active{transform:scale(.96);animation:none}
+
+/* atalhos: Cozinha, Geladeira, Armário, Fogão sempre no mesmo lugar */
+.nav{position:absolute;left:10px;top:104px;z-index:3;height:48px;padding:3px;border-radius:24px;background:var(--branco);box-shadow:0 3px 0 rgba(90,45,63,.16);display:flex;gap:2px}
+.nv{width:52px;height:42px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:8.5px;font-weight:800;line-height:1;color:#8a6475}
+.nv .emo{font-size:17px;line-height:1}
+.nv.on{background:var(--rosa);color:#fff;box-shadow:0 2px 0 var(--rosa2)}
+.nv.alvo{background:var(--ouro);color:var(--choco);animation:piscaB .6s ease-in-out infinite}
+.fgTopo{gap:6px;height:56px}
+.fgTopo .nav{position:static;flex:none}
+.gl .fgTopo{height:48px}
+#fgChips{margin-left:auto}
+.chipB{height:38px;border-radius:19px;font-size:13px;padding:0 13px}
+.chipB.lx,.chipB.so{width:38px;padding:0;justify-content:center;font-size:16px}
+#c-geladeira .tit,#c-armario .tit{display:none}
+#c-maggie .voltar{top:104px;height:40px;font-size:14px;padding:0 16px;border-radius:20px}
+.gl #c-maggie .tit{top:104px;height:40px;line-height:32px}
+#toast{top:160px}
+
+/* controles do fogão um pouco maiores */
+.fogoSel button{height:40px;font-size:12.5px;border-radius:13px}
+.fogoSel{border-radius:16px}
+.painel .bt{height:50px;font-size:15.5px}
+.painel{padding:18px 12px 12px}
+.termo{height:22px;border-radius:11px}
+.termo .ag{height:34px;width:8px;margin-left:-4px}
+.medida{width:24px;right:2px;border-radius:12px}
+.medida s{bottom:51.9%;height:37%}
+.maoX{width:38px;height:38px}
+.slot{width:46px;height:50px}
+
+/* cartão da Maggie e pedido: afundam também */
+.tk.mini.mag:active{transform:scale(.9)}
+.mgB:active .anel3{transform:scale(.9)}
+
+/* janelas e avisos mais macios */
+#modal{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:rgba(90,45,63,.42)}
+.cx{box-shadow:0 10px 0 rgba(90,45,63,.2),0 24px 40px rgba(90,45,63,.25)}
+#toast div{box-shadow:0 4px 12px rgba(90,45,63,.25);padding:9px 14px;font-size:13.5px}
+.cena{transition:opacity .18s,transform .22s,visibility 0s .22s;transform:scale(1.04)}
+.cena.on{transition:opacity .18s,transform .22s}
+
+.fgWrap{top:104px}
+
+/* tela de espera enquanto o 3D carrega */
+#carrega{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99;background:radial-gradient(circle at 50% 35%,#fff3f8,#ffd0e0 70%,#ffc2d6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:var(--fonte);transition:opacity .4s}
+#carrega.some{opacity:0;pointer-events:none}
+.cgLogo{font-weight:800;font-size:54px;line-height:.92;color:#fff;text-align:center;text-shadow:0 3px 0 var(--rosa),0 6px 0 var(--rosa2),0 10px 14px rgba(224,69,123,.35)}
+.cgLogo small{display:block;font-size:19px;color:var(--rosa2);text-shadow:none;letter-spacing:3px;margin-bottom:6px}
+.cgPan{display:flex;gap:9px}
+.cgPan i{width:13px;height:13px;border-radius:50%;background:var(--rosa);animation:cgP .9s ease-in-out infinite}
+.cgPan i:nth-child(2){animation-delay:.15s}
+.cgPan i:nth-child(3){animation-delay:.3s}
+@keyframes cgP{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-10px);opacity:1}}
+.cgTx{font-weight:700;font-size:14px;color:var(--txt);opacity:.7}
+
+/* ponteiro do termômetro fino, com cabeça: não tampa o nome da faixa */
+.termo{margin-top:9px}
+.termo .ag{top:-4px;height:30px;width:4px;margin-left:-2px;border-radius:2px;box-shadow:0 0 0 1.5px #fff}
+.termo .ag:before{content:"";position:absolute;left:-5px;top:-9px;width:14px;height:14px;border-radius:50%;background:#5a2d16;box-shadow:0 0 0 2px #fff}
+
 </style>
 </head>
 <body>
 <div id="fundo"></div>
+<div id="carrega"><div class="cgLogo"><small>COZINHA DA</small>ANA</div><div class="cgPan"><i></i><i></i><i></i></div><div class="cgTx">esquentando o fogão…</div></div>
 <div id="palco">
   <div id="cenas"></div>
   <div id="hud" hidden>
@@ -1952,6 +2025,7 @@ const Mundo3D = (function () {
   let bandeiras = [], gelPorta = null, armPortas = [], fornoPorta = null, assadeira = null, fornoBrilho = null, botoes = [], maggie = null, nuvens = [], ceu = null, sol = null, luzSol = null, luzCeu = null, luzJanela = null;
   const anim = {gel: 0, arm: 0, forno: 0}, animAlvo = {gel: 0, arm: 0, forno: 0};
   let est = 'cozinha', faixaAt = null, voo = null, pose = null, tempo = 0;
+  let QUAL = 1, sombraN = 4, nQuadro = 0, magMexe = false, tRelogio = -9, flamulas = [], planta = null, ponteiros = null;   // qualidade, sombra a refazer, vida
   const cam = {ry: 0}, alvo = {ry: 0};
   const prat = {geladeira: {itens: [], linhas: 2}, armario: {itens: [], linhas: 4}};
   const API = {};
@@ -2026,19 +2100,38 @@ const Mundo3D = (function () {
   function plano(w, h, m, x, y, z, pai) { const o = new T.Mesh(new T.PlaneGeometry(w, h), m); o.position.set(x, y, z); if (pai) pai.add(o); return o; }
 
   // ---------- montagem do mundo
+  // A sombra só é refeita quando algo que projeta sombra muda (portas, Maggie, o que o fogão põe em cima): n = quantos quadros refazer.
+  function pedeSombra(n) { sombraN = Math.max(sombraN, n || 2); }
+  // Ambiente de reflexo feito em código (degradê num canvas -> PMREM, do núcleo do three): brilho de verdade em metal, vidro e azulejo.
+  const ambientes = {};
+  function poeAmbiente() {
+    if (!renderer || !T.PMREMGenerator) return;
+    if (!ambientes[hora]) {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+      const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128), cs = hora === 'noite' ? ['#2e2d52', '#474370', '#2c2a4a'] : hora === 'tarde' ? ['#b9a495', '#d6b7a5', '#b09689'] : ['#b2b2ba', '#d8c6cc', '#bba7af'];
+      gr.addColorStop(0, cs[0]); gr.addColorStop(.52, cs[1]); gr.addColorStop(1, cs[2]); g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
+      for (const x of [238, -18]) {                                  // a "janela": mancha clara do lado de onde vem a luz
+        const jr = g.createRadialGradient(x, 26, 2, x, 26, 38); jr.addColorStop(0, hora === 'noite' ? 'rgba(205,214,255,.85)' : 'rgba(255,255,255,1)'); jr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = jr; g.fillRect(x - 40, 0, 80, 70);
+      }
+      const tx = new T.CanvasTexture(c); tx.mapping = T.EquirectangularReflectionMapping; tx.encoding = T.sRGBEncoding;
+      const pm = new T.PMREMGenerator(renderer); ambientes[hora] = pm.fromEquirectangular(tx).texture; pm.dispose(); tx.dispose();
+    }
+    cena.environment = ambientes[hora];
+  }
   function montaLuz() {
-    luzCeu = new T.HemisphereLight(0xffffff, 0xffe3ec, .74); cena.add(luzCeu);
-    luzSol = new T.DirectionalLight(0xfff1dd, .4);
+    luzCeu = new T.HemisphereLight(0xffffff, 0xffe3ec, .25); cena.add(luzCeu);
+    luzSol = new T.DirectionalLight(0xffe8cc, .5);
     luzSol.position.set(-2.6, 4.6, 1.2); luzSol.target.position.set(0, 0, -2.2);
-    luzSol.castShadow = true; luzSol.shadow.mapSize.set(1024, 1024); luzSol.shadow.bias = -.0006; luzSol.shadow.normalBias = .02; luzSol.shadow.radius = 5;
-    const sc = luzSol.shadow.camera; sc.left = -4.2; sc.right = 4.2; sc.top = 4.2; sc.bottom = -3.2; sc.near = .5; sc.far = 12;
+    luzSol.castShadow = true; luzSol.shadow.mapSize.set(1024, 1024); luzSol.shadow.bias = -.0005; luzSol.shadow.normalBias = .025; luzSol.shadow.radius = 5;
+    const sc = luzSol.shadow.camera; sc.left = -3.9; sc.right = 3.9; sc.top = 4; sc.bottom = -3; sc.near = .5; sc.far = 11;
     cena.add(luzSol); cena.add(luzSol.target);
   }
   function montaSala() {
     // piso quadriculado
     const txPiso = texTema(64, 64, (g) => { g.fillStyle = tema.piso1; g.fillRect(0, 0, 64, 64); g.fillStyle = tema.piso2; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32); });
     txPiso.wrapS = txPiso.wrapT = T.RepeatWrapping; txPiso.repeat.set(9, 9); txPiso.magFilter = T.NearestFilter;
-    const piso = new T.Mesh(new T.PlaneGeometry(10.8, 10.8), new T.MeshStandardMaterial({map: txPiso, roughness: .55}));
+    const piso = new T.Mesh(new T.PlaneGeometry(10.8, 10.8), new T.MeshStandardMaterial({map: txPiso, roughness: .4}));
     piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0, -1); piso.receiveShadow = true; cena.add(piso);
     // papel de parede de bolinhas
     const txPar = texTema(128, 128, (g) => { g.fillStyle = tema.parede; g.fillRect(0, 0, 128, 128); g.fillStyle = tema.parede2; for (const [x, y] of [[32, 32], [96, 96], [-32, 96], [160, 96], [32, 160], [96, -32]]) { g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); } });
@@ -2052,7 +2145,7 @@ const Mundo3D = (function () {
       const gTri = new T.ShapeGeometry(tri);
       const bd = grupo(pai, x, 2.4, .02); bandeiras.push(bd);
       caixa(larg, .012, .012, mt.branco, 0, 0, 0, bd).castShadow = false;
-      for (let i = 0, q = Math.floor(larg / .19); i < q; i++) { const b = new T.Mesh(gTri, cores[i % 3]); b.position.set(-larg / 2 + .1 + i * .19, -.005, .002); bd.add(b); }
+      for (let i = 0, q = Math.floor(larg / .19); i < q; i++) { const b = new T.Mesh(gTri, cores[i % 3]); b.position.set(-larg / 2 + .1 + i * .19, -.005, .002); b.userData.f = i * .9 + x * 2; bd.add(b); flamulas.push(b); }
     };
     G.c = grupo(cena, 0, 0, -RAIO);
     G.e = grupo(cena, -MEIA, 0, -RAIO); G.e.rotation.y = 45 * RAD;
@@ -2099,7 +2192,7 @@ const Mundo3D = (function () {
     redonda(W, Hh - 1.34, .055, .035, mp, 0, 1.34 + (Hh - 1.34) / 2, zf + .028, g);
     gelPorta = grupo(g, -W / 2, 0, zf);
     redonda(W, 1.26, .055, .035, mp, W / 2, .08 + .63, .028, gelPorta);
-    const mpx = mat('#ffffff', {rug: .35});
+    const mpx = mat('#ffffff', {rug: .22, metal: .3});
     redonda(.035, .3, .04, .016, mpx, W / 2 + W / 2 - .075, .95, .07, gelPorta);
     redonda(.035, .2, .04, .016, mpx, W / 2 - .075, 1.52, zf + .07, g);
     const ima = (src, emoji, x, y, w, h, gira) => {
@@ -2140,7 +2233,7 @@ const Mundo3D = (function () {
     // azulejos atrás do fogão e do balcão
     const tx = texTema(64, 64, (c) => { c.fillStyle = tema.branco; c.fillRect(0, 0, 64, 64); c.strokeStyle = 'rgba(90,45,63,.16)'; c.lineWidth = 3; c.strokeRect(0, 0, 64, 64); });
     tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(11, 3);
-    plano(1.68, .45, new T.MeshStandardMaterial({map: tx, roughness: .35}), .005, 1.125, .006, G.c).receiveShadow = true;
+    plano(1.68, .45, new T.MeshStandardMaterial({map: tx, roughness: .2}), .005, 1.125, .006, G.c).receiveShadow = true;
     // plaquinha com o nome da dona da cozinha, nos azulejos
     const pa = grupo(G.c, .56, 1.2, .012); pa.rotation.z = .035;
     redonda(.47, .16, .02, .03, mt.rosa2, 0, 0, 0, pa).castShadow = false;
@@ -2155,7 +2248,10 @@ const Mundo3D = (function () {
     redonda(.3, .018, .2, .008, mat('#e8bf8e'), .56, .909, .3, G.c);
     const tg = malha(new T.LatheGeometry([[0, 0], [.05, 0], [.085, .035], [.1, .075], [.092, .075], [.078, .04], [.045, .012], [0, .012]].map(p => new T.Vector2(p[0], p[1])), 24), mt.rosa, .6, .918, .27, G.c);
     tg.material.side = T.DoubleSide;
-    caixa(.11, .006, .022, mat('#cfd6de', {rug: .25, metal: .6}), .5, .921, .37, G.c); caixa(.06, .012, .022, mat('#5a2d3f'), .415, .922, .37, G.c);
+    const ut = grupo(G.c, .74, .9, .13), madeira = mat('#d9a871', {rug: .85});
+    cilindro(.045, .038, .1, mt.branco, 0, .05, 0, ut, 18); cilindro(.047, .047, .014, mt.rosa, 0, .04, 0, ut, 18).castShadow = false;
+    for (const [x, z, a, c] of [[-.015, 0, -.16, madeira], [.018, .008, .14, madeira], [0, -.014, .03, mat('#cfd6de', {rug: .22, metal: .85})]]) { const cb = cilindro(.006, .006, .15, c, x, .14, z, ut, 8); cb.rotation.z = a; const pa = esfera(.02, c, x - Math.sin(a) * .085, .14 + Math.cos(a) * .085, z, ut, 1, 1.35, .45); pa.rotation.z = a; }
+    caixa(.11, .006, .022, mat('#cfd6de', {rug: .2, metal: .85}), .5, .921, .37, G.c); caixa(.06, .012, .022, mat('#5a2d3f'), .415, .922, .37, G.c);
   }
   function montaFogao() {
     const g = grupo(G.c, FOGAO_X, ALT_TAMPO, FOGAO_Z), br = mt.fogao, W = .6, D = .52, e = .025;
@@ -2165,10 +2261,10 @@ const Mundo3D = (function () {
     redonda(W, .13, .03, .012, br, 0, -.095, D / 2 - .012, g);                          // painel dos botões
     caixa(W, .1, .03, mt.fogao2, 0, -.84, D / 2 - .03, g);                              // rodapé
     caixa(W - 2 * e, .02, D - e, mt.fogao2, 0, -.165, 0, g);                            // teto do forno
-    redonda(W, .02, D, .008, mat('#2b2733', {rug: .12, metal: .25}), 0, -.01, 0, g);    // tampo de vidro escuro
+    redonda(W, .02, D, .008, mat('#221f29', {rug: .1}), 0, -.01, 0, g);               // tampo de vidro escuro
     caixa(W, .1, .03, br, 0, .05, -D / 2 - .015, g);                                    // espelho de trás
     // bocas: anel, miolo e grelha baixinha
-    const mAnel = mat('#77708a', {rug: .4, metal: .5}), mMiolo = mat('#15131b', {rug: .5}), mGrelha = mat('#3a3545', {rug: .5, metal: .4});
+    const mAnel = mat('#8a8399', {rug: .3, metal: .8}), mMiolo = mat('#15131b', {rug: .5}), mGrelha = mat('#3a3545', {rug: .5, metal: .4});
     BOCAS.forEach((b) => {
       const q = grupo(g, b.x, 0, b.z);
       const an = malha(new T.TorusGeometry(b.r, .006, 8, 36), mAnel, 0, .003, 0, q); an.rotation.x = Math.PI / 2; an.castShadow = false;
@@ -2199,7 +2295,9 @@ const Mundo3D = (function () {
     fornoPorta = grupo(g, 0, -.77, D / 2);
     redonda(W - .03, .58, .03, .014, br, 0, .29, .0, fornoPorta);
     redonda(W - .16, .36, .012, .02, mat('#2f2a3a', {rug: .1, alfa: .82}), 0, .27, .012, fornoPorta).castShadow = false;
-    const pux = cilindro(.012, .012, W - .14, mat('#d9ccd2', {rug: .3, metal: .5}), 0, .52, .04, fornoPorta, 12); pux.rotation.z = Math.PI / 2;
+    const pux = cilindro(.012, .012, W - .14, mat('#e3dadd', {rug: .2, metal: .85}), 0, .52, .04, fornoPorta, 12); pux.rotation.z = Math.PI / 2;
+    // paninho de prato pendurado no puxador
+    redonda(.13, .2, .012, .008, mt.rosa, .15, .43, .056, fornoPorta); for (const y of [.37, .41]) caixa(.132, .014, .014, mt.branco, .15, y, .056, fornoPorta).castShadow = false;
     API.fogao = {grupo: g, bocas: BOCAS.map(b => ({x: b.x, z: b.z, r: b.r})), forno};
   }
   function montaMercado() {
@@ -2228,7 +2326,10 @@ const Mundo3D = (function () {
     const rl = grupo(G.d, .42, 1.95, .02);
     const aro = cilindro(.15, .15, .03, mt.movel, 0, 0, .0, rl, 28); aro.rotation.x = Math.PI / 2;
     const fc = cilindro(.125, .125, .032, mt.branco, 0, 0, .002, rl, 28); fc.rotation.x = Math.PI / 2;
-    const p1 = caixa(.012, .085, .008, mat('#5a2d3f'), 0, 0, .022, rl); p1.rotation.z = -.7; p1.translateY(.04); const p2 = caixa(.012, .06, .008, mat('#5a2d3f'), 0, 0, .022, rl); p2.rotation.z = 1.2; p2.translateY(.03);
+    const pMin = grupo(rl, 0, 0, .022), pHor = grupo(rl, 0, 0, .024), mPont = mat('#5a2d3f');
+    caixa(.011, .1, .006, mPont, 0, .042, 0, pMin).castShadow = false; caixa(.014, .068, .006, mPont, 0, .028, 0, pHor).castShadow = false; cilindro(.012, .012, .012, mt.rosa2, 0, 0, .026, rl, 12).rotation.x = Math.PI / 2;
+    for (let i = 0; i < 12; i++) { const a = i * .5236, m = caixa(.008, i % 3 ? .012 : .022, .004, mPont, Math.sin(a) * .105, Math.cos(a) * .105, .019, rl); m.rotation.z = -a; m.castShadow = false; }
+    ponteiros = [pMin, pHor];
     G.porta = g;
   }
   function montaEnfeitesEsq() {
@@ -2240,6 +2341,7 @@ const Mundo3D = (function () {
     cilindro(.045, .045, .09, mat('#ffc94d', {rug: .3}), .19, .06, .09, g, 18); cilindro(.048, .048, .02, mt.branco, .19, .115, .09, g, 18);
     // planta grande no chão
     const p = grupo(G.e, -2.15, 0, .4), verde = mat('#5fbf6b', {rug: .8}), verde2 = mat('#48a85a', {rug: .8});
+    planta = p;
     cilindro(.15, .11, .26, mat('#e88a5a'), 0, .13, 0, p, 20); cilindro(.16, .16, .04, mat('#d9764a'), 0, .27, 0, p, 20);
     for (let i = 0; i < 7; i++) { const a = i * 2.4, f = esfera(.1, i % 2 ? verde : verde2, Math.cos(a) * .11, .45 + (i % 3) * .1, Math.sin(a) * .11, p, .55, 1.5, .28); f.rotation.set(Math.sin(a) * .5, a, Math.cos(a) * .45); }
     // quadrinhos
@@ -2346,7 +2448,7 @@ const Mundo3D = (function () {
     const nb = Math.round(MG.espuma * MG.bolhas.length);
     MG.bolhas.forEach((o, i) => { o.visible = !!MG.banho && i < nb; });
     for (const o of MG.gotas) o.visible = !!MG.banho && !!MG.agua;
-    sujo = true;
+    sujo = true; pedeSombra(3);
   }
   // Movimento da Maggie a cada quadro: respiração normal, pedido (magPede) ou a animação escolhida em mag.anima().
   function animaMaggie(dt) {
@@ -2364,6 +2466,7 @@ const Mundo3D = (function () {
     maggie.scale.y = M.baixo + sopro; maggie.position.set(M.x0, M.baseY + pulo, M.z0 + M.frente); maggie.rotation.set(0, ry, rz);
     cab.rotation.set(M.cabX, 0, cabZ); cab.position.set(0, .33 + M.cabY, .06 + M.cabX * .05);
     M.rabo.position.x = rabo;
+    magMexe = pulo > .002 || a === 'sacudir' || Math.abs(frente - M.frente) > .003 || Math.abs(base - M.baseY) > .003 || Math.abs(baixo - M.baixo) > .01;
     if (M.banho && M.agua) for (const o of M.gotas) { const f = (o.userData.f + t * 1.5) % 1; o.position.y = .735 - f * .5; o.visible = true; }
   }
   // Centro da Maggie (corpo + cabeça) no palco e um raio que cobre ela, para testar toque e esfregar.
@@ -2378,7 +2481,7 @@ const Mundo3D = (function () {
     lerTema();
     cena = new T.Scene();
     mt.branco = mat(tema.branco, {rug: .6}); mt.movel = mat(tema.movel); mt.movel2 = mat(tema.movel2); mt.movelClaro = mat(tema.movel); mt.rosa = mat(tema.rosa, {rug: .6}); mt.rosa2 = mat(tema.rosa2); mt.ouro = mat(tema.ouro, {rug: .5});
-    mt.menta = mat('#7fd8bd'); mt.paredeLisa = mat(tema.parede, {rug: .95}); mt.gel = mat('#bfeee0', {rug: .5}); mt.gelPorta = mat('#d4f7ec', {rug: .38}); mt.fogao = mat('#fffdfb', {rug: .4}); mt.fogao2 = mat('#eadfe3', {rug: .5});
+    mt.menta = mat('#7fd8bd'); mt.paredeLisa = mat(tema.parede, {rug: .95}); mt.gel = mat('#bfeee0', {rug: .45}); mt.gelPorta = mat('#d2f8ec', {rug: .3}); mt.fogao = mat('#fffdfb', {rug: .28}); mt.fogao2 = mat('#eadfe3', {rug: .5});
     montaLuz(); montaSala(); montaJanela(); montaBalcao(); montaFogao(); montaArmario(); montaGeladeira(F); montaMercado(); montaEnfeitesEsq(); montaMaggie();
     aplicaTema();
     cena.updateMatrixWorld(true);
@@ -2394,8 +2497,9 @@ const Mundo3D = (function () {
     for (const f of feitos) f();
     const noite = hora === 'noite', tarde = hora === 'tarde';
     sol.material.color.set(noite ? 0xfff8dc : tarde ? 0xffd27a : 0xffe27a);
-    luzSol.color.set(noite ? 0xb8c4ff : tarde ? 0xffc79a : 0xfff1dd); luzSol.intensity = noite ? .22 : .4;
-    luzCeu.intensity = noite ? .64 : .74; luzCeu.color.set(noite ? 0xdcd8ff : 0xffffff);
+    luzSol.color.set(noite ? 0xb8c4ff : tarde ? 0xffc08a : 0xffe8cc); luzSol.intensity = noite ? .24 : .5;
+    luzCeu.intensity = noite ? .28 : .25; luzCeu.color.set(noite ? 0xdcd8ff : 0xffffff);
+    poeAmbiente(); pedeSombra(3);
     luzJanela.material.opacity = noite ? .07 : .2; luzJanela.material.color.set(noite ? 0xbfc8ff : tarde ? 0xffd9b0 : 0xffffff);
     for (const nv of nuvens) nv.children.forEach(c => { c.material.opacity = noite ? .28 : .92; });
   }
@@ -2437,7 +2541,7 @@ const Mundo3D = (function () {
     camera.setViewOffset(LARG, H, 0, H / 2 - q.yc, LARG, H);
     camera.updateMatrixWorld();
   }
-  const suave = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const suave = t => t * t * t * (t * (6 * t - 15) + 10);          // entra e sai devagar, sem tranco (smootherstep)
   function voa(para, dur) {
     if (voo && voo.res) voo.res();
     if (!dur || !pose) { voo = null; aplicaPose(para); return Promise.resolve(); }
@@ -2455,12 +2559,13 @@ const Mundo3D = (function () {
     animAlvo.gel = chave === 'geladeira' ? 1 : 0; animAlvo.arm = chave === 'armario' ? 1 : 0; animAlvo.forno = chave === 'boca4' ? 1 : 0;
     if (chave === 'cozinha') { cam.ry = alvo.ry; }
     longe();
-    return voa(poseDe(chave, faixaAt), dur == null ? 450 : dur);
+    pedeSombra(3);
+    return voa(poseDe(chave, faixaAt), dur == null ? 420 : dur);
   }
   function tamanho(h, esc) {
     if (!pronto) return;
     H = Math.round(h) || H; ESC = esc || ESC;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2) * QUAL;
     canvas.style.width = LARG + 'px'; canvas.style.height = H + 'px';
     renderer.setPixelRatio(1); renderer.setSize(Math.round(LARG * ESC * dpr), Math.round(H * ESC * dpr), false);
     // bandeirinhas logo abaixo das barras do jogo, em qualquer altura de tela
@@ -2573,17 +2678,20 @@ const Mundo3D = (function () {
     if (!arr || arr.id !== id) return false;
     const dx = x - arr.x, dy = y - arr.y;
     if (!arr.passou) {
-      if (dx * dx + dy * dy <= 64) return false;
-      arr.passou = true; arr.ry = dicaOn ? cam.ry : alvo.ry; arr.x = x; sec.classList.add('girando'); escondeDica();
+      if (dx * dx + dy * dy <= 100) return false;                     // até 10 px ainda é toque
+      arr.passou = true; arr.ry = dicaOn ? cam.ry : alvo.ry; arr.x = x; arr.t = performance.now(); arr.v = 0; sec.classList.add('girando'); escondeDica();
       return true;
     }
-    alvo.ry = limita(arr.ry - (x - arr.x) / arr.esc * .22, -GIRO, GIRO);
+    const novo = limita(arr.ry - (x - arr.x) / arr.esc * .22, -GIRO, GIRO), agora = performance.now(), dtm = agora - arr.t;
+    if (dtm > 4) { arr.v = arr.v * .6 + (novo - alvo.ry) / dtm * 1000 * .4; arr.t = agora; }      // velocidade do giro, para a inércia
+    alvo.ry = novo;
     return true;
   }
   function fim(id) {
     if (!arr || arr.id !== id) return;
     if (arr.passou) {
       bloqueiaAte = performance.now() + 400; sec.classList.remove('girando');
+      if (performance.now() - arr.t < 90) alvo.ry = limita(alvo.ry + limita(arr.v, -160, 160) * .13, -GIRO, GIRO);   // inércia leve
       for (const v of VISTAS) if (Math.abs(alvo.ry - v) < 13) alvo.ry = v;
       sujo = true;
     }
@@ -2592,7 +2700,10 @@ const Mundo3D = (function () {
   const TEM_TOQUE = typeof window !== 'undefined' && 'ontouchstart' in window;
   const TEM_PONTEIRO = typeof window !== 'undefined' && !!window.PointerEvent;
   const doToque = (e, id) => { for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === id) return e.changedTouches[i]; return null; };
-  function tIni(e) { if (!arr) { const t = e.changedTouches[0]; inicio('t' + t.identifier, t.clientX, t.clientY); } }
+  function tIni(e) {
+    if (arr && arr.id[0] === 't') { let vivo = false; for (let i = 0; i < e.touches.length; i++) if ('t' + e.touches[i].identifier === arr.id) vivo = true; if (!vivo) fim(arr.id); }   // dedo antigo sumiu sem avisar
+    if (!arr) { const t = e.changedTouches[0]; inicio('t' + t.identifier, t.clientX, t.clientY); }
+  }
   function tMove(e) { if (!arr || arr.id[0] !== 't') return; const t = doToque(e, +arr.id.slice(1)); if (t && anda(arr.id, t.clientX, t.clientY) && e.cancelable) e.preventDefault(); }
   function tFim(e) { if (arr && arr.id[0] === 't' && doToque(e, +arr.id.slice(1))) fim(arr.id); }
   function pIni(e) { if ((e.pointerType === 'touch' && TEM_TOQUE) || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return; inicio('p' + e.pointerId, e.clientX, e.clientY); }
@@ -2654,6 +2765,7 @@ const Mundo3D = (function () {
       if (TEM_PONTEIRO) { window.addEventListener('pointermove', pMove); window.addEventListener('pointerup', pFim); window.addEventListener('pointercancel', pFim); }
       else { window.addEventListener('mousemove', mMove); window.addEventListener('mouseup', mFim); }
       window.addEventListener('click', filtraClique, true);
+      window.addEventListener('blur', () => { if (arr) fim(arr.id); toque = null; });      // perdeu o foco no meio do gesto: não deixa nada preso
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(medeTags);
     }
     if (vigia) vigia.disconnect();
@@ -2727,19 +2839,28 @@ const Mundo3D = (function () {
     } else if (est === 'cozinha' && !focado) {
       if (dicaOn && !arr) { tDica += dt; alvo.ry = 5 * Math.sin(tDica * 2.1); }
       const d = alvo.ry - cam.ry;
-      if (d !== 0 || !pose) { cam.ry = Math.abs(d) < .02 ? alvo.ry : cam.ry + d * (1 - Math.exp(-dt * 11)); aplicaPose(poseCozinha(cam.ry)); sujo = true; }
+      if (d !== 0 || !pose) { cam.ry = Math.abs(d) < .02 ? alvo.ry : cam.ry + d * (1 - Math.exp(-dt * (arr && arr.passou ? 26 : 8.5))); aplicaPose(poseCozinha(cam.ry)); sujo = true; }   // gruda no dedo ao arrastar, desliza ao soltar
     }
     // portas e assadeira
     const k = 1 - Math.exp(-dt * 8);
-    for (const c of ['gel', 'arm', 'forno']) { const d = animAlvo[c] - anim[c]; if (d) anim[c] = Math.abs(d) < .002 ? animAlvo[c] : anim[c] + d * k; }
+    for (const c of ['gel', 'arm', 'forno']) { const d = animAlvo[c] - anim[c]; if (d) { anim[c] = Math.abs(d) < .002 ? animAlvo[c] : anim[c] + d * k; pedeSombra(2); } }
     gelPorta.rotation.y = -anim.gel * 118 * RAD;
     for (const p of armPortas) p.rotation.y = p.userData.s * anim.arm * 112 * RAD;
     fornoPorta.rotation.x = anim.forno * 88 * RAD; assadeira.position.z = anim.forno * .58;
     // vida: Maggie respira e balança a cabeça, nuvens passam
     animaMaggie(dt);
     for (const nv of nuvens) { nv.position.x += nv.userData.v * dt; if (nv.position.x > .42) nv.position.x = -.6; }
+    if (est === 'cozinha' || est === 'maggie' || voo) {             // vida da sala: bandeirinhas e planta balançam de leve
+      for (const f of flamulas) f.rotation.x = Math.sin(tempo * 1.7 + f.userData.f) * .15;
+      if (planta) planta.rotation.z = Math.sin(tempo * .9) * .018;
+    }
+    if (ponteiros && tempo - tRelogio > 1) { tRelogio = tempo; const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60, h = (d.getHours() % 12) + m / 60; ponteiros[0].rotation.z = -m / 60 * 6.2832; ponteiros[1].rotation.z = -h / 12 * 6.2832; }
     animaItens(dt);
     for (const f of noQuadro) { try { f(dt); } catch (e) { console.error(e); } }
+    // sombra: só quando pedida, durante voos, enquanto a Maggie pula (quadro sim, quadro não) e uma vez por segundo por garantia
+    nQuadro++;
+    if (voo || (magMexe && (nQuadro & 1)) || nQuadro % 60 === 0) pedeSombra(1);
+    if (sombraN > 0) { sombraN--; renderer.shadowMap.needsUpdate = true; }
     renderer.render(cena, camera);
     if (sujo) desenhaBotoes();
     desenhaRotulos();
@@ -2766,35 +2887,38 @@ const Mundo3D = (function () {
     r.setFromCamera(new T.Vector2(x / LARG * 2 - 1, 1 - y / H * 2), camera);
     return r.ray;
   }
+  const RAIO_TOQUE = 36;                                             // px lógicos de tolerância em volta do dedo
   function toqueMundo(cx, cy) {
     const pr = palco.getBoundingClientRect(), e = (pr.width / LARG) || 1, x = (cx - pr.left) / e, y = (cy - pr.top) / e;
     if (est === 'fogao') {
-      const ray = raioDe(x, y), fg = API.fogao.grupo, o = fg.worldToLocal(ray.origin.clone()), d = ray.direction.clone().transformDirection(new T.Matrix4().copy(fg.matrixWorld).invert());
-      if (d.y < -.01) {                                           // onde o toque bate no plano do tampo
-        const t = -o.y / d.y, px = o.x + d.x * t, pz = o.z + d.z * t;
-        if (Math.abs(px) <= .3 && Math.abs(pz) <= .27) {
-          let melhor = -1, dm = 1e9;
-          BOCAS.forEach((b, i) => { const q = Math.hypot(px - b.x, pz - b.z); if (q < b.r * 1.45 && q < dm) { dm = q; melhor = i; } });
-          if (melhor >= 0 && typeof API.aoBoca === 'function') API.aoBoca(melhor);
-          return;
-        }
+      const fg = API.fogao.grupo, v = new T.Vector3();
+      let melhor = -1, dm = 1e9;
+      BOCAS.forEach((b, i) => {                                      // a boca mais perto do dedo: vale dentro dela (com folga) ou a até RAIO_TOQUE do centro
+        const c = tela(fg.localToWorld(v.set(b.x, 0, b.z))), bd = tela(fg.localToWorld(v.set(b.x + b.r, 0, b.z))), rpx = Math.abs(bd.x - c.x), d = Math.hypot(x - c.x, (y - c.y) * 1.25);
+        if (d < Math.max(rpx * 1.25, RAIO_TOQUE) && d < dm) { dm = d; melhor = i; }
+      });
+      if (melhor < 0) {                                              // porta do forno: retângulo da frente do fogão na tela, com folga
+        let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+        for (const [px, py] of [[-.29, -.19], [.29, -.19], [-.29, -.8], [.29, -.8]]) { const c = tela(fg.localToWorld(v.set(px, py, .27))); if (c.x < x1) x1 = c.x; if (c.x > x2) x2 = c.x; if (c.y < y1) y1 = c.y; if (c.y > y2) y2 = c.y; }
+        if (x > x1 - 14 && x < x2 + 14 && y > y1 - 4 && y < y2 + 14) melhor = 4;
       }
-      if (d.z < -.01) {                                           // frente do fogão: porta do forno
-        const t = (.26 - o.z) / d.z, px = o.x + d.x * t, py = o.y + d.y * t;
-        if (Math.abs(px) <= .29 && py < -.17 && py > -.8 && typeof API.aoBoca === 'function') API.aoBoca(4);
-      }
+      if (melhor >= 0 && typeof API.aoBoca === 'function') API.aoBoca(melhor);
       return;
     }
     if (est === 'geladeira' || est === 'armario') {
-      const ray = raioDe(x, y); let melhor = null, dm = 1e9;
-      for (const it of prat[est].itens) { const dd = ray.distanceToPoint(it.centro); if (dd < it.raio && dd < dm) { dm = dd; melhor = it; } }
-      if (melhor) { melhor.pulo = 1; const c = tela(melhor.centro); if (typeof API.aoPegar === 'function') API.aoPegar(melhor.id, {x: c.x, y: c.y}); }
+      let melhor = null, dm = 1e9;
+      for (const it of prat[est].itens) {                            // distância do dedo ao trecho entre o item e a etiqueta do nome
+        const a = tela(it.centro), b = tela(it.base), bx = b.x, by = b.y + 9, ax = a.x, ay = a.y, vx = bx - ax, vy = by - ay;
+        const t = limita(((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1), 0, 1), d = Math.hypot(x - ax - vx * t, y - ay - vy * t);
+        if (d < dm) { dm = d; melhor = it; }
+      }
+      if (melhor && dm <= RAIO_TOQUE) { melhor.pulo = 1; const c = tela(melhor.centro); if (typeof API.aoPegar === 'function') API.aoPegar(melhor.id, {x: c.x, y: c.y}); }
     }
   }
   function ligaToques() {
     const ui = el => !!(el && el.closest && el.closest(SEL_UI));
     const baixo = (id, x, y, alvoEl) => { toque = {id, x, y, ok: !ui(alvoEl)}; };
-    const cima = (id, x, y) => { const t = toque; if (!t || t.id !== id) return; toque = null; if (t.ok && Math.hypot(x - t.x, y - t.y) < 8 && est.indexOf('boca') !== 0) toqueMundo(x, y); };
+    const cima = (id, x, y) => { const t = toque; if (!t || t.id !== id) return; toque = null; if (t.ok && Math.hypot(x - t.x, y - t.y) <= 10 && est.indexOf('boca') !== 0) toqueMundo(x, y); };
     if (TEM_PONTEIRO) {
       palco.addEventListener('pointerdown', e => baixo(e.pointerId, e.clientX, e.clientY, e.target));
       palco.addEventListener('pointerup', e => cima(e.pointerId, e.clientX, e.clientY));
@@ -2980,7 +3104,7 @@ const Mundo3D = (function () {
       canvas = document.createElement('canvas'); canvas.id = 'gl';
       renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: false, powerPreference: 'high-performance'});
       renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.LinearToneMapping; renderer.toneMappingExposure = 1;
-      renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.localClippingEnabled = true;
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.localClippingEnabled = true;
       canvas.style.cssText = 'position:absolute;left:0;top:0;display:block;pointer-events:none';
       camera = new T.PerspectiveCamera(70, LARG / 640, .04, 40);
       montaMundo(FOTOS);
@@ -3018,7 +3142,17 @@ const Mundo3D = (function () {
       anima: nome => { MG.anim = ['comer', 'sacudir', 'feliz', 'triste', 'carinho'].indexOf(nome) >= 0 ? nome : null; MG.t0 = tempo; sujo = true; },
       centro: () => centroMaggie(),
     },
-    estado: () => ({ry: cam.ry, alvoRy: alvo.ry, H, est, focado, dica: dicaOn, voando: !!voo, anim: {gel: anim.gel, arm: anim.arm, forno: anim.forno}}),
+    // "refaz a sombra": chame depois de pôr, tirar ou mexer algo que projeta sombra (panelas, comida)
+    sombra: () => { pedeSombra(3); },
+    // Qualidade adaptável: q = 1 | .75 | .55 multiplica o pixel ratio; em .55 a sombra usa um mapa menor. Devolve o valor em uso.
+    qualidade: q => {
+      q = +q; if (!(q > 0)) return QUAL;
+      q = limita(q, .4, 1); if (q === QUAL) return QUAL;
+      QUAL = q;
+      if (pronto) { const tm = q <= .6 ? 512 : 1024, sh = luzSol.shadow; if (sh.mapSize.x !== tm) { sh.mapSize.set(tm, tm); if (sh.map) { sh.map.dispose(); sh.map = null; } } tamanho(H, ESC); pedeSombra(3); }
+      return QUAL;
+    },
+    estado: () => ({q: QUAL, ry: cam.ry, alvoRy: alvo.ry, H, est, focado, dica: dicaOn, voando: !!voo, anim: {gel: anim.gel, arm: anim.arm, forno: anim.forno}}),
     onde: id => { const o = acha(id); return o && o.ret ? {x: o.ret.x, y: o.ret.y, w: o.ret.w, h: o.ret.h} : null; },
     LIMITES: {giroH: GIRO, topo: TOPO, base: BASE, chaveDica: CHAVE_DICA},
   });
@@ -3095,7 +3229,7 @@ function ajusta() {
   palco.classList.toggle('desk', vw > 360 * ESC + 24);
   palco.classList.toggle('alto', H >= 700);
   const c = $('#fx'), d = Math.min(2.5, (devicePixelRatio || 1) * ESC);
-  c.width = Math.round(360 * d); c.height = Math.round(H * d); FX.d = d;
+  c.width = Math.round(360 * d); c.height = Math.round(H * d); FX.d = d; FX.limpo = false;
   tamanhoBocas(); if (GL) { Mundo3D.tamanho(H, ESC); camera3d(); }
 }
 function tamanhoBocas() { $$('.tampo .boca').forEach(el => { const s = Math.max(56, Math.min(el.clientHeight - 8, el.clientWidth - 8, 164)), g = $('.grade', el); g.style.width = g.style.height = s + 'px'; }); }
@@ -3110,8 +3244,9 @@ const FX = {
   fumaca(x, y) { this.ps.push({k: 'f', x: x + rnd(-18, 18), y: y + rnd(-8, 8), vx: rnd(-14, 14), vy: rnd(-70, -30), g: 0, l: 0, T: rnd(1.2, 2), s: rnd(9, 15)}); },
   txt(x, y, t, c = '#5a2d16', m = false) { this.ps.push({k: 't', t, x, y, vx: 0, vy: -46, g: 0, l: 0, T: 1.2, s: 17, c, m}); },
   passo(dt) {
-    const c = $('#fx'), g = c.getContext('2d');
-    g.setTransform(this.d, 0, 0, this.d, 0, 0); g.clearRect(0, 0, 360, H);
+    if (!this.ps.length && this.limpo) return;
+    const c = this.c || (this.c = $('#fx')), g = this.g || (this.g = c.getContext('2d'));
+    g.setTransform(this.d, 0, 0, this.d, 0, 0); g.clearRect(0, 0, 360, H); this.limpo = !this.ps.length;
     for (let i = this.ps.length - 1; i >= 0; i--) {
       const p = this.ps[i]; p.l += dt;
       if (p.l >= p.T) { this.ps.splice(i, 1); continue; }
@@ -3135,7 +3270,9 @@ function voar(de, para, id) {
 }
 function vib(ms) { if (!S.vib) return; try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 function toast(t) { const c = $('#toast'); while (c.children.length > 1) c.firstChild.remove(); const d = document.createElement('div'); d.innerHTML = t; c.appendChild(d); setTimeout(() => d.remove(), 2400); }
-function modal(html, mh) { const m = $('#modal'); m.innerHTML = `<div class="cx">${html}</div>`; m.hidden = false; J.mh = mh || {}; J.pausa = true; }
+function modal(html, mh) { const m = $('#modal'); m.innerHTML = `<div class="cx">${html}</div>`; m.hidden = false; J.mh = mh || {}; J.pausa = true; J.modalT = performance.now(); }
+// toque atendido direto no mundo 3D (prateleira, boca): o clique que o navegador manda em seguida não vale
+function semClique() { J.semCliqueT = performance.now(); }
 function fechaModal() { const m = $('#modal'); m.hidden = true; m.innerHTML = ''; J.mh = null; J.pausa = false; }
 function fala(el, txt, ms = 2600) { const b = el && $('.balao', el); if (!b) return; b.textContent = txt; b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('on'), ms); }
 function ganha(n, p) { S.moedas += n; salvar(); desenhaHud(); Som.fx.moeda(); if (p) FX.txt(p.x, p.y - 34, '+' + n, '#b8860b', true); const h = $('#h-moedas'); h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
@@ -3162,16 +3299,18 @@ let SALA = null, GL = false; // SALA: quem desenha a cozinha (Mundo3D em WebGL, 
 function escolheSala() {
   if (QS.has('plano')) return;
   if (typeof Mundo3D === 'object' && typeof THREE !== 'undefined' && !QS.has('semgl')) { try { Mundo3D.inicia(palco, F); GL = !!Mundo3D.ok(); } catch (e) { GL = false; } }
-  if (GL) { SALA = Mundo3D; palco.classList.add('gl'); Mundo3D.aoPegar = (id, ponto) => pegar(id, ponto); } else if (typeof Sala3D === 'object') SALA = Sala3D;
+  if (GL) { SALA = Mundo3D; palco.classList.add('gl'); Mundo3D.aoPegar = (id, ponto) => { semClique(); pegar(id, ponto); }; } else if (typeof Sala3D === 'object') SALA = Sala3D;
 }
-const faixaDe = c => (c === 'maggie' ? [150, H - 200] : c === 'fogao' ? (J.foco >= 0 ? [146, H - 266] : [150, H - 150]) : c === 'cozinha' ? [104, H - 80] : [146, H - 82]);
+const faixaDe = c => (c === 'maggie' ? [150, H - 200] : c === 'fogao' ? (J.foco >= 0 ? [158, H - 272] : [162, H - 150]) : c === 'cozinha' ? [104, H - 80] : [158, H - 82]);
 function camera3d() { if (GL && J.cena === 'maggie') { try { Mundo3D.estacao('maggie', faixaDe('maggie')); } catch (e) {} return; } if (GL && ESTACOES.includes(J.cena)) Mundo3D.estacao(J.cena === 'fogao' && J.foco >= 0 ? {boca: J.foco} : J.cena, faixaDe(J.cena)); }
+const NAVS = [['cozinha', '🏠', 'Cozinha'], ['geladeira', '🧊', 'Geladeira'], ['armario', '🚪', 'Armário'], ['fogao', '🔥', 'Fogão']];
+const navHTML = at => `<div class="nav">${NAVS.map(([c, e, n]) => `<button class="nv${c === at ? ' on' : ''}" data-nav="${c}"><span class="emo">${e}</span>${n}</button>`).join('')}</div>`;
 function montaCenas() {
   escolheSala();
   const doces = ['🍫', '🍰', '🧁', '🍩', '🍪', '🍓', '🍮', '🍬', '🍭', '🥞'];
   let chuva = '';
   for (let i = 0; i < 14; i++) chuva += `<span class="emo" style="left:${((i * 7.3 + rnd(0, 4)) % 94).toFixed(1)}%;animation-duration:${rnd(7, 13).toFixed(1)}s;animation-delay:-${rnd(0, 12).toFixed(1)}s">${doces[i % doces.length]}</span>`;
-  const interior = (id, nome, cls) => `<section id="c-${id}" class="cena"><button class="voltar" data-ir="cozinha">⬅ Cozinha</button><div class="tit">${nome}</div><i class="portaA esq"></i><i class="portaA dir"></i><div class="interior ${cls}" id="int-${id[0]}"></div></section>`;
+  const interior = (id, nome, cls) => `<section id="c-${id}" class="cena">${navHTML(id)}<div class="tit">${nome}</div><i class="portaA esq"></i><i class="portaA dir"></i><div class="interior ${cls}" id="int-${id[0]}"></div></section>`;
   $('#cenas').innerHTML = `
   <section id="c-menu" class="cena on">
     <div class="doces">${chuva}</div>
@@ -3185,7 +3324,7 @@ function montaCenas() {
   ${interior('geladeira', 'Geladeira 🧊', 'geloInt')}${interior('armario', 'Armário 🚪', 'armInt')}
   <section id="c-fogao" class="cena">
     <div class="fgWrap">
-      <div class="fgTopo"><button class="voltar" data-ir="cozinha">⬅ Cozinha</button><div id="fgChips"></div><div class="forno boca" data-b="4" data-fogo="0"><span class="rot">FORNO</span><div class="grade"><i class="anel"></i><div class="ticks"></div><i class="marc"></i><span class="ic emo">♨️</span><span class="selo emo"></span></div><div class="vidroF"><span class="mais">toque pra pôr a forma</span><div class="formaF"><div class="massa"></div></div></div></div></div>
+      <div class="fgTopo">${navHTML('fogao')}<div id="fgChips"></div><div class="forno boca" data-b="4" data-fogo="0"><span class="rot">FORNO</span><div class="grade"><i class="anel"></i><div class="ticks"></div><i class="marc"></i><span class="ic emo">♨️</span><span class="selo emo"></span></div><div class="vidroF"><span class="mais">toque pra pôr a forma</span><div class="formaF"><div class="massa"></div></div></div></div></div>
       <div class="tampo3d"><div class="tampo">${[0, 1, 2, 3].map(bocaHTML).join('')}</div><div class="frente"><i></i><i></i><i></i><i></i></div><div id="perto" hidden></div></div>
     </div>
     <div class="painel" id="painel"></div>
@@ -3222,7 +3361,7 @@ function ir(c) {
 }
 function atualiza() { desenhaHud(); desenhaCesta(); desenhaPedidos(true); }
 function desenhaHud() {
-  $('#h-moedas b').textContent = S.moedas;
+  if (J.moV == null || J.cena === 'menu') { J.moV = S.moedas; $('#h-moedas b').textContent = S.moedas; }
   const n = nivel(), a = NIVEIS[n - 1], b = NIVEIS[n];
   $('#h-nivel').innerHTML = `⭐ <b>${n}</b><i><u style="width:${b ? clamp((S.xp - a) / (b - a), 0, 1) * 100 : 100}%"></u></i>`;
 }
@@ -3291,22 +3430,22 @@ function tiraJob(j) {
 }
 function estadoJob(j) { return j.pronto ? 'ok' : ''; }
 function dicaAtual() {
-  const j = J.at, c = J.cena, q = s => $(s), volta = () => [q(`#c-${c} .voltar`)];
+  const j = J.at, c = J.cena, q = s => $(s), aba = d => q(`#c-${c} .nv[data-nav="${d}"]`);
   if (!j) return {t: J.serv ? 'Esperando o próximo cliente… ☕' : 'Toque em Jogar no menu', alvo: []};
   if (j.pronto) return {t: 'Pronto! Toque pra servir 🍽️', agora: true, alvo: []};
   const an = analisa(j);
   if (an.crus.length) {
     const sem = an.crus.filter(x => est(x) <= 0);
-    if (sem.length) return {t: 'Falta comprar: ' + sem.map(icone).join(' '), alvo: c === 'cozinha' ? [q('.cestoM')] : volta()};
+    if (sem.length) return {t: 'Falta comprar: ' + sem.map(icone).join(' '), alvo: c === 'cozinha' ? [q('.cestoM')] : [aba('cozinha')]};
     const tem = l => an.crus.some(x => ING[x].l === l), onde = {geladeira: 'g', armario: 'a'};
     let alvo = [];
     if (c === 'cozinha') alvo = [tem('g') && q('.geladeira'), tem('a') && q('.armario')];
-    else if (!onde[c] || !tem(onde[c])) alvo = volta();
+    else if (!onde[c] || !tem(onde[c])) alvo = [tem('g') && aba('geladeira'), tem('a') && aba('armario')];
     return {t: 'Pegue: ' + an.crus.map(icone).join(' '), alvo};
   }
   if (c !== 'fogao') {
     const tq = j.rec.toques.find(t => !J.cesta.includes(t) && est(t) > 0 && !J.bocas.some(b => b.job === j));
-    return {t: 'Vá pro fogão 🔥' + (tq ? ` (opcional: ${icone(tq)})` : ''), alvo: c === 'cozinha' ? [q('.fogaoH')] : volta()};
+    return {t: 'Vá pro fogão 🔥' + (tq ? ` (opcional: ${icone(tq)})` : ''), alvo: c === 'cozinha' ? [q('.fogaoH')] : [aba('fogao')]};
   }
   const r = j.rec;
   for (let k = 0; k < r.partes.length; k++) {
@@ -3532,7 +3671,9 @@ function maoHTML(a) {
 }
 function chipsPerto(b) { // atalhos da panela em close: as outras panelas, ver as bocas e tirar a panela
   const outras = J.bocas.filter(x => x.u && x !== b);
-  return outras.map(x => `<button class="chipB" data-foca="${x.i}" data-s="${estadoBoca(x)}">${x.forno ? '♨️ Forno' : '🍳 ' + UTE[x.u].n}</button>`).join('') + '<button class="chipB" data-acao="geral">⤡ Bocas</button><button class="chipB lx" data-acao="lixo" aria-label="Tirar a panela">🗑️</button>';
+  // com outra panela no fogo, o atalho é pra ela; senão, "Bocas" mostra o fogão inteiro (tocar em Fogão, na barra, faz o mesmo)
+  const troca = outras.length ? outras.map(x => `<button class="chipB so" data-foca="${x.i}" data-s="${estadoBoca(x)}" aria-label="${UTE[x.u].n}">${x.forno ? '♨️' : '🍳'}</button>`).join('') : '<button class="chipB" data-acao="geral">Bocas</button>';
+  return troca + '<button class="chipB lx" data-acao="lixo" aria-label="Tirar a panela">🗑️</button>';
 }
 function desenhaPerto() {
   const P = $('#perto'), b = J.bocas[J.foco], C = $('#fgChips');
@@ -3574,7 +3715,7 @@ function painelVivo() {
   const bt = $('#p-tirar'), bv = $('[data-acao="virar"]', P);
   if (bt) {
     bt.style.setProperty('--p', progDe(b).toFixed(3)); bt.dataset.s = s; bt.classList.toggle('pisca', s === 'pronta');
-    const rot = b.feito ? (b.qual <= 6 ? 'Queimou 😭' : 'Pronto ✅') : !pt ? 'Não é desse pedido' : s === 'pronta' ? 'TIRAR AGORA ✅' : 'Tirar do fogo', sp = bt.lastElementChild;
+    const rot = b.feito ? (b.qual <= 6 ? 'Queimou 😭' : 'Pronto ✅') : !pt ? 'Não é desse pedido' : s === 'pronta' ? 'TIRAR AGORA ✅' : performance.now() - (b.confT || 0) < 2600 ? 'Tirar assim mesmo?' : 'Tirar do fogo', sp = bt.lastElementChild;
     if (sp.textContent !== rot) sp.textContent = rot;
   }
   if (bv) bv.classList.toggle('pisca', s === 'acao');
@@ -3645,7 +3786,7 @@ function confirmaMao() { // o gesto terminou: o ingrediente entra de verdade
   b.temp = Math.max(6, b.temp - (ING[id].v === 'liq' ? 10 : 5));
   Som.fx.plop(); if (b.temp > 45) Som.fx.fogo();
   if (k > b.est) { b.cedo++; toast(`${nomeDe(id)} entrou antes da hora`); }
-  else if (a.m === 'd' && a.v > 1.12) { b.exag++; toast('Passou da medida!'); }
+  else if (a.m === 'd' && a.v > 1.2) { b.exag++; toast('Passou da medida!'); }
   else if (a.m === 'd') FX.txt(180, H * .42, 'medida certa ✨', '#24a06b');
   if (k === b.est && dentro(b, b.est)) { b.esperaT = 0; b.folga = 2; }
   const p = ondeBoca(b); FX.emo(p.x, p.y, '✨', 3, {s: 14});
@@ -3673,7 +3814,7 @@ function seguraMao(on) {
   const a = J.add; if (!a || a.m !== 'd') return;
   if (on) { a.seg = true; const m = $('.mao'); if (m) m.classList.add('caindo'); return; }
   if (!a.seg) return; a.seg = false; const m = $('.mao'); if (m) m.classList.remove('caindo');
-  if (a.v >= .75) confirmaMao(); else toast('Pouco! Segure mais até a faixa verde');
+  if (a.v >= .7) confirmaMao(); else toast('Pouco! Segure mais até a faixa verde');
 }
 function mexer(b, d) {
   const pt = ptDe(b); if (!pt || b.feito) return;
@@ -3685,6 +3826,7 @@ function virar() {
   const e = pt.et[b.est]; if (e.fim !== 'virar') { toast('Agora não é hora de virar 🤔'); return; }
   const s = estadoBoca(b);
   if (s === 'falta') { toast('Ainda faltam ingredientes'); return; }
+  if (s === 'coz' && b.sp < .85 && !(performance.now() - (b.confV || 0) < 2600)) { b.confV = performance.now(); Som.fx.clique(); toast('Ainda não dourou. Toque de novo pra virar agora.'); return; }
   if (s === 'coz') { b.penVira += Math.min(20, (1 - b.sp) * 40); toast('Virou cedo demais'); } else { toast('Virou! 🔄'); Som.fx.plim(); }
   Som.fx.vira(); b.acao = null; b.est++; b.sp = 0; b.esperaT = 0; b.mexe = 1; b.avisoGruda = false; b.folga = 2;
   desenhaBocas(); desenhaPainel(); atualiza();
@@ -3699,6 +3841,7 @@ function fechaParte(b, qual, det) {
 function tirar() {
   const b = J.bocas[J.foco], pt = ptDe(b); if (!pt || b.feito) return;
   if (b.est === 0 && b.sp < .05) { toast(dentro(b, 0) ? 'Ainda nem esquentou 🔥' : 'Ainda faltam ingredientes na panela'); return; }
+  if (!b.pronto && !(performance.now() - (b.confT || 0) < 2600)) { b.confT = performance.now(); Som.fx.clique(); toast('Ainda não tá no ponto. Toque de novo pra tirar assim mesmo.'); return; }
   const n = pt.et.length, det = []; let pen = 0;
   if (!b.pronto) { const falta = ((n - 1 - b.est) + (1 - b.sp)) / n, p = Math.min(70, falta * 110); pen += p; det.push([falta > .5 ? 'Tirou cru 😬' : 'Tirou antes do ponto', -p]); }
   else if (b.passou > 2) { const p = Math.min(35, (b.passou - 2) * 9); pen += p; det.push(['Passou do ponto', -p]); }
@@ -3787,11 +3930,13 @@ const F3 = {
     const tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding;
     for (let k = 0; k < 14; k++) { const s = new T.Sprite(new T.SpriteMaterial({map: tx, transparent: true, opacity: 0, depthWrite: false})); s.visible = false; s.userData = {v: 0, T: 1}; fg.grupo.add(s); this.vap.push(s); }
     for (let k = 0; k < 10; k++) { const m = new T.Mesh(new T.SphereGeometry(.011, 8, 6), this.mat(0xfffbe8, {roughness: .9})); m.visible = false; m.userData = {v: 0}; fg.grupo.add(m); this.pip.push(m); }
+    this.gBolha = new T.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+    this.luz = new T.PointLight(this.cor(0xff8a3a), 0, .6, 1.6); this.luz.position.set(0, .05, 0); fg.grupo.add(this.luz);
     Mundo3D.aoQuadro(dt => this.quadro(dt));
-    Mundo3D.aoBoca = i => { if (J.cena === 'fogao' && J.foco < 0) tocaBoca(i); };
+    Mundo3D.aoBoca = i => { if (J.cena === 'fogao' && J.foco < 0) { semClique(); tocaBoca(i); } };
     this.on = true;
   },
-  limpa(o) { if (this.mao && this.mao.parent === o.g) { this.mao = null; this.jorro = null; } if (this.tabua && this.tabua.parent === o.g) this.tabua = null; while (o.g.children.length > o.chamas.length) o.g.remove(o.g.children[o.g.children.length - 1]); o.vis = []; o.itens = []; o.u = null; o.cont = o.disco = o.giro = null; },
+  limpa(o) { o.bolhas = null; if (this.mao && this.mao.parent === o.g) { this.mao = null; this.jorro = null; } if (this.tabua && this.tabua.parent === o.g) this.tabua = null; while (o.g.children.length > o.chamas.length) o.g.remove(o.g.children[o.g.children.length - 1]); o.vis = []; o.itens = []; o.u = null; o.cont = o.disco = o.giro = null; },
   panela(o, u) {
     const T = this.T, g = new T.Group(), forma = u === 'forma';
     const R = o.R = forma ? .12 : {panela: 1.2, frigideira: 1.3, leiteira: .9}[u] * o.r, h = o.h = {panela: .07, frigideira: .028, leiteira: .08, forma: .032}[u];
@@ -3806,7 +3951,9 @@ const F3 = {
       const borda = new T.Mesh(new T.TorusGeometry(R * 1.04, .004, 8, 40), this.mat(u === 'leiteira' ? 0xe6e1ee : 0x4a4458, {metalness: .4})); borda.rotation.x = Math.PI / 2; borda.position.y = h; g.add(borda);
       const cabo = (len, ang, c) => { const k = new T.Mesh(new T.BoxGeometry(len, .012, .024), this.mat(c, {roughness: .7})); k.position.set(Math.cos(ang) * (R + len / 2), h * .85, Math.sin(ang) * (R + len / 2)); k.rotation.y = -ang; k.castShadow = true; g.add(k); };
       if (u === 'panela') { cabo(.03, 0, 0x2f2a3a); cabo(.03, Math.PI, 0x2f2a3a); } else cabo(u === 'leiteira' ? .1 : .15, Math.PI * .22, u === 'leiteira' ? 0x5a2d16 : 0x1d1926);
-      o.cont = new T.Mesh(new T.CircleGeometry(R * .94, 40), this.mat(0xffffff, {roughness: .75})); o.cont.rotation.x = -Math.PI / 2;
+      o.cont = new T.Mesh(new T.CircleGeometry(R * .94, 40), this.mat(0xffffff, {roughness: .3})); o.cont.rotation.x = -Math.PI / 2;
+      o.mBolha = this.mat(0xffffff, {roughness: .18}); o.bolhas = [];
+      for (let k = 0; k < 7; k++) { const m = new T.Mesh(this.gBolha, o.mBolha); m.visible = false; m.userData = {v: 1, T: 1, s: .01}; g.add(m); o.bolhas.push(m); }
       o.giro = new T.Mesh(new T.TorusGeometry(R * .5, R * .035, 6, 28, Math.PI * 1.3), new T.MeshBasicMaterial({color: this.cor(0xffffff), transparent: true, opacity: .22})); o.giro.rotation.x = Math.PI / 2;
       o.disco = new T.Mesh(new T.CylinderGeometry(R * .8, R * .8, .012, 36), this.mat(0xfff1c9, {roughness: .85})); o.disco.castShadow = true;
       g.add(o.giro, o.disco);
@@ -3828,8 +3975,10 @@ const F3 = {
     else if (i.v === 'pc') { for (let k = 0; k < 3; k++) { const m = this.modelo(id, o.R * .5); m.rotation.set(rnd(-.3, .3), rnd(0, 6), rnd(-.3, .3)); add(m, 'pc', .014); } }
     else if (i.v === 'po' || i.v === 'grao') { const m = this.salpico(i.cv, i.v === 'grao'); m.rotation.x = -Math.PI / 2; m.scale.setScalar(o.R * .55); add(m, 'po', .02); }
   },
+  sombra() { if (Mundo3D.sombra) Mundo3D.sombra(); },
   sinc() { // refaz o que mudou em cada boca (chamado quando o estado muda)
     if (!this.on) return;
+    this.sombra();
     for (const o of this.P) {
       const b = J.bocas[o.i];
       if (b.u !== o.u || b.itens.length < o.itens.length) { this.limpa(o); if (b.u) this.panela(o, b.u); b.itens.forEach(id => this.poe(o, id, true)); o.itens = b.itens.slice(); }
@@ -3841,10 +3990,12 @@ const F3 = {
   quadro(dt) {
     if (!this.on || J.cena !== 'fogao') return;
     const T = this.T; this.t += dt;
+    let mov = !!J.add, quente = null;
     for (const o of this.P) {
       const b = J.bocas[o.i], pt = ptDe(b), s = estadoBoca(b), nv = b.u ? b.fogo : 0;
       const rc = o.u && o.R ? o.R * 1.1 : o.r * .82; // a chama lambe por fora da panela
       o.chamas.forEach((c, k) => { c.visible = nv > 0; if (!nv) return; const f = [0, .7, 1.05, 1.6][nv] * (.8 + .35 * Math.sin(this.t * 22 + k * 1.7)), a = k / 16 * Math.PI * 2; c.scale.set(1.3, f, 1.3); c.position.set(Math.cos(a) * rc, .004 + o.r * .17 * f, Math.sin(a) * rc); c.material.color.setHex(nv === 1 ? 0x5ab4ff : nv === 2 ? (k % 2 ? 0xffb347 : 0x5ab4ff) : (k % 2 ? 0xff7a2a : 0xffd24d)).convertSRGBToLinear(); });
+      if (nv > 0 && o.i < 4 && (!quente || o.i === J.foco || nv > quente.nv) && !(quente && quente.i === J.foco)) quente = {i: o.i, nv, o};
       if (!o.u || !o.cont) continue;
       const base = b.itens.filter(x => ['liq', 'po', 'grao'].includes(ING[x].v)).length, p = pt ? progDe(b) : 0, mx = clamp(p * 1.5, 0, 1);
       const nivel = .008 + Math.min(base, 4) * .009;
@@ -3853,11 +4004,19 @@ const F3 = {
       o.cont.position.y += (nivel - o.cont.position.y) * Math.min(1, dt * 6);
       const coz = s === 'coz' && b.temp > 30;
       if (coz && o.u !== 'forma') { const w = 1 + .012 * Math.sin(this.t * 9 + o.i); o.cont.scale.set(w, w, 1); }
+      if (o.bolhas) { // borbulhas no que é líquido, mais rápidas quanto mais quente
+        const ferve = coz && base > 0 && !(pt && pt.disco) && b.temp > 42, ritmo = clamp((b.temp - 38) / 45, .15, 1);
+        if (pt) o.mBolha.color.set(corDe(b)).convertSRGBToLinear().lerp(this.branco || (this.branco = new T.Color(1, 1, 1)), .3);
+        for (const m of o.bolhas) { const u = m.userData;
+          if (u.v >= 1) { m.visible = false; if (ferve && Math.random() < dt * 4 * ritmo) { u.v = 0; u.T = rnd(.35, .7); u.s = o.R * rnd(.05, .1); const a = rnd(0, 6.28), d = Math.sqrt(Math.random()) * o.R * .78; m.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); } continue; }
+          u.v += dt / u.T; const k = Math.min(1, u.v); m.visible = true; m.position.y = o.cont.position.y; m.scale.setScalar(u.s * (k < .8 ? .3 + .875 * k : (1 - k) * 5)); }
+      }
+      if (o.gira > 0) mov = true;
       if (o.giro) { o.giro.visible = !!(o.cont.visible && pt && etapaDe(b).tipo === 'mexer' && !pt.disco && coz); o.giro.position.y = o.cont.position.y + .002; o.giro.rotation.z = -b.g * .03; }
       if (o.disco) { const d = pt && pt.disco && dentro(b, 0); o.disco.visible = !!d; if (d) { o.disco.material.color.set(corDe(b)).convertSRGBToLinear(); o.disco.position.y = o.cont.position.y + .008 + (o.pulo || 0); if (o.gira > 0) { o.gira -= dt * 2.2; o.disco.rotation.x = (1 - Math.max(0, o.gira)) * Math.PI; o.pulo = Math.sin(Math.max(0, o.gira) * Math.PI) * .09; } else { o.disco.rotation.x = 0; o.pulo = 0; } } }
       for (const m of o.vis) {
         const u = m.userData;
-        if (u.cai > 0) { u.cai = Math.max(0, u.cai - dt * 4); m.position.y = u.y + o.cont.position.y * (u.tipo === 'po' ? 1 : .6) + u.cai * u.cai * .12; }
+        if (u.cai > 0) { mov = true; u.cai = Math.max(0, u.cai - dt * 4); m.position.y = u.y + o.cont.position.y * (u.tipo === 'po' ? 1 : .6) + u.cai * u.cai * .12; }
         else if (u.tipo === 'po') m.position.y = o.cont.position.y + .003;
         if (u.tipo === 'cubo') m.scale.setScalar(Math.max(.001, 1 - mx * 1.7));
         else if (u.tipo === 'ovo') { const k = pt && pt.disco ? 1 - mx * 2 : 1 - mx * .9; m.scale.setScalar(Math.max(.001, k)); }
@@ -3870,6 +4029,11 @@ const F3 = {
     }
     for (const sp of this.vap) { if (!sp.visible) continue; const u = sp.userData; u.v += dt; if (u.v >= u.T) { sp.visible = false; continue; } sp.position.y += dt * .12; sp.scale.setScalar(.05 + u.v * .09); sp.material.opacity = .45 * (1 - u.v / u.T); }
     for (const m of this.pip) { if (!m.visible) continue; const u = m.userData; u.v += dt; u.vy -= dt * 3.2; m.position.x += u.vx * dt; m.position.z += u.vz * dt; m.position.y += u.vy * dt; if (m.position.y < .01 || u.v > 1.2) m.visible = false; }
+    // brilho quente do fogo na boca acesa (a do close, ou a mais forte)
+    const li = quente ? [0, .55, .95, 1.5][quente.nv] * (.9 + .12 * Math.sin(this.t * 19)) : 0;
+    this.luz.intensity += (li - this.luz.intensity) * Math.min(1, dt * 8);
+    if (quente) this.luz.position.set(quente.o.g.position.x, .006, quente.o.g.position.z); // rente ao tampo: ilumina por baixo, sem ponto de luz na comida
+    if (mov) this.sombra();
     // ingrediente na mão, em cima da panela em foco
     const a = J.add, fg = Mundo3D.fogao;
     const tiraMao = () => { for (const k of ['mao', 'jorro', 'tabua']) { if (this[k] && this[k].parent) this[k].parent.remove(this[k]); this[k] = null; } };
@@ -4008,15 +4172,14 @@ function mgCentro() { const m = M3(); if (m) { try { const c = m.centro(); if (c
 function mgSegura(on) { const a = J.mgA; if (a) a.seg = !!on; }
 function mgEsfrega(d, x, y) { // dedo passando em cima dela: ensaboa (banho) ou faz carinho
   const a = J.mgA; if (!a) return;
-  const c = mgCentro(); if (Math.hypot(x - c.x, y - c.y) > c.r * 1.3) return;
   const m = M3();
   if (a.modo === 'banho' && a.fase === 'esfrega') {
-    a.v = Math.min(1, a.v + d / 900); if (m) m.banho({on: true, espuma: a.v, agua: false});
+    a.v = Math.min(1, a.v + d / 560); if (m) m.banho({on: true, espuma: a.v, agua: false});
     if (Math.random() < .5) FX.vapor(x, y);
     J.somMexe += d; if (J.somMexe > 80) { J.somMexe = 0; Som.fx.swish(); }
     if (a.v >= 1) { a.fase = 'enxagua'; a.q = 0; Som.fx.plim(); vib(20); }
   } else if (a.modo === 'amor' && a.fase === 'faz') {
-    a.v = Math.min(1, a.v + d / 650 * (S.mgIt.bola ? 1.6 : 1)); a.c += d;
+    a.v = Math.min(1, a.v + d / 480 * (S.mgIt.bola ? 1.6 : 1)); a.c += d;
     if (a.c > 55) { a.c = 0; FX.emo(x, y - 10, '💗', 1, {s: 16}); Som.fx.pop(); }
     if (a.v >= 1) return mgFim('amor');
   } else return;
@@ -4112,7 +4275,7 @@ function novoCliente() {
   else cli = pick(CLIENTES.filter(c => !c.so && c.n !== J.ultimoCli && (!c.vip || Math.random() < .5)));
   const j = novoJob(r, cli); j.novo = true;
   if (!guiado()) { j.pressa = nv >= 2 && Math.random() < .22; j.toque = r.toques.length && Math.random() < .4 ? r.toques[0] : null; }
-  let pac = 42 + r.partes.reduce((s, pt) => s + pt.et.reduce((a, e) => a + e.t, 0) * 2.1 + pt.ing.length * 7, 0);
+  let pac = 54 + r.partes.reduce((s, pt) => s + pt.et.reduce((a, e) => a + e.t, 0) * 2.1 + pt.ing.length * 7, 0);
   pac *= (1 - .04 * (nv - 1)) * (j.pressa ? .62 : 1) * (guiado() ? 3 : 1);
   j.pac = j.rest = pac; J.ultimo = r.id; J.ultimoCli = cli.n;
   Som.fx.sino(); if (cli.so) Som.fx.au();
@@ -4201,18 +4364,29 @@ function checaPix() { // sem moedas pra comprar o que falta pro pedido: a Maggie
 }
 
 // ---------- laço principal
-let ult = 0;
+let ult = 0, fpsT = 0, fpsN = 0, qual = 1;
+function medeFluidez(dt) { // média de ~2 s; abaixo de ~38 quadros por segundo, desce um degrau de qualidade
+  if (!GL || !Mundo3D.qualidade || document.hidden) return;
+  fpsT += dt; fpsN++;
+  if (fpsN < 110) return;
+  const medio = fpsT / fpsN; fpsT = 0; fpsN = 0;
+  if (medio > 1 / 38 && qual > .55) { qual = qual > .75 ? .75 : .55; try { Mundo3D.qualidade(qual); } catch (e) {} }
+}
 function vivo(dt) {
   if (J.cena === 'fogao') {
-    for (const b of J.bocas) if (b.u) pintaEl(b.el, b);
-    const b = J.bocas[J.foco]; if (b && b.u) pintaEl($('#pPan'), b);
+    if (!F3.on) { for (const b of J.bocas) if (b.u) pintaEl(b.el, b); const b = J.bocas[J.foco]; if (b && b.u) pintaEl($('#pPan'), b); } // em 3D quem desenha é o mundo
     painelVivo();
+  }
+  if (J.moV != null && J.moV !== S.moedas) { // contador de moedas anda até o valor novo
+    const d = S.moedas - J.moV, p = Math.max(1, Math.round(Math.abs(d) * Math.min(1, dt * 7)));
+    J.moV += Math.sign(d) * Math.min(Math.abs(d), p); $('#h-moedas b').textContent = J.moV;
   }
   J.tDica -= dt;
   if (J.tDica <= 0) { J.tDica = .2; desenhaPedidos(); }
 }
 function quadro(t) {
-  const dt = Math.min(.05, ((t - ult) / 1000) || 0); ult = t;
+  const bruto = ((t - ult) / 1000) || 0, dt = Math.min(.05, bruto); ult = t;
+  if (bruto < .5) medeFluidez(bruto);
   if (!J.pausa && ESTACOES.includes(J.cena)) {
     tick(dt * TURBO);
     if (J.serv) servico(dt * TURBO);
@@ -4238,61 +4412,94 @@ function acao(a) {
   if (a === 'sairLivro') return ir(J.voltaLivro && J.voltaLivro !== 'livro' ? J.voltaLivro : 'menu');
   if (a === 'sairMercado') return ir(J.voltaMercado && J.voltaMercado !== 'mercado' ? J.voltaMercado : 'cozinha');
 }
+function toqueEm(t) { // o que cada toque faz (chamado no toque rápido e, de reserva, no clique)
+  let el;
+  if (!$('#modal').hidden && performance.now() - (J.modalT || 0) < 320) return;   // janela acabou de abrir: ignora o toque que a abriu
+  if ((el = t.closest('[data-m]'))) { const f = J.mh && J.mh[el.dataset.m]; if (f) { Som.fx.clique(); f(el); } return; }
+  if (!$('#modal').hidden) return;
+  if ((el = t.closest('#h-menu'))) { Som.fx.clique(); return abrePausa(); }
+  if ((el = t.closest('[data-mag]'))) return daPraMaggie(el);
+  if ((el = t.closest('[data-mg]'))) return mgAcao(el.dataset.mg);
+  if ((el = t.closest('[data-mgloja]'))) return comprarMaggie(el.dataset.mgloja, el);
+  if ((el = t.closest('#h-moedas'))) { if (J.cena !== 'mercado') { Som.fx.clique(); ir('mercado'); } return; }
+  if ((el = t.closest('[data-tk]'))) return tocaPedido(+el.dataset.tk);
+  if ((el = t.closest('#maggie'))) return tocaMaggie();
+  if ((el = t.closest('[data-acao]'))) return acao(el.dataset.acao);
+  if ((el = t.closest('[data-foca]'))) { Som.fx.clique(); return focar(+el.dataset.foca); }
+  if ((el = t.closest('[data-nav]'))) { // atalhos entre as estações; tocar em "Fogão" estando no close volta a mostrar as bocas
+    Som.fx.clique(); const d = el.dataset.nav;
+    if (d === J.cena) { if (d === 'fogao' && J.foco >= 0) focar(-1); return; }
+    return ir(d);
+  }
+  if ((el = t.closest('[data-ir]'))) {
+    Som.fx.clique(); const d = el.dataset.ir;
+    if (SALA && J.cena === 'cozinha' && el.closest('#c-cozinha')) { SALA.olha(d).then(() => ir(d)); return; }
+    return ir(d);
+  }
+  if ((el = t.closest('[data-item]'))) return pegar(el.dataset.item, el);
+  if ((el = t.closest('[data-slot]'))) return tocaSlot(+el.dataset.slot, el);
+  if ((el = t.closest('[data-fogo-set]'))) return setFogo(J.foco, +el.dataset.fogoSet);
+  if ((el = t.closest('.boca'))) return tocaBoca(+el.dataset.b);
+  if ((el = t.closest('[data-rec]'))) { Som.fx.clique(); return abreReceita(el.dataset.rec); }
+  if ((el = t.closest('[data-abam]'))) { Som.fx.clique(); J.abaM = el.dataset.abam; return desenhaMercado(); }
+  if ((el = t.closest('[data-compra]'))) return comprar(el.dataset.compra, el);
+  if ((el = t.closest('[data-up]'))) return comprarUp(el.dataset.up, el);
+  if ((el = t.closest('[data-tema]'))) return escolheTema(el.dataset.tema, el);
+}
 function ligaEventos() {
-  palco.addEventListener('click', e => {
-    const t = e.target; let el;
-    if ((el = t.closest('[data-m]'))) { const f = J.mh && J.mh[el.dataset.m]; if (f) { Som.fx.clique(); f(el); } return; }
-    if (!$('#modal').hidden) return;
-    if ((el = t.closest('#h-menu'))) { Som.fx.clique(); return abrePausa(); }
-    if ((el = t.closest('[data-mag]'))) return daPraMaggie(el);
-    if ((el = t.closest('[data-mg]'))) return mgAcao(el.dataset.mg);
-    if ((el = t.closest('[data-mgloja]'))) return comprarMaggie(el.dataset.mgloja, el);
-    if ((el = t.closest('#h-moedas'))) { if (J.cena !== 'mercado') { Som.fx.clique(); ir('mercado'); } return; }
-    if ((el = t.closest('[data-tk]'))) return tocaPedido(+el.dataset.tk);
-    if ((el = t.closest('#maggie'))) return tocaMaggie();
-    if ((el = t.closest('[data-acao]'))) return acao(el.dataset.acao);
-    if ((el = t.closest('[data-foca]'))) { Som.fx.clique(); return focar(+el.dataset.foca); }
-    if ((el = t.closest('[data-ir]'))) {
-      Som.fx.clique(); const d = el.dataset.ir;
-      if (SALA && J.cena === 'cozinha' && el.closest('#c-cozinha')) { SALA.olha(d).then(() => ir(d)); return; }
-      return ir(d);
-    }
-    if ((el = t.closest('[data-item]'))) return pegar(el.dataset.item, el);
-    if ((el = t.closest('[data-slot]'))) return tocaSlot(+el.dataset.slot, el);
-    if ((el = t.closest('[data-fogo-set]'))) return setFogo(J.foco, +el.dataset.fogoSet);
-    if ((el = t.closest('.boca'))) return tocaBoca(+el.dataset.b);
-    if ((el = t.closest('[data-rec]'))) { Som.fx.clique(); return abreReceita(el.dataset.rec); }
-    if ((el = t.closest('[data-abam]'))) { Som.fx.clique(); J.abaM = el.dataset.abam; return desenhaMercado(); }
-    if ((el = t.closest('[data-compra]'))) return comprar(el.dataset.compra, el);
-    if ((el = t.closest('[data-up]'))) return comprarUp(el.dataset.up, el);
-    if ((el = t.closest('[data-tema]'))) return escolheTema(el.dataset.tema, el);
-  });
-  // panela em close: mexer arrastando, despejar segurando, quebrar e soltar tocando
-  let ativo = false, lx = 0, ly = 0;
+  // rola de verdade? (listas e janelas compridas): aí o toque fica por conta do navegador
+  const rolavel = t => { const r = t.closest('.lista, .cx, .slots, .interior'); return !!r && (r.scrollHeight > r.clientHeight + 2 || r.scrollWidth > r.clientWidth + 2); };
+  // Toque rápido: o botão responde ao levantar o dedo, mesmo que ele escorregue um pouco (no celular o "clique" some se o dedo anda).
+  let pd = null, ultTap = {t: -1e9, x: 0, y: 0};
+  palco.addEventListener('pointerdown', e => { pd = e.isPrimary === false ? null : {x: e.clientX, y: e.clientY, t: performance.now(), alvo: e.target}; }, true);
+  palco.addEventListener('pointerup', e => {
+    const q = pd; pd = null; if (!q) return;
+    if (Math.hypot(e.clientX - q.x, e.clientY - q.y) > 26 || performance.now() - q.t > 900) return;
+    const alvo = q.alvo.isConnected ? q.alvo : document.elementFromPoint(e.clientX, e.clientY); // o botão pode ter sido redesenhado no meio do toque
+    if (!alvo || !alvo.closest('button') || alvo.closest('#c-cozinha') || rolavel(alvo)) return; // cozinha 3D e listas: clique normal
+    ultTap = {t: performance.now(), x: e.clientX, y: e.clientY}; toqueEm(alvo);
+  }, true);
+  palco.addEventListener('pointercancel', () => { pd = null; }, true);
+  // o clique que o navegador manda depois de um toque já atendido (mesmo lugar, logo em seguida) é ignorado
+  palco.addEventListener('click', e => { if ((performance.now() - ultTap.t < 600 && Math.hypot(e.clientX - ultTap.x, e.clientY - ultTap.y) < 40) || performance.now() - (J.semCliqueT || 0) < 500) { e.preventDefault(); return; } toqueEm(e.target); });
+  // panela em close: mexer arrastando, despejar segurando, cortar passando o dedo (ou tocando), quebrar e soltar tocando
+  let ativo = false, lx = 0, ly = 0, corte = null, mgP = false;
   $('#c-fogao').addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
-    if (F3.on ? !(e.target.id === 'c-fogao' || e.target.id === 'perto' || e.target.classList.contains('fgWrap') || e.target.classList.contains('tampo3d') || e.target.closest('.mao')) : !e.target.closest('#pPan')) return;
+    if (F3.on ? !(e.target.id === 'c-fogao' || e.target.id === 'perto' || e.target.classList.contains('fgWrap') || e.target.classList.contains('tampo3d') || e.target.classList.contains('fgTopo') || e.target.closest('.mao')) : !e.target.closest('#pPan')) return;
     const b = J.bocas[J.foco]; if (!b || !b.u) return;
-    if (J.add) { if (J.add.m === 'd') seguraMao(true); else if (J.add.m === 'c') { corte = {d: 0, feito: false}; lx = e.clientX; ly = e.clientY; } else tocaPanela(); return; }
-    ativo = true; lx = e.clientX; ly = e.clientY;
+    lx = e.clientX; ly = e.clientY;
+    if (J.add) { if (J.add.m === 'd') seguraMao(true); else if (J.add.m === 'c') corte = {d: 0, n: 0, t: 0}; else tocaPanela(); return; }
+    ativo = true;
   });
-  let corte = null, mgP = false;
   $('#c-maggie').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; mgP = true; lx = e.clientX; ly = e.clientY; mgSegura(true); });
   addEventListener('pointermove', e => {
-    if (corte) { corte.d += Math.hypot(e.clientX - lx, e.clientY - ly) / ESC; lx = e.clientX; ly = e.clientY; if (!corte.feito && corte.d >= 44) { corte.feito = true; cortar(); } return; }
-    if (mgP && J.cena === 'maggie') { const d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC, r = palco.getBoundingClientRect(); lx = e.clientX; ly = e.clientY; if (d > 0) mgEsfrega(d, (e.clientX - r.left) / ESC, (e.clientY - r.top) / ESC); }
+    const d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC;
+    if (corte) { // serrando: a cada pedacinho de caminho do dedo sai um corte, sem precisar levantar
+      corte.d += d; lx = e.clientX; ly = e.clientY;
+      const agora = performance.now();
+      if (corte.d >= 38 && agora - corte.t > 110) { corte.d = 0; corte.t = agora; corte.n++; cortar(); }
+    } else if (mgP && J.cena === 'maggie') { const r = palco.getBoundingClientRect(); lx = e.clientX; ly = e.clientY; if (d > 0) mgEsfrega(d, (e.clientX - r.left) / ESC, (e.clientY - r.top) / ESC); }
+    else if (ativo) { const b = J.bocas[J.foco]; lx = e.clientX; ly = e.clientY; if (d > 0 && b && b.u) mexer(b, d); }
   });
-  addEventListener('pointermove', e => { if (!ativo) return; const b = J.bocas[J.foco], d = Math.hypot(e.clientX - lx, e.clientY - ly) / ESC; lx = e.clientX; ly = e.clientY; if (d > 0 && b && b.u) mexer(b, d); });
-  const fim = () => { ativo = false; corte = null; if (mgP) { mgP = false; mgSegura(false); } seguraMao(false); };
+  const fim = e => {
+    if (corte && !corte.n && e.type === 'pointerup') cortar();   // só tocou na tábua: vale como uma batida de faca
+    ativo = false; corte = null; if (mgP) { mgP = false; mgSegura(false); } seguraMao(false);
+  };
   addEventListener('pointerup', fim); addEventListener('pointercancel', fim);
   addEventListener('resize', ajusta);
   document.addEventListener('gesturestart', e => e.preventDefault());
+  // celular: nada de a página arrastar, dar zoom ou "puxar" durante um gesto; e o :active dos botões passa a funcionar no iPhone
+  document.addEventListener('touchmove', e => { if (!rolavel(e.target)) e.preventDefault(); }, {passive: false});
+  document.addEventListener('touchstart', () => {}, {passive: true});
+  document.addEventListener('contextmenu', e => e.preventDefault());
 }
 
 // ---------- início
 montaCenas(); aplicaTema(); horaDoDia(); F3.inicia();
 J.bocas = [0, 1, 2, 3, 4].map(novaBoca);
 ajusta(); desenhaBocas(); desenhaPainel(); desenhaInterior(); desenhaHud(); desenhaMenu(); ligaEventos(); vesteMaggie();
+{ const cg = $('#carrega'); if (cg) { cg.classList.add('some'); setTimeout(() => cg.remove(), 450); } }
 requestAnimationFrame(quadro);
 window.__cozinha = {J, REC, ING, magVida, daPraMaggie, mgAcao, mgGasta, mgQuadro, mgEsfrega, mgSegura, mgCentro, mgHumor, ZONAS, get S() { return S; }, ir, tick, salvar, analisa, crusDe, estadoBoca, etapaDe, zonaDe, ptDe};
 
